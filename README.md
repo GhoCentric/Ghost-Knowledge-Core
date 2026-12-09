@@ -78,6 +78,12 @@ print(world.view("npc_c").items)
 
 NPC B gets the report. NPC C does not magically get it.
 
+For the smallest runnable example:
+
+```bash
+python demo/quickstart.py
+```
+
 ## Current public operations
 
 ```text
@@ -105,6 +111,18 @@ python demo/out_of_order_correction.py
 ```
 
 They show things such as multiple witnesses seeing the same event differently, reports traveling through several NPCs, corrections staying local until they are actually communicated, and save/restore preserving the information chain.
+
+## Measure it
+
+We do not want to call the core lightweight just because it is small.
+
+Run the deterministic scale benchmark:
+
+```bash
+python benchmark/scale_benchmark.py
+```
+
+It measures operation timing, Python-side memory use, snapshot size, snapshot time, and restore time at several scales. See `docs/MEASUREMENT_PLAN.md` for what these numbers do and do not prove.
 
 ## Current status
 
