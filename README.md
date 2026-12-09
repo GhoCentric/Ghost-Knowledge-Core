@@ -110,7 +110,7 @@ They show things such as multiple witnesses seeing the same event differently, r
 
 **Version: v0.0.12**
 
-This is an early standalone baseline extracted from the knowledge-state work in GhoCentric-CMI. It is intentionally much smaller than that project.
+This is an early standalone version pulled from the NPC knowledge work in GhoCentric-CMI. It is intentionally much smaller than that project.
 
 The current baseline has been tested for actor isolation, report boundaries, conflicting witness accounts, provenance cycles, partial corrections, out-of-order correction delivery, idempotent retries, and exact snapshot/restore behavior.
 
@@ -119,3 +119,5 @@ No LLM is required.
 ## License status
 
 This is currently a proprietary prototype/evaluation build. Publishing the source on GitHub does not grant a separate license to reuse or redistribute it.
+
+If you want to evaluate Ghost Knowledge Core in a game project or discuss licensing, open a GitHub issue.
