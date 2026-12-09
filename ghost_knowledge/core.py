@@ -209,6 +209,26 @@ class KnowledgeWorld:
                     target[field] = replacement_id
         return index
 
+    def _actor_supersession_indexes(
+        self, actor: str
+    ) -> tuple[dict[str, str], dict[str, dict[str, str]]]:
+        # Build fail-closed supersession indexes from one actor's records only.
+        superseded_by: dict[str, str] = {}
+        field_superseded_by: dict[str, dict[str, str]] = {}
+        for replacement_id in self._actor_records.get(actor, []):
+            record = self._records[replacement_id]
+            for old_id in record.get("supersedes", []):
+                if old_id in superseded_by:
+                    raise KnowledgeError("record is superseded more than once")
+                superseded_by[old_id] = replacement_id
+            for old_id, fields in record.get("supersedes_fields", {}).items():
+                target = field_superseded_by.setdefault(old_id, {})
+                for field in fields:
+                    if field in target:
+                        raise KnowledgeError("record field is superseded more than once")
+                    target[field] = replacement_id
+        return superseded_by, field_superseded_by
+
     def _normalize_field_supersedes(
         self, supersedes_fields: Optional[Mapping[str, list[str]]]
     ) -> dict[str, list[str]]:
@@ -240,6 +260,8 @@ class KnowledgeWorld:
         result = self._normalize_field_supersedes(supersedes_fields)
         if set(result).intersection(whole_supersedes):
             raise KnowledgeError("record cannot be both fully and partially superseded")
+        if not result:
+            return result
         full_index = self._superseded_by_index()
         field_index = self._field_superseded_by_index()
         for record_id, fields in result.items():
@@ -279,6 +301,8 @@ class KnowledgeWorld:
         supersedes: Optional[list[str]],
     ) -> list[str]:
         result = self._normalize_supersedes(supersedes)
+        if not result:
+            return result
         already_superseded = self._superseded_by_index()
         for record_id in result:
             if record_id not in self._records:
@@ -437,8 +461,7 @@ class KnowledgeWorld:
         include_status: bool = False,
     ) -> ActorView:
         self._require_id(actor, "actor")
-        superseded_by = self._superseded_by_index()
-        field_superseded_by = self._field_superseded_by_index()
+        superseded_by, field_superseded_by = self._actor_supersession_indexes(actor)
         items: list[dict[str, Any]] = []
         for record_id in self._actor_records.get(actor, []):
             record = self._records[record_id]
