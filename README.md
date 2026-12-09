@@ -122,11 +122,43 @@ Run the deterministic scale benchmark:
 python benchmark/scale_benchmark.py
 ```
 
-It measures operation timing, Python-side memory use, snapshot size, snapshot time, and restore time at several scales. See `docs/MEASUREMENT_PLAN.md` for what these numbers do and do not prove.
+It measures operation timing, Python-side memory use, snapshot size, snapshot time, and restore time at several scales.
+
+### Current measured result
+
+Measured on my Android phone in Termux with Python 3.13:
+
+```text
+10,000 actors
+10,122 records
+
+build            268.3 ms
+view() median      5.04 us
+report() median    7.81 us
+truth() median     3.20 us
+snapshot           93.4 ms
+restore           150.2 ms
+snapshot size      2.50 MB
+peak Python alloc. 8.16 MB
+```
+
+The actor-local fast-path change also improved the 1,000-actor workload by:
+
+```text
+build    47.69x
+view()   59.44x
+report() 54.03x
+```
+
+These are measurements of the standalone Python core on my phone. They are not claims about Unity or Unreal performance.
+
+See `docs/MEASUREMENT_PLAN.md` for the benchmark scope and limitations.
 
 ## Current status
 
-**Version: v0.0.12**
+**Baseline version: v0.0.12**
+
+The `v0.0.12` tag remains the frozen baseline. `main` now includes post-baseline test organization, measurement tooling, and the actor-local fast-path performance work.
 
 This is an early standalone version pulled from the NPC knowledge work in GhoCentric-CMI. It is intentionally much smaller than that project.
 

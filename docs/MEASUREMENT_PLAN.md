@@ -24,6 +24,26 @@ The benchmark measures:
 
 These numbers do **not** prove Unity or Unreal performance. They give us a real baseline for the Python core.
 
+## Current phone result
+
+Measured on my Android phone in Termux with Python 3.13 after the actor-local fast-path change:
+
+| Actors | Records | Build | `view()` median | `report()` median | Snapshot | Restore | Snapshot size | Peak Python alloc. |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10,000 | 10,122 | 268.3 ms | 5.04 us | 7.81 us | 93.4 ms | 150.2 ms | 2.50 MB | 8.16 MB |
+
+At 1,000 actors, the actor-local change measured:
+
+```text
+build    47.69x faster
+view()   59.44x faster
+report() 54.03x faster
+```
+
+The important scaling change was the build path. Before the repair, the 10,000-actor build took about 123.7 seconds on the same phone. After the repair it took about 268 milliseconds.
+
+The benchmark uses `tracemalloc` for Python allocations, not total process RSS. It measures the Python implementation directly and should not be presented as Unity or Unreal benchmark evidence.
+
 ## 2. Is it easy?
 
 Run:
