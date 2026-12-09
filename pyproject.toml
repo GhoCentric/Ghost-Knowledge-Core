@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghost-knowledge-core"
+version = "0.0.12"
+description = "Tiny deterministic per-actor knowledge ownership layer for game NPCs"
+requires-python = ">=3.10"
+license = {text = "Proprietary - prototype evaluation build"}
+authors = [{name = "GhoCentric"}]
+
+[tool.setuptools]
+packages = ["ghost_knowledge"]

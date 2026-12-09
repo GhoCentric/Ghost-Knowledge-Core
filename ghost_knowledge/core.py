@@ -1,0 +1,694 @@
+from __future__ import annotations
+
+from copy import deepcopy
+from dataclasses import dataclass
+import math
+import re
+from typing import Any, Dict, Mapping, Optional
+
+
+class KnowledgeError(ValueError):
+    """Raised when a knowledge operation violates the public contract."""
+
+
+
+def _require_json_value(value: Any, field: str) -> None:
+    """Reject values that cannot survive a strict JSON save/load unchanged."""
+    if value is None or isinstance(value, (str, bool, int)):
+        return
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise KnowledgeError(f"{field} contains non-finite float")
+        return
+    if isinstance(value, list):
+        for item in value:
+            _require_json_value(item, field)
+        return
+    if isinstance(value, Mapping):
+        for key, item in value.items():
+            if not isinstance(key, str):
+                raise KnowledgeError(f"{field} contains non-string mapping key")
+            _require_json_value(item, field)
+        return
+    raise KnowledgeError(f"{field} contains non-JSON-safe value")
+
+def _copy_map(value: Optional[Mapping[str, Any]]) -> Dict[str, Any]:
+    if value is None:
+        return {}
+    if not isinstance(value, Mapping):
+        raise KnowledgeError("details must be a mapping")
+    copied = deepcopy(dict(value))
+    _require_json_value(copied, "details")
+    return copied
+
+
+def _is_subset(candidate: Mapping[str, Any], source: Mapping[str, Any]) -> bool:
+    """True when candidate recursively contains no information absent from source."""
+    for key, value in candidate.items():
+        if key not in source:
+            return False
+        source_value = source[key]
+        if isinstance(value, Mapping):
+            if not isinstance(source_value, Mapping) or not _is_subset(value, source_value):
+                return False
+        elif value != source_value:
+            return False
+    return True
+
+
+@dataclass(frozen=True)
+class ActorView:
+    actor: str
+    items: tuple[dict[str, Any], ...]
+
+    def as_dict(self) -> dict[str, Any]:
+        return {"actor": self.actor, "items": deepcopy(list(self.items))}
+
+    def has(self, key: str, value: Any = None) -> bool:
+        """Convenience query over visible item details only."""
+        for item in self.items:
+            details = item.get("details", {})
+            if key in details and (value is None or details[key] == value):
+                return True
+        return False
+
+
+class KnowledgeWorld:
+    """
+    Tiny deterministic per-actor knowledge layer.
+
+    Public contract:
+      fact()      -> register authoritative host truth (leaks to no actor)
+      observe()   -> give one actor a bounded observation of a fact; may explicitly supersede older information
+      report()    -> transmit only information the speaker actually has; may explicitly supersede older information
+      view()      -> retrieve one actor's visible knowledge, including current/superseded status, not world truth
+      snapshot()  -> JSON-safe exact state
+      restore()   -> exact state restore
+    """
+
+    SNAPSHOT_VERSION = 4
+
+    def __init__(self) -> None:
+        self._facts: dict[str, dict[str, Any]] = {}
+        self._records: dict[str, dict[str, Any]] = {}
+        self._actor_records: dict[str, list[str]] = {}
+        self._obs_counter = 0
+        self._report_counter = 0
+
+    def fact(
+        self,
+        fact_id: str,
+        *,
+        subject: str,
+        predicate: str,
+        value: Any,
+        metadata: Optional[Mapping[str, Any]] = None,
+    ) -> str:
+        self._require_id(fact_id, "fact_id")
+        self._require_id(subject, "subject")
+        self._require_id(predicate, "predicate")
+        if fact_id in self._facts:
+            raise KnowledgeError(f"fact already exists: {fact_id}")
+        _require_json_value(value, "fact value")
+        self._facts[fact_id] = {
+            "subject": subject,
+            "predicate": predicate,
+            "value": deepcopy(value),
+            "metadata": _copy_map(metadata),
+        }
+        return fact_id
+
+    def observe(
+        self,
+        actor: str,
+        fact_id: str,
+        *,
+        details: Mapping[str, Any],
+        supersedes: Optional[list[str]] = None,
+        supersedes_fields: Optional[Mapping[str, list[str]]] = None,
+    ) -> str:
+        self._require_id(actor, "actor")
+        if fact_id not in self._facts:
+            raise KnowledgeError(f"unknown fact: {fact_id}")
+        payload = _copy_map(details)
+        if not payload:
+            raise KnowledgeError("observation details cannot be empty")
+        supersedes_ids = self._validate_supersedes(actor, fact_id, supersedes)
+        field_supersedes = self._validate_field_supersedes(
+            actor, fact_id, supersedes_fields, supersedes_ids
+        )
+
+        self._obs_counter += 1
+        record_id = f"obs_{self._obs_counter:06d}"
+        self._records[record_id] = {
+            "kind": "observation",
+            "actor": actor,
+            "details": payload,
+            "source_record": None,
+            "source_actor": None,
+            "fact_ref": fact_id,  # internal only; never emitted by view()
+            "supersedes": supersedes_ids,
+            "supersedes_fields": field_supersedes,
+            "equivalent_to": None,
+        }
+        self._actor_records.setdefault(actor, []).append(record_id)
+        return record_id
+
+    def _provenance_actors(self, record_id: str) -> tuple[str, ...]:
+        """Actors already present in a record's immutable provenance chain."""
+        actors: list[str] = []
+        current_id: Optional[str] = record_id
+        seen: set[str] = set()
+        while current_id is not None:
+            if current_id in seen:
+                raise KnowledgeError("cyclic provenance detected")
+            seen.add(current_id)
+            record = self._records[current_id]
+            actors.append(record["actor"])
+            current_id = record["source_record"]
+        return tuple(actors)
+
+    def _find_exact_delivery(
+        self,
+        listener: str,
+        source_id: str,
+        payload: Mapping[str, Any],
+        supersedes: list[str],
+        supersedes_fields: Mapping[str, list[str]],
+    ) -> Optional[str]:
+        """Return an existing identical delivery so exact retries are idempotent."""
+        for record_id in self._actor_records.get(listener, []):
+            record = self._records[record_id]
+            if (
+                record["kind"] == "report"
+                and record["source_record"] == source_id
+                and record["details"] == payload
+                and record["supersedes"] == supersedes
+                and record.get("supersedes_fields", {}) == supersedes_fields
+            ):
+                return record_id
+        return None
+
+    def _superseded_by_index(self) -> dict[str, str]:
+        index: dict[str, str] = {}
+        for replacement_id, record in self._records.items():
+            for old_id in record.get("supersedes", []):
+                if old_id in index:
+                    raise KnowledgeError("record is superseded more than once")
+                index[old_id] = replacement_id
+        return index
+
+    def _field_superseded_by_index(self) -> dict[str, dict[str, str]]:
+        index: dict[str, dict[str, str]] = {}
+        for replacement_id, record in self._records.items():
+            for old_id, fields in record.get("supersedes_fields", {}).items():
+                target = index.setdefault(old_id, {})
+                for field in fields:
+                    if field in target:
+                        raise KnowledgeError("record field is superseded more than once")
+                    target[field] = replacement_id
+        return index
+
+    def _normalize_field_supersedes(
+        self, supersedes_fields: Optional[Mapping[str, list[str]]]
+    ) -> dict[str, list[str]]:
+        if supersedes_fields is None:
+            return {}
+        if not isinstance(supersedes_fields, Mapping):
+            raise KnowledgeError("supersedes_fields must be a mapping of record ids to field lists")
+        result: dict[str, list[str]] = {}
+        for record_id, fields in supersedes_fields.items():
+            self._require_id(record_id, "supersedes_fields record id")
+            if not isinstance(fields, list) or not fields:
+                raise KnowledgeError("supersedes_fields values must be non-empty lists")
+            if len(fields) != len(set(fields)):
+                raise KnowledgeError("supersedes_fields contains duplicate field")
+            clean: list[str] = []
+            for field in fields:
+                self._require_id(field, "superseded field")
+                clean.append(field)
+            result[record_id] = clean
+        return result
+
+    def _validate_field_supersedes(
+        self,
+        actor: str,
+        fact_ref: str,
+        supersedes_fields: Optional[Mapping[str, list[str]]],
+        whole_supersedes: list[str],
+    ) -> dict[str, list[str]]:
+        result = self._normalize_field_supersedes(supersedes_fields)
+        if set(result).intersection(whole_supersedes):
+            raise KnowledgeError("record cannot be both fully and partially superseded")
+        full_index = self._superseded_by_index()
+        field_index = self._field_superseded_by_index()
+        for record_id, fields in result.items():
+            if record_id not in self._records:
+                raise KnowledgeError("supersedes_fields references unknown record")
+            if record_id not in self._actor_records.get(actor, []):
+                raise KnowledgeError("actor cannot supersede fields they do not possess")
+            old = self._records[record_id]
+            if old["fact_ref"] != fact_ref:
+                raise KnowledgeError("field supersession must stay within one fact lineage")
+            if record_id in full_index:
+                raise KnowledgeError("cannot partially supersede an already superseded record")
+            for field in fields:
+                if field not in old["details"]:
+                    raise KnowledgeError("superseded field does not exist in target record")
+                if field in field_index.get(record_id, {}):
+                    raise KnowledgeError("record field is already superseded")
+        return result
+
+    def _normalize_supersedes(self, supersedes: Optional[list[str]]) -> list[str]:
+        if supersedes is None:
+            return []
+        if not isinstance(supersedes, list):
+            raise KnowledgeError("supersedes must be a list of record ids")
+        if len(supersedes) != len(set(supersedes)):
+            raise KnowledgeError("supersedes contains duplicate record id")
+        result: list[str] = []
+        for record_id in supersedes:
+            self._require_id(record_id, "supersedes record id")
+            result.append(record_id)
+        return result
+
+    def _validate_supersedes(
+        self,
+        actor: str,
+        fact_ref: str,
+        supersedes: Optional[list[str]],
+    ) -> list[str]:
+        result = self._normalize_supersedes(supersedes)
+        already_superseded = self._superseded_by_index()
+        for record_id in result:
+            if record_id not in self._records:
+                raise KnowledgeError("supersedes references unknown record")
+            if record_id not in self._actor_records.get(actor, []):
+                raise KnowledgeError("actor cannot supersede information they do not possess")
+            if self._records[record_id]["fact_ref"] != fact_ref:
+                raise KnowledgeError("supersession must stay within one fact lineage")
+            if record_id in already_superseded:
+                raise KnowledgeError("record is already superseded")
+        return result
+
+    def _find_equivalent_delivery(
+        self,
+        listener: str,
+        source_id: str,
+        payload: Mapping[str, Any],
+        equivalent_to: str,
+    ) -> Optional[str]:
+        """Return an existing redundant delivery so retries do not duplicate history."""
+        for record_id in self._actor_records.get(listener, []):
+            record = self._records[record_id]
+            if (
+                record["kind"] == "report"
+                and record["source_record"] == source_id
+                and record["details"] == payload
+                and record.get("equivalent_to") == equivalent_to
+            ):
+                return record_id
+        return None
+
+    def _redundant_field_correction_target(
+        self,
+        actor: str,
+        fact_ref: str,
+        payload: Mapping[str, Any],
+        supersedes_ids: list[str],
+        supersedes_fields: Mapping[str, list[str]],
+    ) -> Optional[str]:
+        """
+        Detect a late delivery of a field correction that already reached this actor
+        through another provenance path.
+
+        This is intentionally narrow: it applies only when there is no whole-record
+        supersession and every requested field has already been superseded to the
+        same existing semantic replacement whose payload matches this delivery.
+        """
+        if supersedes_ids or not supersedes_fields:
+            return None
+        field_index = self._field_superseded_by_index()
+        targets: set[str] = set()
+        for old_id, fields in supersedes_fields.items():
+            if old_id not in self._records:
+                return None
+            old = self._records[old_id]
+            if old["fact_ref"] != fact_ref or old_id not in self._actor_records.get(actor, []):
+                return None
+            for field in fields:
+                replacement_id = field_index.get(old_id, {}).get(field)
+                if replacement_id is None:
+                    return None
+                replacement = self._records[replacement_id]
+                if field not in payload or replacement["details"].get(field) != payload[field]:
+                    return None
+                targets.add(replacement_id)
+        if len(targets) != 1:
+            return None
+        target_id = next(iter(targets))
+        target = self._records[target_id]
+        if target["actor"] != actor or target["fact_ref"] != fact_ref:
+            return None
+        if target.get("equivalent_to") is not None:
+            return None
+        if dict(target["details"]) != dict(payload):
+            return None
+        return target_id
+
+    def report(
+        self,
+        speaker: str,
+        listener: str,
+        source_id: str,
+        *,
+        details: Optional[Mapping[str, Any]] = None,
+        supersedes: Optional[list[str]] = None,
+        supersedes_fields: Optional[Mapping[str, list[str]]] = None,
+    ) -> str:
+        self._require_id(speaker, "speaker")
+        self._require_id(listener, "listener")
+        if source_id not in self._records:
+            raise KnowledgeError(f"unknown source record: {source_id}")
+        if source_id not in self._actor_records.get(speaker, []):
+            raise KnowledgeError("speaker cannot report information they do not possess")
+
+        source = self._records[source_id]
+        source_details = source["details"]
+        payload = deepcopy(source_details) if details is None else _copy_map(details)
+        if not payload:
+            raise KnowledgeError("report details cannot be empty")
+        if not _is_subset(payload, source_details):
+            raise KnowledgeError("report contains information unavailable to speaker")
+
+        if listener in self._provenance_actors(source_id):
+            raise KnowledgeError("report would create a provenance cycle")
+
+        supersedes_ids = self._normalize_supersedes(supersedes)
+        field_supersedes = self._normalize_field_supersedes(supersedes_fields)
+        existing = self._find_exact_delivery(
+            listener, source_id, payload, supersedes_ids, field_supersedes
+        )
+        if existing is not None:
+            return existing
+
+        equivalent_to = self._redundant_field_correction_target(
+            listener, source["fact_ref"], payload, supersedes_ids, field_supersedes
+        )
+        if equivalent_to is not None:
+            equivalent_delivery = self._find_equivalent_delivery(
+                listener, source_id, payload, equivalent_to
+            )
+            if equivalent_delivery is not None:
+                return equivalent_delivery
+        if equivalent_to is None:
+            supersedes_ids = self._validate_supersedes(listener, source["fact_ref"], supersedes_ids)
+            field_supersedes = self._validate_field_supersedes(
+                listener, source["fact_ref"], field_supersedes, supersedes_ids
+            )
+        else:
+            # The semantic correction already exists for this listener. Preserve this
+            # additional delivery/provenance path without re-superseding knowledge.
+            supersedes_ids = []
+            field_supersedes = {}
+
+        self._report_counter += 1
+        record_id = f"rep_{self._report_counter:06d}"
+        self._records[record_id] = {
+            "kind": "report",
+            "actor": listener,
+            "details": payload,
+            "source_record": source_id,
+            "source_actor": speaker,
+            "fact_ref": source["fact_ref"],
+            "supersedes": supersedes_ids,
+            "supersedes_fields": field_supersedes,
+            "equivalent_to": equivalent_to,
+        }
+        self._actor_records.setdefault(listener, []).append(record_id)
+        return record_id
+
+    def view(
+        self,
+        actor: str,
+        *,
+        include_provenance: bool = True,
+        current_only: bool = False,
+        include_status: bool = False,
+    ) -> ActorView:
+        self._require_id(actor, "actor")
+        superseded_by = self._superseded_by_index()
+        field_superseded_by = self._field_superseded_by_index()
+        items: list[dict[str, Any]] = []
+        for record_id in self._actor_records.get(actor, []):
+            record = self._records[record_id]
+            replacement_id = superseded_by.get(record_id)
+            field_replacements = field_superseded_by.get(record_id, {})
+            equivalent_to = record.get("equivalent_to")
+            current_details = {
+                key: deepcopy(value)
+                for key, value in record["details"].items()
+                if key not in field_replacements
+            }
+            if current_only and (
+                replacement_id is not None or equivalent_to is not None or not current_details
+            ):
+                continue
+            item: dict[str, Any] = {
+                "id": record_id,
+                "kind": record["kind"],
+                "details": current_details if current_only else deepcopy(record["details"]),
+            }
+            if include_status:
+                item["current"] = replacement_id is None and equivalent_to is None and bool(current_details)
+                item["superseded_by"] = replacement_id
+                item["equivalent_to"] = equivalent_to
+                item["superseded_fields"] = deepcopy(field_replacements)
+                item["current_details"] = current_details
+            if include_provenance:
+                item["source_actor"] = record["source_actor"]
+                item["source_record"] = record["source_record"]
+            items.append(item)
+        return ActorView(actor=actor, items=tuple(items))
+
+    def snapshot(self) -> dict[str, Any]:
+        """Return an exact JSON-safe snapshot. Caller receives a deep copy."""
+        return deepcopy(
+            {
+                "snapshot_version": self.SNAPSHOT_VERSION,
+                "facts": self._facts,
+                "records": self._records,
+                "actor_records": self._actor_records,
+                "obs_counter": self._obs_counter,
+                "report_counter": self._report_counter,
+            }
+        )
+
+    @classmethod
+    def restore(cls, snapshot: Mapping[str, Any]) -> "KnowledgeWorld":
+        if not isinstance(snapshot, Mapping):
+            raise KnowledgeError("snapshot must be a mapping")
+        required = {
+            "snapshot_version",
+            "facts",
+            "records",
+            "actor_records",
+            "obs_counter",
+            "report_counter",
+        }
+        if set(snapshot.keys()) != required:
+            raise KnowledgeError("snapshot keys do not match the v0 contract")
+        if snapshot["snapshot_version"] not in {1, 2, 3, cls.SNAPSHOT_VERSION}:
+            raise KnowledgeError("unsupported snapshot version")
+        if not isinstance(snapshot["facts"], Mapping):
+            raise KnowledgeError("snapshot facts must be a mapping")
+        if not isinstance(snapshot["records"], Mapping):
+            raise KnowledgeError("snapshot records must be a mapping")
+        if not isinstance(snapshot["actor_records"], Mapping):
+            raise KnowledgeError("snapshot actor_records must be a mapping")
+        if not isinstance(snapshot["obs_counter"], int) or snapshot["obs_counter"] < 0:
+            raise KnowledgeError("invalid obs_counter")
+        if not isinstance(snapshot["report_counter"], int) or snapshot["report_counter"] < 0:
+            raise KnowledgeError("invalid report_counter")
+
+        world = cls()
+        world._facts = deepcopy(dict(snapshot["facts"]))
+        world._records = deepcopy(dict(snapshot["records"]))
+        if snapshot["snapshot_version"] in {1, 2, 3}:
+            for record in world._records.values():
+                if not isinstance(record, Mapping):
+                    raise KnowledgeError("snapshot record must be a mapping")
+                if snapshot["snapshot_version"] == 1:
+                    record["supersedes"] = []
+                record["supersedes_fields"] = {}
+                record["equivalent_to"] = None
+        world._actor_records = deepcopy(dict(snapshot["actor_records"]))
+        world._obs_counter = snapshot["obs_counter"]
+        world._report_counter = snapshot["report_counter"]
+        world._validate_restored_state()
+        return world
+
+    def truth(self, fact_id: str) -> dict[str, Any]:
+        """Host-only truth query. Never pass this object to an NPC as its view."""
+        if fact_id not in self._facts:
+            raise KnowledgeError(f"unknown fact: {fact_id}")
+        return deepcopy(self._facts[fact_id])
+
+    def _validate_restored_state(self) -> None:
+        record_owners: dict[str, int] = {}
+        for actor, record_ids in self._actor_records.items():
+            self._require_id(actor, "snapshot actor")
+            if not isinstance(record_ids, list):
+                raise KnowledgeError("actor record list must be a list")
+            if len(record_ids) != len(set(record_ids)):
+                raise KnowledgeError("actor record list contains duplicate record")
+            for record_id in record_ids:
+                if record_id not in self._records:
+                    raise KnowledgeError("actor references missing record")
+                record = self._records[record_id]
+                if not isinstance(record, Mapping):
+                    raise KnowledgeError("snapshot record must be a mapping")
+                if record.get("actor") != actor:
+                    raise KnowledgeError("record actor mismatch")
+                record_owners[record_id] = record_owners.get(record_id, 0) + 1
+
+        for fact_id, fact in self._facts.items():
+            self._require_id(fact_id, "snapshot fact_id")
+            if not isinstance(fact, Mapping):
+                raise KnowledgeError("snapshot fact must be a mapping")
+            if set(fact.keys()) != {"subject", "predicate", "value", "metadata"}:
+                raise KnowledgeError("invalid restored fact shape")
+            self._require_id(fact["subject"], "snapshot fact subject")
+            self._require_id(fact["predicate"], "snapshot fact predicate")
+            if not isinstance(fact["metadata"], Mapping):
+                raise KnowledgeError("snapshot fact metadata must be a mapping")
+            _require_json_value(fact["value"], "snapshot fact value")
+            _require_json_value(fact["metadata"], "snapshot fact metadata")
+
+        max_obs = 0
+        max_report = 0
+        for record_id, record in self._records.items():
+            if record_owners.get(record_id, 0) != 1:
+                raise KnowledgeError("record must appear exactly once in actor index")
+            required = {"kind", "actor", "details", "source_record", "source_actor", "fact_ref", "supersedes", "supersedes_fields", "equivalent_to"}
+            if set(record.keys()) != required:
+                raise KnowledgeError(f"invalid restored record shape: {record_id}")
+            if record["kind"] not in {"observation", "report"}:
+                raise KnowledgeError("invalid record kind")
+            pattern = r"obs_(\d{6})" if record["kind"] == "observation" else r"rep_(\d{6})"
+            match = re.fullmatch(pattern, record_id)
+            if match is None:
+                raise KnowledgeError("record id does not match record kind")
+            number = int(match.group(1))
+            if record["kind"] == "observation":
+                max_obs = max(max_obs, number)
+            else:
+                max_report = max(max_report, number)
+            if record["fact_ref"] not in self._facts:
+                raise KnowledgeError("record references missing fact")
+            if not isinstance(record["supersedes"], list):
+                raise KnowledgeError("record supersedes must be a list")
+            if len(record["supersedes"]) != len(set(record["supersedes"])):
+                raise KnowledgeError("record supersedes contains duplicates")
+            if not isinstance(record["supersedes_fields"], Mapping):
+                raise KnowledgeError("record supersedes_fields must be a mapping")
+            for target_id, fields in record["supersedes_fields"].items():
+                self._require_id(target_id, "snapshot supersedes_fields record id")
+                if not isinstance(fields, list) or not fields:
+                    raise KnowledgeError("record supersedes_fields values must be non-empty lists")
+                if len(fields) != len(set(fields)):
+                    raise KnowledgeError("record supersedes_fields contains duplicate field")
+                for field in fields:
+                    self._require_id(field, "snapshot superseded field")
+            if not isinstance(record["details"], Mapping) or not record["details"]:
+                raise KnowledgeError("record details must be non-empty mapping")
+            _require_json_value(record["details"], "snapshot record details")
+            equivalent_to = record["equivalent_to"]
+            if equivalent_to is not None:
+                self._require_id(equivalent_to, "snapshot equivalent_to")
+                if record["kind"] != "report":
+                    raise KnowledgeError("only reports may be semantic-equivalent deliveries")
+                if equivalent_to == record_id or equivalent_to not in self._records:
+                    raise KnowledgeError("equivalent_to references invalid record")
+                target = self._records[equivalent_to]
+                if target.get("actor") != record["actor"] or target.get("fact_ref") != record["fact_ref"]:
+                    raise KnowledgeError("equivalent_to must stay within actor and fact lineage")
+                if target.get("equivalent_to") is not None:
+                    raise KnowledgeError("equivalent_to cannot chain through another equivalent delivery")
+                if dict(target.get("details", {})) != dict(record["details"]):
+                    raise KnowledgeError("equivalent delivery payload must match target")
+            if record["kind"] == "observation":
+                if record["source_record"] is not None or record["source_actor"] is not None:
+                    raise KnowledgeError("observation cannot have report provenance")
+            else:
+                source_id = record["source_record"]
+                if source_id not in self._records:
+                    raise KnowledgeError("report references missing source")
+                source = self._records[source_id]
+                if source["actor"] != record["source_actor"]:
+                    raise KnowledgeError("report source actor mismatch")
+                if source["fact_ref"] != record["fact_ref"]:
+                    raise KnowledgeError("report fact lineage mismatch")
+                if not _is_subset(record["details"], source["details"]):
+                    raise KnowledgeError("restored report contains unavailable information")
+                if record["actor"] in self._provenance_actors(source_id):
+                    raise KnowledgeError("restored report contains provenance cycle")
+
+        superseded_by: dict[str, str] = {}
+        for replacement_id, record in self._records.items():
+            for old_id in record["supersedes"]:
+                if old_id not in self._records:
+                    raise KnowledgeError("supersedes references missing record")
+                old = self._records[old_id]
+                if old["actor"] != record["actor"]:
+                    raise KnowledgeError("supersession actor mismatch")
+                if old["fact_ref"] != record["fact_ref"]:
+                    raise KnowledgeError("supersession fact lineage mismatch")
+                if old_id == replacement_id:
+                    raise KnowledgeError("record cannot supersede itself")
+                if old_id in superseded_by:
+                    raise KnowledgeError("record is superseded more than once")
+                superseded_by[old_id] = replacement_id
+
+        field_superseded_by: dict[str, dict[str, str]] = {}
+        for replacement_id, record in self._records.items():
+            for old_id, fields in record["supersedes_fields"].items():
+                if old_id not in self._records:
+                    raise KnowledgeError("supersedes_fields references missing record")
+                old = self._records[old_id]
+                if old["actor"] != record["actor"]:
+                    raise KnowledgeError("field supersession actor mismatch")
+                if old["fact_ref"] != record["fact_ref"]:
+                    raise KnowledgeError("field supersession fact lineage mismatch")
+                if old_id == replacement_id:
+                    raise KnowledgeError("record cannot partially supersede itself")
+                if old_id in record["supersedes"]:
+                    raise KnowledgeError("record cannot be both fully and partially superseded")
+                if old_id in superseded_by:
+                    raise KnowledgeError("cannot partially supersede fully superseded record")
+                target = field_superseded_by.setdefault(old_id, {})
+                for field in fields:
+                    if field not in old["details"]:
+                        raise KnowledgeError("superseded field missing from target record")
+                    if field in target:
+                        raise KnowledgeError("record field is superseded more than once")
+                    target[field] = replacement_id
+
+        for start_id in self._records:
+            seen: set[str] = set()
+            current_id: Optional[str] = start_id
+            while current_id in superseded_by:
+                if current_id in seen:
+                    raise KnowledgeError("cyclic supersession detected")
+                seen.add(current_id)
+                current_id = superseded_by[current_id]
+
+        if self._obs_counter != max_obs:
+            raise KnowledgeError("obs_counter does not match restored records")
+        if self._report_counter != max_report:
+            raise KnowledgeError("report_counter does not match restored records")
+
+    @staticmethod
+    def _require_id(value: str, field: str) -> None:
+        if not isinstance(value, str) or not value.strip():
+            raise KnowledgeError(f"{field} must be a non-empty string")

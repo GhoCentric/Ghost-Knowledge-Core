@@ -1,0 +1,85 @@
+PRODUCT=GHOST_KNOWLEDGE_CORE
+VERSION=0.0.12
+PRIMARY_VALUE=PER_ACTOR_INFORMATION_OWNERSHIP
+
+PUBLIC_OPERATIONS=fact,observe,report,view,snapshot/restore
+HOST_ONLY_DIAGNOSTIC=truth
+
+NO_LLM_REQUIRED=YES
+NO_GRAPH_DATABASE_REQUIRED=YES
+NO_EXTERNAL_SERVER_REQUIRED=YES
+NO_BEHAVIOR_TREE_REPLACEMENT=YES
+NO_NARRATIVE_ENGINE=YES
+NO_WORLD_SIMULATION=YES
+NO_EMOTIONS=YES
+NO_MOTIVES=YES
+NO_ATTENTION=YES
+NO_COMBAT=YES
+NO_QUEST_SYSTEM=YES
+
+HOST_GAME_RETAINS_PERCEPTION_AUTHORITY=YES
+HOST_GAME_RETAINS_REPORTING_BEHAVIOR_AUTHORITY=YES
+HOST_GAME_RETAINS_BEHAVIOR_AUTHORITY=YES
+HOST_GAME_RETAINS_NARRATIVE_AUTHORITY=YES
+WORLD_TRUTH_MUST_NOT_AUTOMATICALLY_BECOME_ACTOR_KNOWLEDGE=YES
+REPORT_MUST_NOT_CONTAIN_INFORMATION_UNAVAILABLE_TO_SPEAKER=YES
+ACTOR_VIEW_MUST_NOT_EXPOSE_AUTHORITATIVE_FACT_PAYLOAD=YES
+SNAPSHOT_RESTORE_MUST_BE_EXACT=YES
+NO_NEW_CMI_RESEARCH=YES
+
+MULTIPLE_ACTORS_MAY_OBSERVE_SAME_FACT=YES
+EACH_OBSERVATION_RETAINS_HOST_SUPPLIED_PERCEPTUAL_PAYLOAD=YES
+CORE_MUST_NOT_CORRECT_OBSERVATION_TO_WORLD_TRUTH=YES
+MULTIPLE_REPORTS_MUST_NOT_DUPLICATE_WORLD_FACT=YES
+INDEPENDENT_OBSERVATION_AND_RELAY_PROVENANCE_MUST_REMAIN_DISTINGUISHABLE=YES
+HOST_GAME_DECIDES_WHETHER_ACTOR_REPORTS=YES
+HOST_GAME_DECIDES_REACTION_TO_KNOWLEDGE=YES
+
+PROVENANCE_CYCLE_RULES
+- A report must never return to an actor already present in that report's provenance chain.
+- Exact repeated delivery of the same source record and payload to the same listener is idempotent.
+- Independent observations of the same world fact remain distinct and may be reported independently.
+- Cycle prevention follows provenance, never shared fact identity.
+
+HARDENING_INVARIANTS
+STRICT_JSON_SAFE_PERSISTENCE=YES
+RESTORED_RECORD_INDEX_MUST_BE_EXACT=YES
+RESTORED_COUNTERS_MUST_MATCH_RECORD_IDS=YES
+REPORT_FACT_LINEAGE_MUST_REMAIN_EXACT=YES
+LONG_RELAY_CHAINS_MUST_NOT_GAIN_INFORMATION=YES
+UNINVOLVED_ACTOR_VIEW_MUST_REMAIN_STABLE_UNDER_INTERLEAVED_ACTIVITY=YES
+CONFLICTING_INDEPENDENT_ACCOUNTS_MUST_COEXIST_WITHOUT_OVERWRITE=YES
+DISTINCT_PARTIAL_REPORTS_MUST_REMAIN_DISTINCT=YES
+EXACT_PARTIAL_REPORT_RETRIES_MUST_BE_IDEMPOTENT=YES
+INFORMATION_MUST_NEVER_REENRICH_DOWNSTREAM=YES
+MID_CHAIN_SNAPSHOT_RESTORE_MUST_PRESERVE_PROVENANCE=YES
+CYCLE_PREVENTION_MUST_SURVIVE_RESTORE_BOUNDARY=YES
+
+CORRECTION_SUPERSESSION_RULES
+- Conflict is not correction: contradictory records coexist unless the host explicitly supersedes them.
+- observe(..., supersedes=[...]) and report(..., supersedes=[...]) may explicitly replace older records held by the same actor.
+- Supersession must stay within one authoritative fact lineage.
+- A record may be superseded at most once; a current replacement may itself be superseded later.
+- Superseded records are never deleted; provenance/history remains inspectable.
+- view(current_only=True) filters superseded records without destroying history.
+- Knowledge Core never decides which conflicting account is more believable.
+- No confidence scoring, belief decay, or behavior policy is implied by supersession.
+- Snapshot v2 preserves supersession exactly; legacy v1 snapshots migrate with all records current.
+
+PARTIAL_SUPERSESSION_RULES
+- Whole-record supersession remains supported for cases where every field is replaced.
+- supersedes_fields={record_id: [field, ...]} replaces only explicitly named top-level fields.
+- Unnamed fields on the older record remain current.
+- Historical details are never mutated or deleted.
+- view(current_only=True) exposes only the still-current fields from partially superseded records.
+- Conflict remains distinct from correction; no partial supersession occurs unless the host explicitly requests it.
+- Knowledge Core does not infer which fields correspond semantically; the host names the fields to replace.
+
+
+DOWNSTREAM_CORRECTION_RULES
+- Supersession is actor-local state.
+- Correcting a source actor's record MUST NOT mutate any downstream actor's prior records.
+- A downstream actor changes only when the host explicitly communicates new information to that actor.
+- Communicated corrections may explicitly supersede whole downstream records or named fields only.
+- Uncorrected fields in a downstream record remain current.
+- No automatic broadcast, telepathic update, or global correction propagation is permitted.
