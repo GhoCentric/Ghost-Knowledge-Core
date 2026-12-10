@@ -150,6 +150,16 @@ view()   59.44x
 report() 54.03x
 ```
 
+Correction-heavy workloads improved too:
+
+```text
+1,000 whole-record corrections: 32.71x faster
+1,000 field corrections:        98.05x faster
+
+5,000 whole-record corrections: 29.17 us mean each
+5,000 field corrections:        35.91 us mean each
+```
+
 These are measurements of the standalone Python core on my phone. They are not claims about Unity or Unreal performance.
 
 See `docs/MEASUREMENT_PLAN.md` for the benchmark scope and limitations.
