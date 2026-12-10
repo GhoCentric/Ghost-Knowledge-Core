@@ -189,26 +189,6 @@ class KnowledgeWorld:
                 return record_id
         return None
 
-    def _superseded_by_index(self) -> dict[str, str]:
-        index: dict[str, str] = {}
-        for replacement_id, record in self._records.items():
-            for old_id in record.get("supersedes", []):
-                if old_id in index:
-                    raise KnowledgeError("record is superseded more than once")
-                index[old_id] = replacement_id
-        return index
-
-    def _field_superseded_by_index(self) -> dict[str, dict[str, str]]:
-        index: dict[str, dict[str, str]] = {}
-        for replacement_id, record in self._records.items():
-            for old_id, fields in record.get("supersedes_fields", {}).items():
-                target = index.setdefault(old_id, {})
-                for field in fields:
-                    if field in target:
-                        raise KnowledgeError("record field is superseded more than once")
-                    target[field] = replacement_id
-        return index
-
     def _actor_supersession_indexes(
         self, actor: str
     ) -> tuple[dict[str, str], dict[str, dict[str, str]]]:
@@ -262,8 +242,7 @@ class KnowledgeWorld:
             raise KnowledgeError("record cannot be both fully and partially superseded")
         if not result:
             return result
-        full_index = self._superseded_by_index()
-        field_index = self._field_superseded_by_index()
+        full_index, field_index = self._actor_supersession_indexes(actor)
         for record_id, fields in result.items():
             if record_id not in self._records:
                 raise KnowledgeError("supersedes_fields references unknown record")
@@ -303,7 +282,7 @@ class KnowledgeWorld:
         result = self._normalize_supersedes(supersedes)
         if not result:
             return result
-        already_superseded = self._superseded_by_index()
+        already_superseded, _ = self._actor_supersession_indexes(actor)
         for record_id in result:
             if record_id not in self._records:
                 raise KnowledgeError("supersedes references unknown record")
@@ -352,7 +331,7 @@ class KnowledgeWorld:
         """
         if supersedes_ids or not supersedes_fields:
             return None
-        field_index = self._field_superseded_by_index()
+        _, field_index = self._actor_supersession_indexes(actor)
         targets: set[str] = set()
         for old_id, fields in supersedes_fields.items():
             if old_id not in self._records:
