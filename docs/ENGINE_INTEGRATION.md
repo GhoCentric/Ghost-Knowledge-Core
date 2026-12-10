@@ -65,6 +65,25 @@ It accepts one JSON command per line and returns one JSON response per line.
 
 This is useful for contract testing and prototypes. It is **not** the final Unreal or Unity runtime integration.
 
+## Host convenience without losing provenance
+
+The low-level `report` operation still uses an exact `source_id`. That is intentional: provenance should identify the exact record that traveled.
+
+Game code should not have to manually manage strings such as `obs_000001` for the common case, though.
+
+The reference bridge therefore also exposes two host-only convenience operations:
+
+```text
+records_for_fact(actor, fact_id)
+report_current_fact(speaker, listener, fact_id)
+```
+
+`records_for_fact` returns every currently valid record fragment the actor holds for that fact, including the exact record ids underneath.
+
+`report_current_fact` sends all of those current fragments. It does **not** guess a "latest" record, merge conflicting accounts, decide which account is believable, or automatically correct stale knowledge already held by the listener.
+
+Explicit correction delivery still uses the low-level correction/supersession operations.
+
 ## Native adapter target
 
 A native adapter only needs to map engine values to:

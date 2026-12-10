@@ -254,3 +254,200 @@ def test_reference_bridge_direct_script_path_and_main(monkeypatch):
 
     rows = [json.loads(line) for line in dst.getvalue().splitlines()]
     assert rows == [{"ok": True, "result": {"fact_id": "f_script"}}]
+
+
+def test_records_for_fact_returns_current_fragments_with_exact_ids():
+    bridge = ReferenceBridge()
+    bridge.dispatch({
+        "op": "fact",
+        "fact_id": "fight_1",
+        "subject": "player",
+        "predicate": "fought_at",
+        "value": "plaza",
+    })
+    bridge.dispatch({
+        "op": "fact",
+        "fact_id": "other_1",
+        "subject": "player",
+        "predicate": "left_by",
+        "value": "car",
+    })
+
+    original = bridge.dispatch({
+        "op": "observe",
+        "actor": "guard_a",
+        "fact_id": "fight_1",
+        "details": {"shirt": "blue", "direction": "west"},
+    })["record_id"]
+
+    correction = bridge.dispatch({
+        "op": "observe",
+        "actor": "guard_a",
+        "fact_id": "fight_1",
+        "details": {"shirt": "gray"},
+        "supersedes_fields": {original: ["shirt"]},
+    })["record_id"]
+
+    bridge.dispatch({
+        "op": "observe",
+        "actor": "guard_a",
+        "fact_id": "other_1",
+        "details": {"vehicle": "sedan"},
+    })
+
+    result = bridge.dispatch({
+        "op": "records_for_fact",
+        "actor": "guard_a",
+        "fact_id": "fight_1",
+    })
+
+    assert result["records"] == [
+        {
+            "record_id": original,
+            "kind": "observation",
+            "details": {"direction": "west"},
+            "source_actor": None,
+            "source_record": None,
+        },
+        {
+            "record_id": correction,
+            "kind": "observation",
+            "details": {"shirt": "gray"},
+            "source_actor": None,
+            "source_record": None,
+        },
+    ]
+
+
+def test_records_for_fact_unknown_fact_is_host_error():
+    bridge = ReferenceBridge()
+    with pytest.raises(BridgeError, match="unknown fact"):
+        bridge.dispatch({
+            "op": "records_for_fact",
+            "actor": "guard_a",
+            "fact_id": "missing",
+        })
+
+
+def test_report_current_fact_sends_all_current_fragments_without_guessing_latest():
+    bridge = ReferenceBridge()
+    bridge.dispatch({
+        "op": "fact",
+        "fact_id": "fight_1",
+        "subject": "player",
+        "predicate": "fought_at",
+        "value": "plaza",
+    })
+
+    original = bridge.dispatch({
+        "op": "observe",
+        "actor": "guard_a",
+        "fact_id": "fight_1",
+        "details": {"shirt": "blue", "direction": "west"},
+    })["record_id"]
+
+    correction = bridge.dispatch({
+        "op": "observe",
+        "actor": "guard_a",
+        "fact_id": "fight_1",
+        "details": {"shirt": "gray"},
+        "supersedes_fields": {original: ["shirt"]},
+    })["record_id"]
+
+    result = bridge.dispatch({
+        "op": "report_current_fact",
+        "speaker": "guard_a",
+        "listener": "guard_b",
+        "fact_id": "fight_1",
+    })
+
+    assert [item["source_id"] for item in result["deliveries"]] == [
+        original,
+        correction,
+    ]
+    assert [item["details"] for item in result["deliveries"]] == [
+        {"direction": "west"},
+        {"shirt": "gray"},
+    ]
+
+    current = bridge.dispatch({
+        "op": "view",
+        "actor": "guard_b",
+        "current_only": True,
+        "include_provenance": True,
+    })
+    assert [item["details"] for item in current["items"]] == [
+        {"direction": "west"},
+        {"shirt": "gray"},
+    ]
+
+
+def test_report_current_fact_with_no_current_records_is_explicit_empty_delivery():
+    bridge = ReferenceBridge()
+    bridge.dispatch({
+        "op": "fact",
+        "fact_id": "fight_1",
+        "subject": "player",
+        "predicate": "fought_at",
+        "value": "plaza",
+    })
+
+    result = bridge.dispatch({
+        "op": "report_current_fact",
+        "speaker": "guard_a",
+        "listener": "guard_b",
+        "fact_id": "fight_1",
+    })
+
+    assert result["deliveries"] == []
+
+
+def test_report_current_fact_does_not_magically_supersede_listener_stale_state():
+    bridge = ReferenceBridge()
+    bridge.dispatch({
+        "op": "fact",
+        "fact_id": "fight_1",
+        "subject": "player",
+        "predicate": "fought_at",
+        "value": "plaza",
+    })
+
+    original = bridge.dispatch({
+        "op": "observe",
+        "actor": "guard_a",
+        "fact_id": "fight_1",
+        "details": {"shirt": "blue"},
+    })["record_id"]
+
+    bridge.dispatch({
+        "op": "report",
+        "speaker": "guard_a",
+        "listener": "guard_b",
+        "source_id": original,
+    })
+
+    bridge.dispatch({
+        "op": "observe",
+        "actor": "guard_a",
+        "fact_id": "fight_1",
+        "details": {"shirt": "gray"},
+        "supersedes": [original],
+    })
+
+    bridge.dispatch({
+        "op": "report_current_fact",
+        "speaker": "guard_a",
+        "listener": "guard_b",
+        "fact_id": "fight_1",
+    })
+
+    current = bridge.dispatch({
+        "op": "view",
+        "actor": "guard_b",
+        "current_only": True,
+    })
+
+    assert [item["details"] for item in current["items"]] == [
+        {"shirt": "blue"},
+        {"shirt": "gray"},
+    ]
