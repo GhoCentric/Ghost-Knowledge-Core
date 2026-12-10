@@ -84,6 +84,8 @@ For the smallest runnable example:
 python demo/quickstart.py
 ```
 
+For the engine-facing reference contract, see `docs/ENGINE_INTEGRATION.md`.
+
 ## Current public operations
 
 ```text
