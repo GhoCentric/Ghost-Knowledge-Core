@@ -1,0 +1,20 @@
+{
+  "name": "com.ghocentric.ghost-knowledge-core",
+  "version": "0.0.1",
+  "displayName": "Ghost Knowledge Core Unity Adapter",
+  "description": "Thin Unity client for the Ghost Knowledge Core engine-neutral bridge contract.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.2"
+  },
+  "author": {
+    "name": "GhoCentric"
+  },
+  "samples": [
+    {
+      "displayName": "Plaza Witness",
+      "description": "Minimal witness-to-officer knowledge flow.",
+      "path": "Samples~/PlazaWitness"
+    }
+  ]
+}

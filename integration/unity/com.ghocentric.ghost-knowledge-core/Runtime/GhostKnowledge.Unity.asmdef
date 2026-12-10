@@ -1,0 +1,8 @@
+{
+  "name": "GhostKnowledge.Unity",
+  "rootNamespace": "GhoCentric.GhostKnowledge",
+  "references": [
+    "Unity.Newtonsoft.Json"
+  ],
+  "autoReferenced": true
+}

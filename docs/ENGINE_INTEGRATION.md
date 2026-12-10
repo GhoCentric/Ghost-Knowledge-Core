@@ -99,6 +99,26 @@ truth (host-only)
 
 The engine keeps authority over perception, behavior, police decisions, navigation, dialogue, combat, timing, and networking.
 
+## Unity prototype
+
+The first Unity adapter lives at:
+
+```text
+integration/unity/com.ghocentric.ghost-knowledge-core
+```
+
+It uses a Unity Package Manager layout and keeps transport separate from the gameplay-facing client.
+
+The prototype uses Unity's Newtonsoft JSON package because Ghost observation/report payloads are dictionary-shaped and should not be flattened just to fit `JsonUtility`.
+
+For local integration testing, `integration/http_bridge.py` exposes the verified reference bridge at:
+
+```text
+http://127.0.0.1:8765/command
+```
+
+This HTTP path is a development transport, not a final shipping-runtime claim.
+
 ## What still needs proof
 
 This reference bridge proves the integration boundary can stay small.
