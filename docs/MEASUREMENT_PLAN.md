@@ -95,3 +95,22 @@ We are not claiming:
 - that Unreal or Unity integration is already easy.
 
 Those need separate evidence.
+
+## HTTP transport benchmark
+
+The Unity prototype currently uses a local HTTP development transport. That transport is benchmarked separately from the core so socket overhead is not confused with Ghost logic cost.
+
+Run:
+
+```bash
+python benchmark/http_transport_benchmark.py
+```
+
+The benchmark reports two layers for 100, 1,000, and 10,000 actors:
+
+- `inprocess_json_bridge`: JSON encode/decode + reference bridge + core, with no socket.
+- `localhost_http_fresh_connection`: the same view command through the real loopback HTTP server with a fresh TCP connection for every request.
+
+For each layer it records mean, median, p95, p99, and sequential requests/second. The HTTP case also records peak Python allocations during the timed loop.
+
+This is telemetry, not a pass/fail performance gate. The fresh-connection HTTP mode is intentionally conservative and describes the current prototype transport. It is not evidence for a final shipping transport.
