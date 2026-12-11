@@ -55,3 +55,28 @@ def test_browser_demo_has_phone_controls():
     assert 'id="next"' in text
     assert 'id="auto"' in text
     assert "Auto play" in text
+
+
+def test_browser_demo_has_explicit_flow_visualization_layer():
+    text = HTML.read_text(encoding="utf-8")
+    assert 'id="flowLine"' in text
+    assert 'id="packet"' in text
+    assert 'id="localRing"' in text
+    assert 'id="blockedX"' in text
+    assert "function renderFlow(step)" in text
+    assert "function changedPayload(step)" in text
+
+
+def test_browser_flow_visuals_distinguish_transfer_local_and_blocked():
+    text = HTML.read_text(encoding="utf-8")
+    assert "transmitted" in text
+    assert "direct/local observation" in text
+    assert "blocked transfer" in text
+    assert 'step.event==="blocked"' in text
+    assert 'step.event==="observe"' in text
+    assert 'step.event==="correction"' in text
+    assert 'packet.classList.add("show","local")' in text
+
+
+def test_browser_flow_visuals_do_not_change_embedded_scenario_data():
+    assert _embedded_data() == build_browser_demo()

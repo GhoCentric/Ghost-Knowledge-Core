@@ -31,3 +31,14 @@ Officer B:
 ```
 
 The repository tests require `scenario.json` and the JSON embedded in `index.html` to exactly equal the state exported by `demo/browser_demo_data.py`. If the Python scenario changes without regenerating the visual demo, tests fail.
+
+## Causal flow visuals
+
+The browser now makes the transfer mechanism explicit:
+
+- transmitted knowledge draws a sender-to-receiver line and payload packet,
+- direct observations use a local green highlight instead of a transmission line,
+- forbidden information transfer uses a red line, payload, and rejection mark,
+- correction packets are computed from the difference between consecutive proven actor states.
+
+The visualization layer does not mutate scenario state. It only renders the already exported verified timeline.
