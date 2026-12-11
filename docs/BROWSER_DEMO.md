@@ -54,3 +54,11 @@ FROM  ->  WHAT MOVED  ->  TO
 Direct observations are labeled as local/world-to-actor events. Forbidden transfers use a red rejection marker. The crossing line/packet overlay is hidden on mobile so the viewer does not have to decode geometry while also reading actor state.
 
 The actor cards remain the authoritative visible knowledge state after each step.
+
+## Auto play behavior
+
+Auto play advances one causal step every 2.1 seconds.
+
+If Auto play is pressed while the demo is already on the final step, it restarts from Step 1 and then continues forward. Pressing Back, Next, or Stop cancels the current auto-play timer cleanly.
+
+The browser uses a chained `setTimeout` rather than `setInterval` so only one pending transition exists at a time.

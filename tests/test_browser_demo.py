@@ -104,3 +104,20 @@ def test_causal_strip_supports_world_local_transfer_and_blocked_events():
     assert 'step.event==="observe"' in text
     assert 'step.event==="correction"' in text
     assert 's="✕"' in text
+
+
+def test_browser_autoplay_uses_timeout_chain_and_restarts_from_end():
+    text = HTML.read_text(encoding="utf-8")
+    assert "function scheduleAuto()" in text
+    assert "setTimeout(" in text
+    assert "clearTimeout(timer)" in text
+    assert "setInterval(" not in text
+    assert "clearInterval(" not in text
+    assert "if(index>=DATA.steps.length-1){index=0;render();}" in text
+
+
+def test_browser_autoplay_button_can_toggle_stop():
+    text = HTML.read_text(encoding="utf-8")
+    assert 'if(timer!==null){stopAuto();return;}' in text
+    assert 'document.getElementById("auto").textContent="Stop"' in text
+    assert 'document.getElementById("auto").textContent="Auto play"' in text
