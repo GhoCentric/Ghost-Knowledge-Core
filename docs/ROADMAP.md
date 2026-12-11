@@ -14,8 +14,9 @@
    - After licensing exists, run the workflow and require actual Unity compile/test evidence before making a Unity compatibility claim.
 
 3. **Playable browser demo**
-   - Small visual witness/dispatch/officer scenario.
-   - Demonstrate asymmetric knowledge and explicit information flow.
+   - Self-contained phone/desktop HTML demo: IMPLEMENTED.
+   - Timeline data is exported from the verified Python bridge scenario.
+   - Repository tests require exact data parity so the visual demo cannot silently drift from proven behavior.
 
 4. **Developer-experience and competitor audit**
    - Setup steps.

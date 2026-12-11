@@ -1,0 +1,33 @@
+# Playable browser demo
+
+The browser demo visualizes the same witness -> dispatch -> officer causal-information scenario already proven against the Python reference bridge.
+
+It is not a second implementation of Ghost logic. `demo/browser_demo_data.py` runs the verified bridge operations and exports the timeline. The HTML embeds that exported state and lets a viewer move through it visually.
+
+## Open on Android
+
+Open:
+
+```text
+demo/browser/index.html
+```
+
+No server, package manager, build step, network connection, or external asset is required.
+
+## Final state
+
+```text
+Officer A:
+- face seen
+- direction west
+- shirt gray
+- vehicle red sedan
+
+Officer B:
+- face seen
+- direction west
+- shirt gray
+- no vehicle
+```
+
+The repository tests require `scenario.json` and the JSON embedded in `index.html` to exactly equal the state exported by `demo/browser_demo_data.py`. If the Python scenario changes without regenerating the visual demo, tests fail.

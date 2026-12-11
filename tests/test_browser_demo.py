@@ -1,0 +1,57 @@
+from html import unescape
+from pathlib import Path
+import json
+import re
+from demo.browser_demo_data import build_browser_demo
+
+ROOT = Path(__file__).resolve().parents[1]
+HTML = ROOT / "demo" / "browser" / "index.html"
+SCENARIO = ROOT / "demo" / "browser" / "scenario.json"
+
+
+def _embedded_data():
+    text = HTML.read_text(encoding="utf-8")
+    match = re.search(r'<script id="scenario-data" type="application/json">(.*?)</script>', text, flags=re.S)
+    assert match is not None
+    return json.loads(unescape(match.group(1)))
+
+
+def test_browser_scenario_json_exactly_matches_python_export():
+    assert json.loads(SCENARIO.read_text(encoding="utf-8")) == build_browser_demo()
+
+
+def test_embedded_browser_data_exactly_matches_python_export():
+    assert _embedded_data() == build_browser_demo()
+
+
+def test_browser_demo_has_required_causal_steps():
+    events = [step["event"] for step in build_browser_demo()["steps"]]
+    assert events == ["world_fact", "observe", "report", "broadcast", "blocked", "observe", "correction", "correction_report", "correction_report", "broadcast"]
+
+
+def test_browser_demo_final_state_is_asymmetric():
+    data = build_browser_demo()
+    officer_a = data["final"]["officer_a"]
+    officer_b = data["final"]["officer_b"]
+    assert any(row.get("vehicle") == "red_sedan" for row in officer_a)
+    assert not any("vehicle" in row for row in officer_b)
+    assert any(row.get("shirt") == "gray" for row in officer_a)
+    assert any(row.get("shirt") == "gray" for row in officer_b)
+
+
+def test_browser_demo_is_self_contained_no_remote_assets():
+    text = HTML.read_text(encoding="utf-8")
+    assert "https://" not in text
+    assert "http://" not in text
+    assert "<link " not in text
+    assert "<script src=" not in text
+    assert "fetch(" not in text
+
+
+def test_browser_demo_has_phone_controls():
+    text = HTML.read_text(encoding="utf-8")
+    assert 'name="viewport"' in text
+    assert 'id="prev"' in text
+    assert 'id="next"' in text
+    assert 'id="auto"' in text
+    assert "Auto play" in text

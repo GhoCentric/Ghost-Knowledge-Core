@@ -1,0 +1,395 @@
+{
+  "actors": [
+    "witness_a",
+    "dispatch",
+    "officer_a",
+    "officer_b"
+  ],
+  "claims": {
+    "both_officers_have_gray_shirt": true,
+    "dispatch_cannot_invent_vehicle": true,
+    "officer_a_has_vehicle": true,
+    "officer_b_has_no_vehicle": true,
+    "snapshot_restore_exact": true
+  },
+  "demo": "ghost_browser_witness_dispatch_officer_v1",
+  "fact_id": "fight_001",
+  "final": {
+    "dispatch": [
+      {
+        "direction": "west",
+        "face_seen": true
+      },
+      {
+        "shirt": "gray"
+      }
+    ],
+    "officer_a": [
+      {
+        "direction": "west",
+        "face_seen": true
+      },
+      {
+        "vehicle": "red_sedan"
+      },
+      {
+        "shirt": "gray"
+      }
+    ],
+    "officer_b": [
+      {
+        "direction": "west",
+        "face_seen": true
+      },
+      {
+        "shirt": "gray"
+      }
+    ],
+    "witness_a": [
+      {
+        "direction": "west",
+        "face_seen": true
+      },
+      {
+        "shirt": "gray"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "emphasis": "No global knowledge",
+      "event": "world_fact",
+      "explanation": "World truth exists, but nobody automatically knows it.",
+      "from": null,
+      "index": 0,
+      "knowledge": {
+        "dispatch": [],
+        "officer_a": [],
+        "officer_b": [],
+        "witness_a": []
+      },
+      "title": "The fight happens",
+      "to": null
+    },
+    {
+      "emphasis": "Partial perception",
+      "event": "observe",
+      "explanation": "The witness sees the face, blue shirt, and westward direction. The vehicle is not observed.",
+      "from": null,
+      "index": 1,
+      "knowledge": {
+        "dispatch": [],
+        "officer_a": [],
+        "officer_b": [],
+        "witness_a": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          }
+        ]
+      },
+      "title": "Witness A sees part of the event",
+      "to": "witness_a"
+    },
+    {
+      "emphasis": "Explicit transfer",
+      "event": "report",
+      "explanation": "Only knowledge owned by the witness moves to dispatch.",
+      "from": "witness_a",
+      "index": 2,
+      "knowledge": {
+        "dispatch": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          }
+        ],
+        "officer_a": [],
+        "officer_b": [],
+        "witness_a": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          }
+        ]
+      },
+      "title": "Witness A calls dispatch",
+      "to": "dispatch"
+    },
+    {
+      "emphasis": "No invented vehicle",
+      "event": "broadcast",
+      "explanation": "Officer A receives face, shirt, and direction\u2014but still no vehicle.",
+      "from": "dispatch",
+      "index": 3,
+      "knowledge": {
+        "dispatch": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          }
+        ],
+        "officer_a": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          }
+        ],
+        "officer_b": [],
+        "witness_a": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          }
+        ]
+      },
+      "title": "Dispatch briefs Officer A",
+      "to": "officer_a"
+    },
+    {
+      "emphasis": "BLOCKED: unavailable to speaker",
+      "event": "blocked",
+      "explanation": "Ghost rejects the transfer because dispatch never knew a vehicle.",
+      "from": "dispatch",
+      "index": 4,
+      "knowledge": {
+        "dispatch": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          }
+        ],
+        "officer_a": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          }
+        ],
+        "officer_b": [],
+        "witness_a": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          }
+        ]
+      },
+      "title": "Dispatch tries to invent a vehicle",
+      "to": "officer_b"
+    },
+    {
+      "emphasis": "Local knowledge",
+      "event": "observe",
+      "explanation": "The vehicle becomes Officer A's private direct observation. Officer B remains unaware.",
+      "from": null,
+      "index": 5,
+      "knowledge": {
+        "dispatch": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          }
+        ],
+        "officer_a": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          },
+          {
+            "vehicle": "red_sedan"
+          }
+        ],
+        "officer_b": [],
+        "witness_a": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          }
+        ]
+      },
+      "title": "Officer A sees the red sedan",
+      "to": "officer_a"
+    },
+    {
+      "emphasis": "No teleporting correction",
+      "event": "correction",
+      "explanation": "Witness A now knows gray. Dispatch and both officers remain stale until the correction travels.",
+      "from": null,
+      "index": 6,
+      "knowledge": {
+        "dispatch": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          }
+        ],
+        "officer_a": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          },
+          {
+            "vehicle": "red_sedan"
+          }
+        ],
+        "officer_b": [],
+        "witness_a": [
+          {
+            "direction": "west",
+            "face_seen": true
+          },
+          {
+            "shirt": "gray"
+          }
+        ]
+      },
+      "title": "Witness A corrects the shirt color",
+      "to": "witness_a"
+    },
+    {
+      "emphasis": "Correction moved one hop",
+      "event": "correction_report",
+      "explanation": "Dispatch updates from blue to gray. Officer A is still stale.",
+      "from": "witness_a",
+      "index": 7,
+      "knowledge": {
+        "dispatch": [
+          {
+            "direction": "west",
+            "face_seen": true
+          },
+          {
+            "shirt": "gray"
+          }
+        ],
+        "officer_a": [
+          {
+            "direction": "west",
+            "face_seen": true,
+            "shirt": "blue"
+          },
+          {
+            "vehicle": "red_sedan"
+          }
+        ],
+        "officer_b": [],
+        "witness_a": [
+          {
+            "direction": "west",
+            "face_seen": true
+          },
+          {
+            "shirt": "gray"
+          }
+        ]
+      },
+      "title": "Witness sends the correction",
+      "to": "dispatch"
+    },
+    {
+      "emphasis": "Shared correction + local vehicle",
+      "event": "correction_report",
+      "explanation": "Officer A updates to gray and still retains the locally observed red sedan.",
+      "from": "dispatch",
+      "index": 8,
+      "knowledge": {
+        "dispatch": [
+          {
+            "direction": "west",
+            "face_seen": true
+          },
+          {
+            "shirt": "gray"
+          }
+        ],
+        "officer_a": [
+          {
+            "direction": "west",
+            "face_seen": true
+          },
+          {
+            "vehicle": "red_sedan"
+          },
+          {
+            "shirt": "gray"
+          }
+        ],
+        "officer_b": [],
+        "witness_a": [
+          {
+            "direction": "west",
+            "face_seen": true
+          },
+          {
+            "shirt": "gray"
+          }
+        ]
+      },
+      "title": "Dispatch corrects Officer A",
+      "to": "officer_a"
+    },
+    {
+      "emphasis": "Asymmetric final knowledge",
+      "event": "broadcast",
+      "explanation": "Officer B gets the corrected shared knowledge, but never receives Officer A's private vehicle observation.",
+      "from": "dispatch",
+      "index": 9,
+      "knowledge": {
+        "dispatch": [
+          {
+            "direction": "west",
+            "face_seen": true
+          },
+          {
+            "shirt": "gray"
+          }
+        ],
+        "officer_a": [
+          {
+            "direction": "west",
+            "face_seen": true
+          },
+          {
+            "vehicle": "red_sedan"
+          },
+          {
+            "shirt": "gray"
+          }
+        ],
+        "officer_b": [
+          {
+            "direction": "west",
+            "face_seen": true
+          },
+          {
+            "shirt": "gray"
+          }
+        ],
+        "witness_a": [
+          {
+            "direction": "west",
+            "face_seen": true
+          },
+          {
+            "shirt": "gray"
+          }
+        ]
+      },
+      "title": "Dispatch briefs Officer B",
+      "to": "officer_b"
+    }
+  ]
+}
