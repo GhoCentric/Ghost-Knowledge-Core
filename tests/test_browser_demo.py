@@ -80,3 +80,27 @@ def test_browser_flow_visuals_distinguish_transfer_local_and_blocked():
 
 def test_browser_flow_visuals_do_not_change_embedded_scenario_data():
     assert _embedded_data() == build_browser_demo()
+
+
+def test_mobile_demo_has_explicit_causal_strip():
+    text = HTML.read_text(encoding="utf-8")
+    assert 'id="causalStrip"' in text
+    assert 'id="causalFrom"' in text
+    assert 'id="causalPayload"' in text
+    assert 'id="causalTo"' in text
+    assert "function renderCausalStrip(step)" in text
+
+
+def test_mobile_demo_hides_crossing_flow_layer():
+    text = HTML.read_text(encoding="utf-8")
+    assert ".flow-layer{display:none}" in text
+    assert 'id="flowLine"' in text
+
+
+def test_causal_strip_supports_world_local_transfer_and_blocked_events():
+    text = HTML.read_text(encoding="utf-8")
+    assert 'step.event==="world_fact"' in text
+    assert 'step.event==="blocked"' in text
+    assert 'step.event==="observe"' in text
+    assert 'step.event==="correction"' in text
+    assert 's="✕"' in text

@@ -42,3 +42,15 @@ The browser now makes the transfer mechanism explicit:
 - correction packets are computed from the difference between consecutive proven actor states.
 
 The visualization layer does not mutate scenario state. It only renders the already exported verified timeline.
+
+## Mobile clarity layout
+
+On phone-sized screens, the demo now prioritizes a simple causal strip above the scene:
+
+```text
+FROM  ->  WHAT MOVED  ->  TO
+```
+
+Direct observations are labeled as local/world-to-actor events. Forbidden transfers use a red rejection marker. The crossing line/packet overlay is hidden on mobile so the viewer does not have to decode geometry while also reading actor state.
+
+The actor cards remain the authoritative visible knowledge state after each step.
