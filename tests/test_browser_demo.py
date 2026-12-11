@@ -121,3 +121,17 @@ def test_browser_autoplay_button_can_toggle_stop():
     assert 'if(timer!==null){stopAuto();return;}' in text
     assert 'document.getElementById("auto").textContent="Stop"' in text
     assert 'document.getElementById("auto").textContent="Auto play"' in text
+
+
+def test_browser_demo_has_single_vehicle_what_if_branch():
+    text = HTML.read_text(encoding="utf-8")
+    assert 'id="whatIf"' in text
+    assert 'id="keepLocal"' in text
+    assert 'id="reportVehicle"' in text
+    assert "Officer A now knows the red sedan" in text
+    assert 'branchChoice="local"' in text
+    assert 'branchChoice="report"' in text
+
+
+def test_what_if_branch_does_not_mutate_verified_timeline_data():
+    assert _embedded_data() == build_browser_demo()

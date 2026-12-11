@@ -62,3 +62,25 @@ Auto play advances one causal step every 2.1 seconds.
 If Auto play is pressed while the demo is already on the final step, it restarts from Step 1 and then continues forward. Pressing Back, Next, or Stop cancels the current auto-play timer cleanly.
 
 The browser uses a chained `setTimeout` rather than `setInterval` so only one pending transition exists at a time.
+
+## Interactive vehicle branch
+
+At the step where Officer A directly observes the red sedan, the demo exposes one deliberate what-if choice:
+
+```text
+Keep vehicle local
+or
+Report vehicle to Dispatch
+```
+
+If kept local, Officer B remains vehicle-blind.
+
+If Officer A reports the sedan to Dispatch, Dispatch now has legitimate vehicle knowledge and could pass it to Officer B.
+
+The branch is explanatory and does not mutate the verified linear timeline embedded in the demo. The canonical scenario remains unchanged and parity-tested.
+
+## GitHub Pages
+
+The repository includes `.github/workflows/pages-demo.yml`, which deploys `demo/browser/index.html` as the site root using GitHub Pages Actions.
+
+Before the first deployment, set the repository Pages source to GitHub Actions under Settings -> Pages -> Build and deployment -> Source.
