@@ -58,3 +58,42 @@ def test_unity_sample_is_small_and_uses_fact_level_helper():
     assert "ViewAsync" in sample
     assert "obs_000001" not in sample
     assert len(sample.splitlines()) < 70
+
+
+def test_unity_editor_test_assembly_exists_and_references_runtime():
+    asmdef = json.loads(
+        (
+            PKG
+            / "Tests"
+            / "Editor"
+            / "GhostKnowledge.Unity.Editor.Tests.asmdef"
+        ).read_text(encoding="utf-8")
+    )
+
+    assert asmdef["name"] == "GhostKnowledge.Unity.Editor.Tests"
+    assert "GhostKnowledge.Unity" in asmdef["references"]
+    assert "Unity.Newtonsoft.Json" in asmdef["references"]
+    assert asmdef["optionalUnityReferences"] == ["TestAssemblies"]
+    assert asmdef["includePlatforms"] == ["Editor"]
+
+
+def test_unity_contract_tests_cover_all_game_facing_client_methods():
+    source = (
+        PKG
+        / "Tests"
+        / "Editor"
+        / "GhostKnowledgeClientTests.cs"
+    ).read_text(encoding="utf-8")
+
+    for method in (
+        "FactAsync",
+        "ObserveAsync",
+        "ReportCurrentFactAsync",
+        "RecordsForFactAsync",
+        "ViewAsync",
+    ):
+        assert method in source
+
+    assert "source_id" in source
+    assert "Is.Null" in source
+    assert "HttpGhostTransport" in source

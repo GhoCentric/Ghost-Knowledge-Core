@@ -1,0 +1,16 @@
+{
+  "name": "GhostKnowledge.Unity.Editor.Tests",
+  "rootNamespace": "GhoCentric.GhostKnowledge.Tests",
+  "references": [
+    "GhostKnowledge.Unity",
+    "Unity.Newtonsoft.Json"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "autoReferenced": false
+}

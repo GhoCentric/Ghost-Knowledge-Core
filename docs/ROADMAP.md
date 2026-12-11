@@ -7,10 +7,11 @@
    - Measure latency, throughput, memory, and actor-count scaling.
 
 2. **Cloud Unity validation**
-   - Add Unity package tests.
-   - Add GitHub Actions/GameCI workflow.
-   - Attempt real Unity package import/compile/test in cloud CI.
-   - Treat Unity licensing/activation as an explicit gate, not an assumed success.
+   - Unity package EditMode tests: PREPARED.
+   - GitHub Actions/GameCI workflow: PREPARED.
+   - Target editor: Unity 6000.7.0f1.
+   - Cloud execution: BLOCKED until a Unity Personal `.ulf` license can be generated once through Unity Hub and stored as GitHub Actions secrets.
+   - After licensing exists, run the workflow and require actual Unity compile/test evidence before making a Unity compatibility claim.
 
 3. **Playable browser demo**
    - Small visual witness/dispatch/officer scenario.
