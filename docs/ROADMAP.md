@@ -79,3 +79,18 @@ Track this as maintenance rather than a current blocker:
 - keep the Pages workflow warning-free when supported upstream versions make that possible.
 
 Do not change working action versions merely to silence the warning unless the replacement versions are current and the deployment is re-verified.
+
+## State-boundary assurance hypothesis
+
+Research-only; do not pivot the product yet.
+
+Test whether Ghost's strongest reusable value is assurance at state boundaries rather than NPC runtime behavior: detecting unauthorized propagation, stale overwrite, contradictory ownership, malformed history/correction edges, and replay/restore divergence between subsystems.
+
+Required before any product claim:
+- finish correction failure classification,
+- isolate substantive failures from exact-compatibility blockers,
+- build a minimal non-Ghost assertion/property-test competitor,
+- inject controlled cross-system state-leak faults,
+- compare detection, false positives, integration burden, and implementation complexity.
+
+If ordinary testing catches the same faults more cheaply, reject this hypothesis.
