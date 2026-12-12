@@ -94,3 +94,9 @@ Required before any product claim:
 - compare detection, false positives, integration burden, and implementation complexity.
 
 If ordinary testing catches the same faults more cheaply, reject this hypothesis.
+
+### DIY substantive correction-integrity candidate
+
+After compatibility unmasking, all 11 exact-compatibility blockers were confirmed surface-only. The next comparison must therefore target only substantive current-state gaps: 14 fail-closed integrity failures plus 1 behavioral-semantic failure. Keep legacy snapshot migration and cosmetic compatibility out of the candidate unless later product requirements justify them.
+
+Measure the baseline DIY implementation plus the integrity add-on against the current 54-test correction contract (55 extracted tests minus the intentionally excluded legacy-migration case).
