@@ -135,3 +135,24 @@ def test_browser_demo_has_single_vehicle_what_if_branch():
 
 def test_what_if_branch_does_not_mutate_verified_timeline_data():
     assert _embedded_data() == build_browser_demo()
+
+
+def test_browser_demo_has_scene_context_and_distinct_world_reference():
+    text = HTML.read_text(encoding="utf-8")
+    assert 'aria-label="Scene context and world reference"' in text
+    assert 'id="worldReference"' in text
+    assert "Player / World Reference" in text
+    assert "OBJECTIVE SCENE" in text
+    assert "A player gets into a fight in the plaza." in text
+
+
+def test_world_reference_explains_non_omniscience():
+    text = HTML.read_text(encoding="utf-8")
+    assert "shirt: gray" in text
+    assert "direction: west" in text
+    assert "vehicle: red sedan" in text
+    assert "World truth is not automatically NPC knowledge." in text
+
+
+def test_scene_context_does_not_change_verified_browser_timeline():
+    assert _embedded_data() == build_browser_demo()

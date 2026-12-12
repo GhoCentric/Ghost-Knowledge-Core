@@ -37,3 +37,19 @@ Do not add unrelated AI, behavior, emotion, narrative, combat, quest, or world-s
 The product remains:
 
 > A small knowledge layer that prevents NPC information from becoming magically global.
+
+## Future maintenance
+
+### GitHub Pages Actions / Node runtime
+
+The public Pages deployment currently succeeds, but GitHub reports a Node.js 20 deprecation warning for parts of the Pages action stack.
+
+Track this as maintenance rather than a current blocker:
+
+- periodically re-check the current releases of `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages`,
+- update the pinned Pages action versions when upstream releases remove the deprecated Node runtime warning,
+- re-run the Pages deployment after any action-version bump,
+- verify the public browser demo still loads and the interactive controls still work,
+- keep the Pages workflow warning-free when supported upstream versions make that possible.
+
+Do not change working action versions merely to silence the warning unless the replacement versions are current and the deployment is re-verified.

@@ -84,3 +84,21 @@ The branch is explanatory and does not mutate the verified linear timeline embed
 The repository includes `.github/workflows/pages-demo.yml`, which deploys `demo/browser/index.html` as the site root using GitHub Pages Actions.
 
 Before the first deployment, set the repository Pages source to GitHub Actions under Settings -> Pages -> Build and deployment -> Source.
+
+## Scene and world reference
+
+The public demo now starts with a short scene description and a visually distinct `Player / World Reference` panel.
+
+The panel explains the objective reference used by the demonstration:
+
+```text
+player shirt: gray
+direction: west
+vehicle: red sedan
+```
+
+It also states the core rule directly:
+
+> World truth is not automatically NPC knowledge.
+
+This panel is explanatory presentation context. It does not add a new Ghost runtime authority layer or mutate the verified 10-step timeline. The actor cards remain each actor's current knowledge state.
