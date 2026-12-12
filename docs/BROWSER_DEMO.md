@@ -102,3 +102,19 @@ It also states the core rule directly:
 > World truth is not automatically NPC knowledge.
 
 This panel is explanatory presentation context. It does not add a new Ghost runtime authority layer or mutate the verified 10-step timeline. The actor cards remain each actor's current knowledge state.
+
+## Pages deployment ordering
+
+The Pages workflow uses two jobs:
+
+```text
+build
+  -> prepare _site
+  -> upload github-pages artifact
+
+deploy
+  -> needs: build
+  -> deploy uploaded artifact
+```
+
+This ordering prevents the deploy action from racing the Pages artifact upload.
