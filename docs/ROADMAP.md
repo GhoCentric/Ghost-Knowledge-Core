@@ -122,3 +122,21 @@ land in exactly one bucket, totals must reconcile to the full core, and
 unattributed symbols fail the experiment. Compare the same buckets against the
 flattened DIY candidate. Do not interpret bucket size alone as product value and
 do not score an aggregate winner.
+
+### Split-cost validation experiment
+
+The residual-complexity attribution found that persistence/restore accounts for
+most of Ghost's structural residual over the flattened 54/54 correction
+candidate.
+
+Test whether this is separable assurance value rather than mandatory runtime
+complexity:
+
+- prove whether ordinary fact/observe/report/view/snapshot paths depend on the
+  strict restored-state validator,
+- compare shallow structural reconstruction against strict Ghost verification
+  on controlled persisted-state corruptions,
+- measure strict-validation cost separately from reconstruction cost,
+- keep timing as telemetry,
+- reject the assurance-layer hypothesis if ordinary validation catches the same
+  faults or strict validation cannot be separated cleanly from runtime behavior.
