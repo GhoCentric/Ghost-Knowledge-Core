@@ -23,12 +23,33 @@
    - Public API/concepts.
    - Integration lines.
    - Logic Ghost removes compared with building the same behavior manually.
+   - Identify whether Python/runtime boundaries are a material adoption blocker before committing to a native port.
 
-5. **Mac/desktop Unity verification when available**
+5. **Evaluation-license decision**
+   - Decide what outside developers are legally allowed to do with the prototype.
+   - Prefer an evaluation path that allows real prototyping without granting accidental production/redistribution rights.
+   - Keep commercial/shipped-game licensing separate from evaluation permission if that best fits the product.
+   - Update the repository license/status language only after the terms are intentionally chosen.
+
+6. **Zero-Python native runtime decision**
+   - Use the developer-experience audit to decide whether the core itself should be implemented natively in C#.
+   - Do not translate Python line-for-line just to claim a port.
+   - Freeze the observable behavior contract first.
+   - Build parity vectors from the Python implementation and verified scenarios.
+
+7. **Native C# parity implementation — if authorized by Step 6**
+   - Implement the smallest idiomatic C# core that matches the frozen behavior contract.
+   - Require exact parity for observations, reports, provenance, corrections, out-of-order delivery, actor isolation, and snapshot/restore.
+   - Keep the native API tiny and engine-neutral.
+   - Unity/Godot-facing adapters should consume the native core rather than require Python or HTTP.
+   - Do not retire the Python reference implementation until parity evidence is complete.
+
+8. **Mac/desktop Unity verification when available**
    - Interactive package import.
    - Play Mode scene.
    - Human-observed integration friction.
    - Real engine profiling.
+   - If a native C# core exists by then, validate that implementation rather than the Python HTTP prototype.
 
 ## Anti-drift rule
 

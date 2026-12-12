@@ -1,6 +1,12 @@
 # Ghost Knowledge Core
 
-Ghost Knowledge Core is a small Python tool for game NPCs.
+**[Try the live interactive demo](https://ghocentric.github.io/Ghost-Knowledge-Core/)**
+
+Ghost Knowledge Core is a small deterministic knowledge layer for game NPCs.
+
+- **Stop NPCs from magically knowing everything.**
+- **NPCs only know what they actually perceive or are explicitly told.**
+- **Keep your existing AI, behavior trees, dialogue, combat, and game logic.**
 
 Its job is simple: **help each NPC know only what that NPC actually saw or was told.**
 
