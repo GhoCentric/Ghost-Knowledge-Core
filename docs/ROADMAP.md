@@ -109,3 +109,16 @@ passing semantics into one standalone implementation with no inheritance or
 runtime dependency on the prior DIY candidates. Re-run the same 54-test
 contract, 100% statement/branch coverage, and structural no-duplication gates
 before interpreting implementation-size differences.
+
+### Residual complexity attribution
+
+After the flattened DIY candidate reached 54/54 substantive current-state
+correction parity at materially lower structural complexity than the full Ghost
+core, attribute Ghost's remaining AST statements and decision nodes by
+responsibility before authorizing another implementation experiment.
+
+Require exhaustive attribution: every production statement and decision must
+land in exactly one bucket, totals must reconcile to the full core, and
+unattributed symbols fail the experiment. Compare the same buckets against the
+flattened DIY candidate. Do not interpret bucket size alone as product value and
+do not score an aggregate winner.

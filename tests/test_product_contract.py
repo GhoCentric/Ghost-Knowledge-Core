@@ -29,6 +29,7 @@ def test_constitution_names_non_negotiable_product_boundaries():
         "FAIL_CLOSED_ON_INVALID_OR_CORRUPT_STATE=YES",
         "IMPLEMENTATIONS_MUST_PRESERVE_OBSERVABLE_CONTRACT=YES",
         "CORE_SCOPE_MUST_REMAIN_KNOWLEDGE_OWNERSHIP=YES",
+        "TRACK_INFORMATION_ONLY_WHEN_OWNERSHIP_TRANSFER_PROVENANCE_OR_ABSENCE_CAN_AFFECT_OBSERVABLE_BEHAVIOR=YES",
     )
     for token in required:
         assert token in text
