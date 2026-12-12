@@ -23,6 +23,9 @@
    - Public API/concepts.
    - Integration lines.
    - Logic Ghost removes compared with building the same behavior manually.
+   - Build a credible DIY dictionary/component substitute and measure where edge-case plumbing actually appears.
+   - Separate baseline/world-role knowledge from acquired episodic knowledge in the audit; do not give Ghost credit for a public capability it does not currently expose.
+   - Map developer terminology/substitutes (blackboards, knowledge graphs, world state, belief/memory stores, GOAP state) so competitor research is not limited by our own vocabulary.
    - Identify whether Python/runtime boundaries are a material adoption blocker before committing to a native port.
 
 5. **Evaluation-license decision**
