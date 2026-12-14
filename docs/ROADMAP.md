@@ -140,3 +140,30 @@ complexity:
 - keep timing as telemetry,
 - reject the assurance-layer hypothesis if ordinary validation catches the same
   faults or strict validation cannot be separated cleanly from runtime behavior.
+
+### Credible validator adversarial benchmark
+
+The split-cost experiment established that strict Ghost validation is separable
+from ordinary runtime behavior and catches semantic corruption missed by a
+deliberately shallow structural restore.
+
+That control was intentionally weak. Before treating assurance as differentiated
+value, compare Ghost against an independently written credible semantic
+validator that a competent developer could reasonably build from the snapshot
+contract.
+
+Requirements:
+
+- freeze the credible validator before scoring,
+- do not call Ghost private validation helpers,
+- use a deterministic mutation corpus derived from state relationships rather
+  than copied production test nodeids,
+- compare detection by fault class,
+- measure false positives on valid snapshots,
+- measure validator AST/decision/line complexity,
+- record validation latency as telemetry,
+- never make Ghost winning a completion gate.
+
+If a materially smaller credible validator catches essentially the same fault
+set at comparable cost, weaken or reject the state-boundary assurance
+differentiation hypothesis.
