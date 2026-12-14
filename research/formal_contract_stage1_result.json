@@ -1,0 +1,477 @@
+{
+  "case_count": 24,
+  "disagreements": {
+    "credible": [],
+    "ghost": []
+  },
+  "expected_accepts": 1,
+  "expected_rejects": 23,
+  "experiment": "formal_contract_stage1_v1",
+  "rows": [
+    {
+      "case": "grid:a:a:f:1",
+      "credible": {
+        "reason": "actor provenance cycle",
+        "rejected": true
+      },
+      "expected": [
+        "ACTOR_REPEAT"
+      ],
+      "ghost": {
+        "reason": "restored report contains provenance cycle",
+        "rejected": true
+      },
+      "oracle": [
+        "ACTOR_REPEAT"
+      ],
+      "snapshot_sha256": "2840356426cbc7d0276fee394d66e5d47916fd18bf5b032cffddc4d2a94a43c8"
+    },
+    {
+      "case": "grid:a:a:f:2",
+      "credible": {
+        "reason": "invented report payload",
+        "rejected": true
+      },
+      "expected": [
+        "ACTOR_REPEAT",
+        "PAYLOAD"
+      ],
+      "ghost": {
+        "reason": "restored report contains unavailable information",
+        "rejected": true
+      },
+      "oracle": [
+        "ACTOR_REPEAT",
+        "PAYLOAD"
+      ],
+      "snapshot_sha256": "5ad7d45c829638f2a631fcebd7a1cc302d25d9a5fcb68ec31b8197585c663edd"
+    },
+    {
+      "case": "grid:a:a:g:1",
+      "credible": {
+        "reason": "source fact",
+        "rejected": true
+      },
+      "expected": [
+        "ACTOR_REPEAT",
+        "LINEAGE"
+      ],
+      "ghost": {
+        "reason": "report fact lineage mismatch",
+        "rejected": true
+      },
+      "oracle": [
+        "ACTOR_REPEAT",
+        "LINEAGE"
+      ],
+      "snapshot_sha256": "c2fb018ebd8714c7dbdbc4b6ae4729ade91927ff4ccc07beddf1fc585db42d82"
+    },
+    {
+      "case": "grid:a:a:g:2",
+      "credible": {
+        "reason": "source fact",
+        "rejected": true
+      },
+      "expected": [
+        "ACTOR_REPEAT",
+        "LINEAGE",
+        "PAYLOAD"
+      ],
+      "ghost": {
+        "reason": "report fact lineage mismatch",
+        "rejected": true
+      },
+      "oracle": [
+        "ACTOR_REPEAT",
+        "LINEAGE",
+        "PAYLOAD"
+      ],
+      "snapshot_sha256": "b055ecd4e5844819cda10e80e9606326fadc5f6a29dd0c7b6e60c2bc764efaa2"
+    },
+    {
+      "case": "grid:a:c:f:1",
+      "credible": {
+        "reason": "source actor",
+        "rejected": true
+      },
+      "expected": [
+        "ACTOR_REPEAT",
+        "SPEAKER"
+      ],
+      "ghost": {
+        "reason": "report source actor mismatch",
+        "rejected": true
+      },
+      "oracle": [
+        "ACTOR_REPEAT",
+        "SPEAKER"
+      ],
+      "snapshot_sha256": "e7d286d9b02aaa7f880a28758d76761555c7bc77ccb5e94197d804ec3b513fcc"
+    },
+    {
+      "case": "grid:a:c:f:2",
+      "credible": {
+        "reason": "source actor",
+        "rejected": true
+      },
+      "expected": [
+        "ACTOR_REPEAT",
+        "PAYLOAD",
+        "SPEAKER"
+      ],
+      "ghost": {
+        "reason": "report source actor mismatch",
+        "rejected": true
+      },
+      "oracle": [
+        "ACTOR_REPEAT",
+        "PAYLOAD",
+        "SPEAKER"
+      ],
+      "snapshot_sha256": "0e036ef6793196799224d43b0977e3147edabcddacb9b8248ae0c35666ba1186"
+    },
+    {
+      "case": "grid:a:c:g:1",
+      "credible": {
+        "reason": "source actor",
+        "rejected": true
+      },
+      "expected": [
+        "ACTOR_REPEAT",
+        "LINEAGE",
+        "SPEAKER"
+      ],
+      "ghost": {
+        "reason": "report source actor mismatch",
+        "rejected": true
+      },
+      "oracle": [
+        "ACTOR_REPEAT",
+        "LINEAGE",
+        "SPEAKER"
+      ],
+      "snapshot_sha256": "4ecd5d784fc6e623d7a105255799239d469e684e8c2c410f46e456b02cc14aef"
+    },
+    {
+      "case": "grid:a:c:g:2",
+      "credible": {
+        "reason": "source actor",
+        "rejected": true
+      },
+      "expected": [
+        "ACTOR_REPEAT",
+        "LINEAGE",
+        "PAYLOAD",
+        "SPEAKER"
+      ],
+      "ghost": {
+        "reason": "report source actor mismatch",
+        "rejected": true
+      },
+      "oracle": [
+        "ACTOR_REPEAT",
+        "LINEAGE",
+        "PAYLOAD",
+        "SPEAKER"
+      ],
+      "snapshot_sha256": "c37776cb564039301947f8ccc6b09d98c4aa0ec2908ea7ce13f694f831a2a2c8"
+    },
+    {
+      "case": "grid:b:a:f:1",
+      "credible": {
+        "reason": null,
+        "rejected": false
+      },
+      "expected": [],
+      "ghost": {
+        "reason": null,
+        "rejected": false
+      },
+      "oracle": [],
+      "snapshot_sha256": "0798d37c7bbfd56232a0080429c8f7862fb47d3eb9db689392630bec2e2d2c30"
+    },
+    {
+      "case": "grid:b:a:f:2",
+      "credible": {
+        "reason": "invented report payload",
+        "rejected": true
+      },
+      "expected": [
+        "PAYLOAD"
+      ],
+      "ghost": {
+        "reason": "restored report contains unavailable information",
+        "rejected": true
+      },
+      "oracle": [
+        "PAYLOAD"
+      ],
+      "snapshot_sha256": "a6a4008e9f1ebbd2e72ffbf0cc8000f217931dc9a991a5c4c4e166737809fae2"
+    },
+    {
+      "case": "grid:b:a:g:1",
+      "credible": {
+        "reason": "source fact",
+        "rejected": true
+      },
+      "expected": [
+        "LINEAGE"
+      ],
+      "ghost": {
+        "reason": "report fact lineage mismatch",
+        "rejected": true
+      },
+      "oracle": [
+        "LINEAGE"
+      ],
+      "snapshot_sha256": "5e96414e0e5993b75d600d3b72a26fa862e03f865ba81d6db9489b654c7d1495"
+    },
+    {
+      "case": "grid:b:a:g:2",
+      "credible": {
+        "reason": "source fact",
+        "rejected": true
+      },
+      "expected": [
+        "LINEAGE",
+        "PAYLOAD"
+      ],
+      "ghost": {
+        "reason": "report fact lineage mismatch",
+        "rejected": true
+      },
+      "oracle": [
+        "LINEAGE",
+        "PAYLOAD"
+      ],
+      "snapshot_sha256": "377b7d5b13db943b96cb8e4ab4cd5eafc85b0ddf04e85305e4e0f2ca7b2e0a45"
+    },
+    {
+      "case": "grid:b:c:f:1",
+      "credible": {
+        "reason": "source actor",
+        "rejected": true
+      },
+      "expected": [
+        "SPEAKER"
+      ],
+      "ghost": {
+        "reason": "report source actor mismatch",
+        "rejected": true
+      },
+      "oracle": [
+        "SPEAKER"
+      ],
+      "snapshot_sha256": "a7da6b1e05cb88cdf270e42ccfb648b2c5d1147a47529bd923527cdfbdf38777"
+    },
+    {
+      "case": "grid:b:c:f:2",
+      "credible": {
+        "reason": "source actor",
+        "rejected": true
+      },
+      "expected": [
+        "PAYLOAD",
+        "SPEAKER"
+      ],
+      "ghost": {
+        "reason": "report source actor mismatch",
+        "rejected": true
+      },
+      "oracle": [
+        "PAYLOAD",
+        "SPEAKER"
+      ],
+      "snapshot_sha256": "08856343e80dff596bb36f3f6171743ea6e52014bae674fb46c228ace26bd633"
+    },
+    {
+      "case": "grid:b:c:g:1",
+      "credible": {
+        "reason": "source actor",
+        "rejected": true
+      },
+      "expected": [
+        "LINEAGE",
+        "SPEAKER"
+      ],
+      "ghost": {
+        "reason": "report source actor mismatch",
+        "rejected": true
+      },
+      "oracle": [
+        "LINEAGE",
+        "SPEAKER"
+      ],
+      "snapshot_sha256": "4ed4ac1249c901bab3cf234962a0076bed05386a47999b2e4661fea74a3677c6"
+    },
+    {
+      "case": "grid:b:c:g:2",
+      "credible": {
+        "reason": "source actor",
+        "rejected": true
+      },
+      "expected": [
+        "LINEAGE",
+        "PAYLOAD",
+        "SPEAKER"
+      ],
+      "ghost": {
+        "reason": "report source actor mismatch",
+        "rejected": true
+      },
+      "oracle": [
+        "LINEAGE",
+        "PAYLOAD",
+        "SPEAKER"
+      ],
+      "snapshot_sha256": "b52539a69abd50a143431871ba7a0e5b51954d159dbee0cefd2383d0f64163f8"
+    },
+    {
+      "case": "missing_fact",
+      "credible": {
+        "reason": "missing fact",
+        "rejected": true
+      },
+      "expected": [
+        "FACT"
+      ],
+      "ghost": {
+        "reason": "record references missing fact",
+        "rejected": true
+      },
+      "oracle": [
+        "FACT"
+      ],
+      "snapshot_sha256": "dc586ace0ab96d682a3b0b1880bc1aa37e1968941298811674c401c32848fb49"
+    },
+    {
+      "case": "observation_provenance",
+      "credible": {
+        "reason": "observation provenance",
+        "rejected": true
+      },
+      "expected": [
+        "OBS"
+      ],
+      "ghost": {
+        "reason": "observation cannot have report provenance",
+        "rejected": true
+      },
+      "oracle": [
+        "OBS"
+      ],
+      "snapshot_sha256": "65f0c2be71926b13f15fe561a21ef530d470706db11cd7a4eed32b6f9aa3111f"
+    },
+    {
+      "case": "correction_owner",
+      "credible": {
+        "reason": "whole actor boundary",
+        "rejected": true
+      },
+      "expected": [
+        "CORRECTION_OWNER"
+      ],
+      "ghost": {
+        "reason": "supersession actor mismatch",
+        "rejected": true
+      },
+      "oracle": [
+        "CORRECTION_OWNER"
+      ],
+      "snapshot_sha256": "21829a10af5b12d538e72a906d9e45b389414fd17e788c3ca0bcc6d1dda64a1e"
+    },
+    {
+      "case": "correction_missing",
+      "credible": {
+        "reason": "missing field target",
+        "rejected": true
+      },
+      "expected": [
+        "CORRECTION_TARGET"
+      ],
+      "ghost": {
+        "reason": "supersedes_fields references missing record",
+        "rejected": true
+      },
+      "oracle": [
+        "CORRECTION_TARGET"
+      ],
+      "snapshot_sha256": "5b42ed10a7606b981f1b19312ef192789a9b0528047e78745d57fa5e710edf88"
+    },
+    {
+      "case": "correction_fact",
+      "credible": {
+        "reason": "whole fact boundary",
+        "rejected": true
+      },
+      "expected": [
+        "CORRECTION_FACT"
+      ],
+      "ghost": {
+        "reason": "supersession fact lineage mismatch",
+        "rejected": true
+      },
+      "oracle": [
+        "CORRECTION_FACT"
+      ],
+      "snapshot_sha256": "dc945d4b1164aecc516650d84bdfdb6049d5e1676ef3656dd4ccb8ee72c994f1"
+    },
+    {
+      "case": "missing_owner",
+      "credible": {
+        "reason": "record ownership count",
+        "rejected": true
+      },
+      "expected": [
+        "OWN"
+      ],
+      "ghost": {
+        "reason": "record must appear exactly once in actor index",
+        "rejected": true
+      },
+      "oracle": [
+        "OWN"
+      ],
+      "snapshot_sha256": "484b75818da703be6e658632bf1e28e22d9a37f199b66401c9e908b94257c315"
+    },
+    {
+      "case": "missing_source",
+      "credible": {
+        "reason": "missing source",
+        "rejected": true
+      },
+      "expected": [
+        "SOURCE"
+      ],
+      "ghost": {
+        "reason": "report references missing source",
+        "rejected": true
+      },
+      "oracle": [
+        "SOURCE"
+      ],
+      "snapshot_sha256": "062a440e743b4271aeadb7dc2cabb86fab0ebaa0f34abd5e4ac9fe4d3a1b7cf5"
+    },
+    {
+      "case": "record_cycle",
+      "credible": {
+        "reason": "actor provenance cycle",
+        "rejected": true
+      },
+      "expected": [
+        "RECORD_CYCLE"
+      ],
+      "ghost": {
+        "reason": "cyclic provenance detected",
+        "rejected": true
+      },
+      "oracle": [
+        "RECORD_CYCLE"
+      ],
+      "snapshot_sha256": "c45892f392739289480911bfefe1a7d4fb3a0b78c6c762aebd84419bc22440f8"
+    }
+  ],
+  "scope": "selected well-shaped v4 snapshot predicates",
+  "universal_proof": false,
+  "winner": "NONE"
+}

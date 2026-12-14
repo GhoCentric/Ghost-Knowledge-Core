@@ -167,3 +167,33 @@ Requirements:
 If a materially smaller credible validator catches essentially the same fault
 set at comparable cost, weaken or reject the state-boundary assurance
 differentiation hypothesis.
+
+### Evidence consolidation and commercial direction
+
+Maintain `research/README.md` as a concise, reproducible evidence index,
+including negative outcomes, ties and limitations. The credible-validator
+checkpoint showed detection parity (47/47 each, zero observed false positives
+on seven valid states); it does not establish a differentiated product.
+
+Qualitative developer feedback motivates, but does not validate commercially:
+
+- native-runtime adoption: retain the existing native C# decision and parity
+  steps; use an independent contract before porting, not line-for-line translation;
+- visible information travel: a host-controlled witness/interception demo should
+  show when a report was delivered or interrupted, and why actors remain unaware;
+- player understanding and developer integration: test both with external users;
+  do not infer willingness to pay or engine compatibility from comments.
+
+### Formal Contract Extraction — Stage 1
+
+Research only. Extract selected information-state obligations from the existing
+product constitution into a separate executable specification. Use independently
+constructed, well-shaped v4 snapshots and explicit expected violation sets.
+Compare frozen Ghost and credible validators with the finite oracle; record
+counterexamples without making either implementation winning a gate.
+
+Subsequent stages must separately investigate transition/history validity,
+remaining schema and correction/equivalence rules, independently specified
+cross-language behavior vectors, native C# parity, and matched end-to-end costs.
+A bounded executable specification is not a universal mathematical proof.
+Do not authorize a production change, new public API, or product pivot here.
