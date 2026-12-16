@@ -57,3 +57,20 @@ constraints still apply. See the [engine boundary](../docs/ENGINE_INTEGRATION.md
 
 Stage 1 formal contract scope is documented in
 [`docs/FORMAL_CONTRACT_STAGE1.md`](../docs/FORMAL_CONTRACT_STAGE1.md).
+
+
+## Formal contract research
+
+Stage 1 ([specification](../docs/FORMAL_CONTRACT_STAGE1.md),
+[recorded result](formal_contract_stage1_result.json)) evaluated 24 bounded
+snapshots against 12 selected obligations: one expected accept, 23 expected
+rejects; both frozen validators matched the expected classifications. This
+is not universal proof or proof of superior detection.
+
+Stage 2 ([specification](../docs/FORMAL_CONTRACT_STAGE2.md),
+[recorded result](formal_contract_stage2_result.json)) expands the finite model
+into 5,526 cases across provenance, corrections and equivalence. Expected labels
+and the independent checker are compared exactly; validator disagreements are
+recorded without a winner gate. Full evidence is saved outside the repository
+by the experiment script. See the roadmap for the permanent promotion policy
+and the complementary formal, computational, developer and gameplay tracks.

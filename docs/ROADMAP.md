@@ -197,3 +197,57 @@ remaining schema and correction/equivalence rules, independently specified
 cross-language behavior vectors, native C# parity, and matched end-to-end costs.
 A bounded executable specification is not a universal mathematical proof.
 Do not authorize a production change, new public API, or product pivot here.
+
+
+### Permanent research-to-production promotion policy
+
+Research freedom is not production authorization. Successful experiments may
+remain evidence, independent tools, optional examples/adapters, or separate
+products. No research result automatically authorizes a core change. Promotion
+requires a separately approved development step, with all applicable gates:
+
+- Demonstrated necessity/value within the existing product constitution;
+  compare simpler solutions and credible alternatives, preserving negative evidence.
+- Explicit scope and observable contract; minimum implementation; no unrelated
+  behavior, perception policy, narrative, or other architectural expansion.
+- Reproducible evidence; preserve existing invariants, deterministic behavior,
+  public compatibility, and fail-closed semantics, or explicitly approve a
+  versioned contract change rather than silently changing the contract.
+- Inspect duplication, dead code, complexity, dependencies and API surface;
+  measure relevant runtime, memory and storage regressions against agreed budgets.
+- Exact 100% statement/branch coverage for affected core code, adversarial tests,
+  full regression, exact lineage, external backup, protected-file and scope gates.
+- Explicit owner approval of the production promotion as a separate step;
+  document limitations, evidence and rollback plan before merging.
+
+The necessity test restricts promotion, not investigation. Research experiments
+must protect production and must not require Ghost to win. These documented
+rules do not themselves enforce every future commit; each promotion needs its
+own executable gates and review.
+
+### Complementary research tracks (no product pivot)
+
+1. Formal correctness: independently specified state, transition and history
+   predicates, counterexamples, cross-language conformance and native C# parity.
+2. Computational efficiency: matched end-to-end work, scale, memory, storage,
+   and complexity growth; no timing-only product claims.
+3. Developer efficiency: compare credible alternatives under evolving gameplay
+   requirements, including integration, maintenance, debugging and verification.
+4. Observable gameplay value: host-controlled visible and interruptible
+   communication, correction delivery, understandable consequences and player
+   testing; only simulate information that matters to observable behavior.
+
+These tracks extend the original information ownership, provenance, isolation,
+transmission and correction hypotheses. They do not require four simultaneous
+implementation branches or additions to the core. External feedback motivates
+these tests but does not establish market demand or willingness to pay.
+
+### Formal Contract Extraction — Stage 2
+
+Research only: enumerate the declared finite provenance, correction and
+semantic-equivalence domains; independently label their selected obligations,
+compare frozen validators, preserve complete disagreement witnesses and record
+smallest representatives within the enumerated cases. No aggregate winner.
+Snapshot-level conformance is not historical reachability or universal proof.
+After this stage, separately investigate transition/history validity, remaining
+schema and scalar-equality semantics, native parity and applied experiments.

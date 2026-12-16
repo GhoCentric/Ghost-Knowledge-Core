@@ -1,0 +1,1592 @@
+{
+  "bounded_representatives": [
+    {
+      "candidate": "ghost",
+      "case": "provenance:(2, 3):('b', 'b'):('f', 'f'):(1, 1)",
+      "expected_reject": true,
+      "obligations": [
+        "ACTOR_REPEAT",
+        "SOURCE"
+      ],
+      "rank": [
+        3,
+        2,
+        860,
+        "provenance:(2, 3):('b', 'b'):('f', 'f'):(1, 1)"
+      ]
+    },
+    {
+      "candidate": "ghost",
+      "case": "provenance:(2, 3):('a', 'b'):('f', 'f'):(1, 1)",
+      "expected_reject": true,
+      "obligations": [
+        "SOURCE"
+      ],
+      "rank": [
+        3,
+        2,
+        860,
+        "provenance:(2, 3):('a', 'b'):('f', 'f'):(1, 1)"
+      ]
+    }
+  ],
+  "candidate_families": {
+    "credible": {
+      "correction": {
+        "agreement": 2197,
+        "disagreement": 0
+      },
+      "equivalence": {
+        "agreement": 2305,
+        "disagreement": 0
+      },
+      "provenance": {
+        "agreement": 1024,
+        "disagreement": 0
+      }
+    },
+    "ghost": {
+      "correction": {
+        "agreement": 2197,
+        "disagreement": 0
+      },
+      "equivalence": {
+        "agreement": 2305,
+        "disagreement": 0
+      },
+      "provenance": {
+        "agreement": 1008,
+        "disagreement": 16
+      }
+    }
+  },
+  "candidates": {
+    "credible": {
+      "agreement": 5526,
+      "candidate_error": 0,
+      "disagreement": 0,
+      "false_accept": 0,
+      "false_reject": 0
+    },
+    "ghost": {
+      "agreement": 5510,
+      "candidate_error": 16,
+      "disagreement": 16,
+      "false_accept": 0,
+      "false_reject": 0
+    }
+  },
+  "case_count": 5526,
+  "disagreements": [
+    {
+      "case": "provenance:(2, 3):('a', 'b'):('f', 'f'):(1, 1)",
+      "credible": {
+        "reason": "broken provenance",
+        "status": "reject"
+      },
+      "expected": [
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001",
+            "rep_000001"
+          ],
+          "b": [
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "b",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "b",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "858ef4681aa93ebf3382ea342f185d0afc7507302f495e2419240dd95dd67c62"
+    },
+    {
+      "case": "provenance:(2, 3):('a', 'b'):('f', 'f'):(2, 2)",
+      "credible": {
+        "reason": "broken provenance",
+        "status": "reject"
+      },
+      "expected": [
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001",
+            "rep_000001"
+          ],
+          "b": [
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "a",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "b",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "b",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "24fb561fc0ae04f29fade27772a6f6c9745e4ec05613a8de234fc8a3cccf5bd8"
+    },
+    {
+      "case": "provenance:(2, 3):('a', 'b'):('g', 'g'):(1, 1)",
+      "credible": {
+        "reason": "broken provenance",
+        "status": "reject"
+      },
+      "expected": [
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001",
+            "rep_000001"
+          ],
+          "b": [
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "b",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "b",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "2d2ae40380d1a2177d6528fb5dd57c51fdd478a8058109dec25379bcf6df6232"
+    },
+    {
+      "case": "provenance:(2, 3):('a', 'b'):('g', 'g'):(2, 2)",
+      "credible": {
+        "reason": "broken provenance",
+        "status": "reject"
+      },
+      "expected": [
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001",
+            "rep_000001"
+          ],
+          "b": [
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "a",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "b",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "b",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "eedced363b0a9ae290b35757161e5435ec369e4d6c86f5920e3c5a3ace9fc248"
+    },
+    {
+      "case": "provenance:(2, 3):('a', 'c'):('f', 'f'):(1, 1)",
+      "credible": {
+        "reason": "broken provenance",
+        "status": "reject"
+      },
+      "expected": [
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001",
+            "rep_000001"
+          ],
+          "c": [
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "c",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "c",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "4783a2054729bbccdb0f7291b2029e82b95efbf8fd792f6492f9260e2945cb95"
+    },
+    {
+      "case": "provenance:(2, 3):('a', 'c'):('f', 'f'):(2, 2)",
+      "credible": {
+        "reason": "broken provenance",
+        "status": "reject"
+      },
+      "expected": [
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001",
+            "rep_000001"
+          ],
+          "c": [
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "a",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "c",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "c",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "22adadb291726da4b660d7b8488d7186b1537bf24a9037a0d33ba2359a6161a9"
+    },
+    {
+      "case": "provenance:(2, 3):('a', 'c'):('g', 'g'):(1, 1)",
+      "credible": {
+        "reason": "broken provenance",
+        "status": "reject"
+      },
+      "expected": [
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001",
+            "rep_000001"
+          ],
+          "c": [
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "c",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "c",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "c736207999a62f26311edfa82a7256755970d8fb2a91fcfb38636a38db505287"
+    },
+    {
+      "case": "provenance:(2, 3):('a', 'c'):('g', 'g'):(2, 2)",
+      "credible": {
+        "reason": "broken provenance",
+        "status": "reject"
+      },
+      "expected": [
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001",
+            "rep_000001"
+          ],
+          "c": [
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "a",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "c",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "c",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "f37a6939fc7ee6f3845ebc4e71fecffd910e361452505eac56b7a960d52fd906"
+    },
+    {
+      "case": "provenance:(2, 3):('b', 'b'):('f', 'f'):(1, 1)",
+      "credible": {
+        "reason": "actor provenance cycle",
+        "status": "reject"
+      },
+      "expected": [
+        "ACTOR_REPEAT",
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "ACTOR_REPEAT",
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001"
+          ],
+          "b": [
+            "rep_000001",
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "b",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "b",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "b",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "6e2b490cbf45d60d511b7c155bc18640aee4b206743cd55ee1a4373ec79a7d6b"
+    },
+    {
+      "case": "provenance:(2, 3):('b', 'b'):('f', 'f'):(2, 2)",
+      "credible": {
+        "reason": "actor provenance cycle",
+        "status": "reject"
+      },
+      "expected": [
+        "ACTOR_REPEAT",
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "ACTOR_REPEAT",
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001"
+          ],
+          "b": [
+            "rep_000001",
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "b",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "b",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "b",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "97bfa20b54ddf8b6c3228fdca876eeadd2dd555fe5e60ac6d71e28108e71807c"
+    },
+    {
+      "case": "provenance:(2, 3):('b', 'b'):('g', 'g'):(1, 1)",
+      "credible": {
+        "reason": "actor provenance cycle",
+        "status": "reject"
+      },
+      "expected": [
+        "ACTOR_REPEAT",
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "ACTOR_REPEAT",
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001"
+          ],
+          "b": [
+            "rep_000001",
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "b",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "b",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "b",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "86d2eb5226fc4211a805b19b0bfe14dd9cad0e1b73bef70275b7135d0b049bc7"
+    },
+    {
+      "case": "provenance:(2, 3):('b', 'b'):('g', 'g'):(2, 2)",
+      "credible": {
+        "reason": "actor provenance cycle",
+        "status": "reject"
+      },
+      "expected": [
+        "ACTOR_REPEAT",
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "ACTOR_REPEAT",
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001"
+          ],
+          "b": [
+            "rep_000001",
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "b",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "b",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "b",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "2bdd9a7143f7bb1a1473443e04eaa92b04a8a8ffbc460e2524a3ec7e78ab9a60"
+    },
+    {
+      "case": "provenance:(2, 3):('b', 'c'):('f', 'f'):(1, 1)",
+      "credible": {
+        "reason": "broken provenance",
+        "status": "reject"
+      },
+      "expected": [
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001"
+          ],
+          "b": [
+            "rep_000001"
+          ],
+          "c": [
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "b",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "c",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "c",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "67ad19221407ec1d457a25302e304d83f3674d83110de83a2cce3ad5081b931b"
+    },
+    {
+      "case": "provenance:(2, 3):('b', 'c'):('f', 'f'):(2, 2)",
+      "credible": {
+        "reason": "broken provenance",
+        "status": "reject"
+      },
+      "expected": [
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001"
+          ],
+          "b": [
+            "rep_000001"
+          ],
+          "c": [
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "b",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "c",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "c",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "dba4e6d5a042d3b1df5a3116b261dec79cc71fb443801d661c844a4640eba017"
+    },
+    {
+      "case": "provenance:(2, 3):('b', 'c'):('g', 'g'):(1, 1)",
+      "credible": {
+        "reason": "broken provenance",
+        "status": "reject"
+      },
+      "expected": [
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001"
+          ],
+          "b": [
+            "rep_000001"
+          ],
+          "c": [
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "b",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "c",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "c",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "4ee3d5fbdc112d8e97d16d461727c264b949db16586945e3824c62f9fd3fe0c7"
+    },
+    {
+      "case": "provenance:(2, 3):('b', 'c'):('g', 'g'):(2, 2)",
+      "credible": {
+        "reason": "broken provenance",
+        "status": "reject"
+      },
+      "expected": [
+        "SOURCE"
+      ],
+      "ghost": {
+        "exception_type": "KeyError",
+        "origin": "_provenance_actors",
+        "reason": "'absent'",
+        "status": "candidate_error"
+      },
+      "oracle": [
+        "SOURCE"
+      ],
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001"
+          ],
+          "b": [
+            "rep_000001"
+          ],
+          "c": [
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "f"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "identity",
+            "subject": "player",
+            "value": "g"
+          }
+        },
+        "obs_counter": 1,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "b",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "c",
+            "source_record": "rep_000002",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "c",
+            "details": {
+              "x": 2,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "absent",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "f4139f7fb0c667de3c85ee3bea8e9ed3d7a93b0486caf59f97a4ff8c1b13d29a"
+    }
+  ],
+  "evidence_sha256": "416add1b9bc31d26d9767d4eac86435afc27a60d45034a5d7f53352a8277b1d6",
+  "expected_accepts": 275,
+  "expected_rejects": 5251,
+  "experiment": "formal_contract_stage2_resume_v2",
+  "families": {
+    "correction": {
+      "accept": 191,
+      "reject": 2006
+    },
+    "equivalence": {
+      "accept": 80,
+      "reject": 2225
+    },
+    "provenance": {
+      "accept": 4,
+      "reject": 1020
+    }
+  },
+  "original_witness_reproduced": true,
+  "scope": "bounded semantic v4 snapshot domains",
+  "universal_proof": false,
+  "winner": "NONE"
+}
