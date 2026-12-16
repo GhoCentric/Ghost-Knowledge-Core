@@ -74,3 +74,18 @@ and the independent checker are compared exactly; validator disagreements are
 recorded without a winner gate. Full evidence is saved outside the repository
 by the experiment script. See the roadmap for the permanent promotion policy
 and the complementary formal, computational, developer and gameplay tracks.
+
+## Formal contract evidence
+
+- [Stage 1](../docs/FORMAL_CONTRACT_STAGE1.md): 24 bounded cases, both validators
+  agreed with expected classification; 12 selected obligations.
+- [Stage 2](../docs/FORMAL_CONTRACT_STAGE2.md): 5,526 states (275 expected-valid),
+  credible validator 5,526 agreements; Ghost 5,510 agreements and 16 unexpected
+  missing-indirect-source KeyErrors. Neither falsely accepted or falsely
+  rejected a state in the corpus. See [preserved witnesses](formal_contract_stage2_result.json).
+- [Stage 3](../docs/FORMAL_CONTRACT_STAGE3.md): bounded public transition and
+  history adjudication; [result](formal_contract_stage3_result.json). Reproduce
+  the independent model checks with `python -m pytest -q tests/test_formal_contract_stage3.py`.
+  Full trace adjudication is executed by the Stage 3 Termux experiment script;
+  committed disagreements include exact replay prefixes. These results do not
+  authorize production promotion or demonstrate commercial value.

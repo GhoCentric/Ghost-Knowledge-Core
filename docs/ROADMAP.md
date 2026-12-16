@@ -251,3 +251,16 @@ smallest representatives within the enumerated cases. No aggregate winner.
 Snapshot-level conformance is not historical reachability or universal proof.
 After this stage, separately investigate transition/history validity, remaining
 schema and scalar-equality semantics, native parity and applied experiments.
+
+### Formal Contract Extraction — Stage 3
+
+Research only: independently specify bounded public-event traces and compare
+exact snapshots, returned IDs, actor-local views, authorized acquisition,
+historical immutability, rejection atomicity, retry behavior and JSON
+snapshot/restore. Freeze prior state validators and preserve Stage 2's 16
+indirect-missing-source exception witnesses for separate production review.
+Investigate the potential field-then-whole correction/restore inconsistency
+without deciding the ambiguous promotion policy in advance. Preserve exact
+counterexamples, report trace suffixes not executed after divergence, require
+determinism, and never require Ghost winning. No production change authorized.
+All four complementary tracks and the permanent promotion gate remain in force.
