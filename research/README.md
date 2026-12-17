@@ -89,3 +89,7 @@ and the complementary formal, computational, developer and gameplay tracks.
   Full trace adjudication is executed by the Stage 3 Termux experiment script;
   committed disagreements include exact replay prefixes. These results do not
   authorize production promotion or demonstrate commercial value.
+
+## Hardening adjudication
+
+Stage 3 reported 8 public-operation traces yielding unrestorable whole/field overlap states (2,711/2,719 operation agreements). Stage 2 preserved 16 missing-indirect-ancestor exceptions. [Component contract draft](../docs/COMPONENT_CONTRACTS.md), [work ledger](work_ledger_hardening_v1.json), and [candidate evidence](hardening_adjudication_result.json) compare isolated proposals. No production promotion or independent reviewer approval is implied.

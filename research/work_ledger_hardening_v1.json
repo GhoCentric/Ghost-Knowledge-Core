@@ -1,0 +1,92 @@
+{
+  "candidates": [
+    {
+      "counts": {
+        "restore_exact": 2711,
+        "restore_reject": 8,
+        "snapshot_accept": 275,
+        "snapshot_candidate_error": 16,
+        "snapshot_disagreements": 16,
+        "snapshot_reject": 5235,
+        "snapshot_steps": 5526,
+        "traces": 273,
+        "transition_disagreements": 8,
+        "transition_steps": 2719,
+        "unexecuted_suffix": 0
+      },
+      "metrics": {
+        "ast_statements": 483,
+        "lines": 696
+      },
+      "policy": "baseline",
+      "regression_exit": 0,
+      "regression_summary": "347 passed, 2 warnings in 6.01s",
+      "source_sha256": "66b3587ed9f4b09ed10897ba66b95b662f84119286e1f6c2faefc34a044c11ae"
+    },
+    {
+      "counts": {
+        "restore_exact": 2719,
+        "snapshot_accept": 275,
+        "snapshot_candidate_error": 0,
+        "snapshot_disagreements": 0,
+        "snapshot_reject": 5251,
+        "snapshot_steps": 5526,
+        "traces": 273,
+        "transition_disagreements": 0,
+        "transition_steps": 2719,
+        "unexecuted_suffix": 0
+      },
+      "metrics": {
+        "ast_statements": 487,
+        "lines": 700
+      },
+      "policy": "restrict",
+      "regression_exit": 1,
+      "regression_summary": "1 failed, 346 passed, 2 warnings in 6.06s",
+      "source_sha256": "51f5c535cbcaf20a392100ff7bb498f7406bcbd8c99b2c9b7f414079e7274d6b"
+    },
+    {
+      "counts": {
+        "restore_exact": 2719,
+        "snapshot_accept": 311,
+        "snapshot_candidate_error": 0,
+        "snapshot_disagreements": 0,
+        "snapshot_reject": 5215,
+        "snapshot_steps": 5526,
+        "traces": 273,
+        "transition_disagreements": 0,
+        "transition_steps": 2719,
+        "unexecuted_suffix": 0
+      },
+      "metrics": {
+        "ast_statements": 487,
+        "lines": 700
+      },
+      "policy": "align",
+      "regression_exit": 1,
+      "regression_summary": "1 failed, 346 passed, 2 warnings in 6.07s",
+      "source_sha256": "2810fe1d0163160b4ea6bc628a969e1d4e859643a55e47317ea4c4eace605c77"
+    }
+  ],
+  "cycle": "hardening_adjudication_v1",
+  "design": "component contract draft; two isolated repair policies",
+  "implementation": "isolated source copies only",
+  "integration": "research evidence only; production blocked",
+  "objective": [
+    "F001",
+    "F002"
+  ],
+  "predecessor": "ecc0e01b4e28cd433a68636a5de5105a950cda07",
+  "production_authorized": false,
+  "result_sha256": "1287d0b662303adf721b6fa71aa1f7e4045f79aa9862cd2ffeba580fecf26ab8",
+  "review_status": "PENDING_INDEPENDENT_SESSION",
+  "scope": "research_only",
+  "unresolved": [
+    "owner policy decision",
+    "independent review",
+    "affected-core coverage",
+    "matched performance/memory",
+    "compatibility and rollback plan"
+  ],
+  "verification": "baseline reproduction, bounded snapshot/transition replay, deterministic repeat, isolated regression"
+}

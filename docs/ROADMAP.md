@@ -264,3 +264,9 @@ without deciding the ambiguous promotion policy in advance. Preserve exact
 counterexamples, report trace suffixes not executed after divergence, require
 determinism, and never require Ghost winning. No production change authorized.
 All four complementary tracks and the permanent promotion gate remain in force.
+
+### Hardening adjudication and contract-bounded development
+
+Research-only comparison of F001 missing-ancestor handling and F002 correction-ordering policies. Freeze the original Stage 2/3 evidence and compare isolated baseline, runtime restriction, and temporal restore alignment. Document component inputs, outputs, mutations, obligations and non-goals in COMPONENT_CONTRACTS.md. Maintain a machine-readable work ledger; require a separately recorded independent-session contract review before promotion. Review ambiguity, compatibility, exact witnesses, and limitations. Neither winning nor candidate regression success gates evidence publication; failed infrastructure/baseline reproduction does. Matched performance/memory and full affected-core coverage remain promotion requirements, not established by this cycle.
+
+Retain the four complementary research tracks and investigate contract-bounded AI development as an adjacent hypothesis only. No core expansion or new product authorization.
