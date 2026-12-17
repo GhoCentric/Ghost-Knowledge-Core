@@ -1,0 +1,28 @@
+{
+  "checkpoint": "0fbd954c7f191d2b86ec3b77843afb26df7faa7f",
+  "files": {
+    "GKC_Cycle_1_Independent_Review.md": "f30069def0529c417aee017cbdd14c29e735ae6c57c3461df88a0899fa91c211",
+    "GKC_Cycle_1_Independent_Review.pdf": "b11c306d62557969c17041baeddc7635235f6adf5505d27de57c6ba8e32ddc78",
+    "GKC_REVIEW_EVIDENCE.zip": "c6b5fe07ae36aca958ef602e15e69467d9755d3fa8f78bc8324c412d73d712fd",
+    "GKC_cycle1_independent_verification(1).zip": "22f4db1c254ac074295edf2f6bcf5a7bbd7c15a27862731792d7f1ebf835bd9c"
+  },
+  "production_authorized": false,
+  "review_findings": [
+    "IR-001",
+    "IR-002",
+    "IR-003",
+    "IR-004",
+    "IR-005",
+    "IR-006",
+    "IR-007",
+    "IR-008",
+    "IR-009",
+    "IR-010",
+    "IR-011",
+    "IR-012",
+    "IR-013",
+    "IR-014",
+    "IR-015",
+    "IR-016"
+  ]
+}

@@ -101,3 +101,12 @@ Stage 3 reported 8 public-operation traces yielding unrestorable whole/field ove
 Hardening v3 separates historical complexity reproduction from live structural
 attribution; see [qualification protocol](../docs/HARDENING_QUALIFICATION_V3.md)
 and the v3 result/ledger. Candidate qualification does not authorize promotion.
+
+### Independent review Cycle 1 / chronology integrity v1
+
+See `docs/INDEPENDENT_REVIEW_CYCLE1.md`, `docs/CHRONOLOGY_INTEGRITY_V1.md`,
+`research/independent_review_cycle1_manifest.json` and the new result/ledger.
+The review exposed inherited chronology, equivalence and payload integrity
+weaknesses despite previous bounded conformance. This cycle investigates
+necessary precedence constraints only; other findings remain open. Full raw
+verification and adjudication evidence is retained externally by hash.

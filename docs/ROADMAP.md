@@ -283,3 +283,14 @@ reconcile with independently counted source nodes and approved complexity deltas
 Preserve v2 repair identities, run isolated coverage/regression and matched cost
 telemetry. Unresolved coverage, budgets, compatibility, owner policy and review
 remain promotion blockers. Production remains unchanged.
+
+### Independent review Cycle 1 and chronological integrity
+
+Preserve the independent report, evidence identities and all 16 finding IDs.
+Investigate necessary chronological constraints and bounded public reachability
+without new persisted state. Compare local backward edges against global
+precedence feasibility and actual public-operation histories; verify continuation
+across restore boundaries. Neither correction policy is approved. Keep remaining
+review findings open, including provenance structure, equivalence and JSON
+identity, oracle coverage, compatibility and cost. All four tracks and the
+permanent promotion gate remain mandatory. No production change authorized.

@@ -1,0 +1,23 @@
+{
+  "cycle": "chronology_integrity_v1",
+  "finding_disposition": "research evidence only; all findings remain open until separately adjudicated and authorized",
+  "predecessor": "0fbd954c7f191d2b86ec3b77843afb26df7faa7f",
+  "production_authorized": false,
+  "result_sha256": "550d914cc8ea5a221b946a648a261385b6b1096f95731a50786438a3c9062a31",
+  "review": "Cycle 1 preserved; follow-up review pending",
+  "scope": "research_only",
+  "target_findings": [
+    "IR-003",
+    "IR-004",
+    "IR-005",
+    "IR-006"
+  ],
+  "unresolved": [
+    "F002 policy",
+    "global reachability completeness",
+    "IR-007 through IR-016",
+    "F001 promotion",
+    "compatibility",
+    "performance budgets"
+  ]
+}
