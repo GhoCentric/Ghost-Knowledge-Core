@@ -270,3 +270,7 @@ All four complementary tracks and the permanent promotion gate remain in force.
 Research-only comparison of F001 missing-ancestor handling and F002 correction-ordering policies. Freeze the original Stage 2/3 evidence and compare isolated baseline, runtime restriction, and temporal restore alignment. Document component inputs, outputs, mutations, obligations and non-goals in COMPONENT_CONTRACTS.md. Maintain a machine-readable work ledger; require a separately recorded independent-session contract review before promotion. Review ambiguity, compatibility, exact witnesses, and limitations. Neither winning nor candidate regression success gates evidence publication; failed infrastructure/baseline reproduction does. Matched performance/memory and full affected-core coverage remain promotion requirements, not established by this cycle.
 
 Retain the four complementary research tracks and investigate contract-bounded AI development as an adjacent hypothesis only. No core expansion or new product authorization.
+
+### Hardening v2 — regression forensics and repair isolation
+
+Preserve v1 evidence and separate provenance-only, restriction-only, alignment-only and combined repair candidates against the same archived test cohort. Record exact failing nodes and tracebacks; do not modify existing tests or authorize production. Retain independent review and the four complementary tracks.

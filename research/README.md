@@ -93,3 +93,7 @@ and the complementary formal, computational, developer and gameplay tracks.
 ## Hardening adjudication
 
 Stage 3 reported 8 public-operation traces yielding unrestorable whole/field overlap states (2,711/2,719 operation agreements). Stage 2 preserved 16 missing-indirect-ancestor exceptions. [Component contract draft](../docs/COMPONENT_CONTRACTS.md), [work ledger](work_ledger_hardening_v1.json), and [candidate evidence](hardening_adjudication_result.json) compare isolated proposals. No production promotion or independent reviewer approval is implied.
+
+## Hardening regression forensics
+
+[Forensic design](../docs/HARDENING_FORENSICS.md), [v2 result](hardening_forensics_result.json) and [v2 ledger](work_ledger_hardening_v2.json) preserve repair isolation and regression attribution without changing production or prior evidence.

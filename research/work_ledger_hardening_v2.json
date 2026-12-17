@@ -1,0 +1,32 @@
+{
+  "cycle": "hardening_forensics_v2",
+  "failed_node_attribution": {
+    "tests/test_residual_complexity_attribution.py::test_result_is_exhaustive_and_exact": [
+      "align",
+      "align_only",
+      "provenance",
+      "restrict",
+      "restrict_only"
+    ]
+  },
+  "integration": "research evidence only",
+  "objective": [
+    "F001",
+    "F002",
+    "regression attribution"
+  ],
+  "predecessor": "18ffcbeacb08d23ad2c217c2f9b1c55add5ec976",
+  "production_authorized": false,
+  "result_sha256": "c5c2d5c57d58deaebee25ac7be36ac78172276c5691c3cc11202841faf1c36ea",
+  "review_status": "PENDING_INDEPENDENT_SESSION",
+  "scope": "research_only",
+  "unresolved": [
+    "test failure interpretation",
+    "owner policy decision",
+    "independent review",
+    "affected-core coverage",
+    "matched performance/memory",
+    "compatibility and rollback plan"
+  ],
+  "verification": "six isolated candidates, exact v1 replay and regression forensics"
+}
