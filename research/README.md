@@ -97,3 +97,7 @@ Stage 3 reported 8 public-operation traces yielding unrestorable whole/field ove
 ## Hardening regression forensics
 
 [Forensic design](../docs/HARDENING_FORENSICS.md), [v2 result](hardening_forensics_result.json) and [v2 ledger](work_ledger_hardening_v2.json) preserve repair isolation and regression attribution without changing production or prior evidence.
+
+Hardening v3 separates historical complexity reproduction from live structural
+attribution; see [qualification protocol](../docs/HARDENING_QUALIFICATION_V3.md)
+and the v3 result/ledger. Candidate qualification does not authorize promotion.

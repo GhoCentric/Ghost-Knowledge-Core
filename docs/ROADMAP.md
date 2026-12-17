@@ -274,3 +274,12 @@ Retain the four complementary research tracks and investigate contract-bounded A
 ### Hardening v2 — regression forensics and repair isolation
 
 Preserve v1 evidence and separate provenance-only, restriction-only, alignment-only and combined repair candidates against the same archived test cohort. Record exact failing nodes and tracebacks; do not modify existing tests or authorize production. Retain independent review and the four complementary tracks.
+
+### Hardening qualification v3
+
+Separate frozen historical structural measurements from prospective attribution.
+Replay the exact historical cohort before any promotion; live attribution must
+reconcile with independently counted source nodes and approved complexity deltas.
+Preserve v2 repair identities, run isolated coverage/regression and matched cost
+telemetry. Unresolved coverage, budgets, compatibility, owner policy and review
+remain promotion blockers. Production remains unchanged.

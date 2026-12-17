@@ -1,0 +1,81 @@
+{
+  "cycle": "hardening_qualification_v3",
+  "historical": {
+    "blobs": {
+      "ghost_knowledge/core.py": "6a9ef8a61cd876f4edf86df48150e20b04f399f6",
+      "research/diy_correction_flattened.py": "4270e05ae38dc2f4a5c32ca95d84e1da56e9c5f1",
+      "research/residual_complexity_attribution.py": "8b5dff615e8a887c59d095f5d5665527bab44865",
+      "tests/test_residual_complexity_attribution.py": "9879ff02829b8f95d3cecb85771ead676bd8a2e0"
+    },
+    "ref": "ecc0e01b4e28cd433a68636a5de5105a950cda07",
+    "result_sha256": "f4e7b7b1bb9697c80b5e7d409af395fc9264977b2d8e7323f2eb857378250520"
+  },
+  "predecessor": "370ca1b786755cf122d33cd871ea6c18fad771b9",
+  "production_authorized": false,
+  "qualification": [
+    {
+      "attribution": {
+        "ast_statements": 483,
+        "decision_nodes": 181
+      },
+      "core_coverage_exact": true,
+      "policy": "baseline",
+      "regression_exit": 0
+    },
+    {
+      "attribution": {
+        "ast_statements": 485,
+        "decision_nodes": 182
+      },
+      "core_coverage_exact": true,
+      "policy": "provenance",
+      "regression_exit": 0
+    },
+    {
+      "attribution": {
+        "ast_statements": 485,
+        "decision_nodes": 182
+      },
+      "core_coverage_exact": true,
+      "policy": "restrict_only",
+      "regression_exit": 0
+    },
+    {
+      "attribution": {
+        "ast_statements": 485,
+        "decision_nodes": 182
+      },
+      "core_coverage_exact": true,
+      "policy": "align_only",
+      "regression_exit": 0
+    },
+    {
+      "attribution": {
+        "ast_statements": 487,
+        "decision_nodes": 183
+      },
+      "core_coverage_exact": true,
+      "policy": "restrict",
+      "regression_exit": 0
+    },
+    {
+      "attribution": {
+        "ast_statements": 487,
+        "decision_nodes": 183
+      },
+      "core_coverage_exact": true,
+      "policy": "align",
+      "regression_exit": 0
+    }
+  ],
+  "result_sha256": "0ee396fe50f74892d1b24631a66055baaab43296e9e3a6780bc94fad6218e723",
+  "review_status": "PENDING_INDEPENDENT_SESSION",
+  "scope": "research_only",
+  "unresolved": [
+    "owner policy decision",
+    "independent review",
+    "approved performance budgets",
+    "compatibility and rollback plan",
+    "any candidate coverage or regression gaps"
+  ]
+}
