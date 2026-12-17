@@ -1,0 +1,26 @@
+{
+  "cycle": "chronology_integrity_v2",
+  "evidence": {
+    "coverage.json": "b2b1b47c9e5a22de81397d199104e8ffce7ecce111a9518f2010d4e2e2e48399",
+    "graph_telemetry.json": "b82fb32aed118f71a6476040209adae28bec482172c2d7792a35a5d343533dba",
+    "regression.log": "39281cadf495659c5b21d1aadb6bec1cb479ab8eab206481f379238dd37d7e57",
+    "result.json": "087245ec410f094fb2469e532c95e1d0b3af8ce84eb684d23628ebcda681c776",
+    "result.jsonl": "64faa98a96abb1b5b2283aa78c8bdb5bac66513fb5e90c8723ea64b2645c35be",
+    "run.log": "c250a80fa5768d62f3f35cb95cd1430adab6fd19250dbec9b56860375c1ad931"
+  },
+  "finding_disposition": "bounded research; no finding closed or policy selected",
+  "independent_review_followup": "pending",
+  "predecessor": "26b4873f9d8c584f5657c50be2e2ff90623f87db",
+  "production_authorized": false,
+  "scope": "research_only",
+  "target_findings": [
+    "IR-003",
+    "IR-004",
+    "IR-005",
+    "IR-006",
+    "IR-007",
+    "IR-010",
+    "IR-012"
+  ],
+  "winner": null
+}
