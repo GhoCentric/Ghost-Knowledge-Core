@@ -1,0 +1,22 @@
+{
+  "cycle": "semantic_integrity_v1",
+  "evidence": {
+    "coverage.json": "a39b107097e8f37525e01282ba7b73d96d40989f14f7ad90244fce4de7f142ac",
+    "regression.log": "64d910b7f241b61abf4c64f38a57ae10b4f731fb80b4ad9450acc8161c036373",
+    "result.json": "57afe739cb19e2e6d9592abf846cac328f85eb776453316b66aec56125e05d90",
+    "result.jsonl": "e3298ef03d2068335b51910a1b46397495893f52237da93249a66b301eaa99e9",
+    "run.log": "aada0e7668921b540773b7440ca006b7aff4baeeaa65a1c5fb156d5123de0e5b"
+  },
+  "finding_disposition": "bounded observations; no policy selected or finding closed",
+  "independent_review_followup": "pending",
+  "predecessor": "24b901ebfb5a38851f9ec6380cb2f8d62f92b3b4",
+  "production_authorized": false,
+  "roadmap": "docs/RESEARCH_TO_GAMEPLAY_ROADMAP.md",
+  "scope": "research_only",
+  "target_findings": [
+    "IR-007",
+    "IR-008",
+    "IR-015"
+  ],
+  "winner": null
+}
