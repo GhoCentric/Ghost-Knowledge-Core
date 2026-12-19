@@ -1,0 +1,94 @@
+{
+  "cycle": "structural_integrity_v1",
+  "evidence": {
+    "coverage.json": "e3716089a9cbe597cf76a8c532386a02aedd8a429d636b83d172c987abe207a9",
+    "model_tests.log": "f299cb0ffb4580215f4b9643a2f31cdf09e6c57c46f955b1d1c6a26a088f6fb3",
+    "regression.log": "344e63ec8247211ca1e1f89f1e95d285caa12d9bb3ccf691091be07e38c58195",
+    "regression.xml": "f21f5d325fe54b704db5c11fee635e0e9ca2619dfb0a8af408e1256430067444",
+    "repeat.json": "2cbaf5e819879642b853871559ed0a551b008d2e1a119009edfaca09dd5827bd",
+    "repeat.jsonl": "8ee2d5b7fb89fc48cbee1d46e99f00c72a0ea093d7f52dc7e529b68b71cb2f3c",
+    "repeat.log": "7400f59515916423337d888cc4e45a1e11fa43004caa8216249f3f496f345d9c",
+    "result.json": "2cbaf5e819879642b853871559ed0a551b008d2e1a119009edfaca09dd5827bd",
+    "result.jsonl": "8ee2d5b7fb89fc48cbee1d46e99f00c72a0ea093d7f52dc7e529b68b71cb2f3c",
+    "run.log": "7400f59515916423337d888cc4e45a1e11fa43004caa8216249f3f496f345d9c"
+  },
+  "finding_disposition": "bounded evidence; findings not closed",
+  "independent_review_followup": "pending",
+  "predecessor": "87210b3768e6827653813964532199d3f8fb0598",
+  "production_authorized": false,
+  "roadmap": "docs/RESEARCH_TO_GAMEPLAY_ROADMAP.md",
+  "scope": "research_only",
+  "summary": {
+    "align": {
+      "direct_order_status_difference": 19,
+      "direct_unexpected_exception": 231,
+      "guarded_order_status_difference": 0,
+      "guarded_unexpected_exception": 0,
+      "malformed_direct_unexpected_exception": 231,
+      "relational_direct_unexpected_exception": 0,
+      "runtime_state_changed": 0,
+      "runtime_unexpected_exception": 8,
+      "typed_policy_direct_accepted": 12
+    },
+    "align_only": {
+      "direct_order_status_difference": 24,
+      "direct_unexpected_exception": 248,
+      "guarded_order_status_difference": 1,
+      "guarded_unexpected_exception": 3,
+      "malformed_direct_unexpected_exception": 245,
+      "relational_direct_unexpected_exception": 3,
+      "runtime_state_changed": 0,
+      "runtime_unexpected_exception": 8,
+      "typed_policy_direct_accepted": 12
+    },
+    "baseline": {
+      "direct_order_status_difference": 24,
+      "direct_unexpected_exception": 248,
+      "guarded_order_status_difference": 1,
+      "guarded_unexpected_exception": 3,
+      "malformed_direct_unexpected_exception": 245,
+      "relational_direct_unexpected_exception": 3,
+      "runtime_state_changed": 0,
+      "runtime_unexpected_exception": 8,
+      "typed_policy_direct_accepted": 12
+    },
+    "provenance": {
+      "direct_order_status_difference": 19,
+      "direct_unexpected_exception": 231,
+      "guarded_order_status_difference": 0,
+      "guarded_unexpected_exception": 0,
+      "malformed_direct_unexpected_exception": 231,
+      "relational_direct_unexpected_exception": 0,
+      "runtime_state_changed": 0,
+      "runtime_unexpected_exception": 8,
+      "typed_policy_direct_accepted": 12
+    },
+    "restrict": {
+      "direct_order_status_difference": 19,
+      "direct_unexpected_exception": 231,
+      "guarded_order_status_difference": 0,
+      "guarded_unexpected_exception": 0,
+      "malformed_direct_unexpected_exception": 231,
+      "relational_direct_unexpected_exception": 0,
+      "runtime_state_changed": 0,
+      "runtime_unexpected_exception": 8,
+      "typed_policy_direct_accepted": 12
+    },
+    "restrict_only": {
+      "direct_order_status_difference": 24,
+      "direct_unexpected_exception": 248,
+      "guarded_order_status_difference": 1,
+      "guarded_unexpected_exception": 3,
+      "malformed_direct_unexpected_exception": 245,
+      "relational_direct_unexpected_exception": 3,
+      "runtime_state_changed": 0,
+      "runtime_unexpected_exception": 8,
+      "typed_policy_direct_accepted": 12
+    }
+  },
+  "target_findings": [
+    "IR-009",
+    "IR-001"
+  ],
+  "winner": null
+}
