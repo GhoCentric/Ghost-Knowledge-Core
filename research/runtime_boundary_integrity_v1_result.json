@@ -1,0 +1,1441 @@
+{
+  "experiment": "runtime_boundary_integrity_v1",
+  "limitations": [
+    "Finite decoded JSON argument corpus; no custom hostile objects, raw JSON parser or arbitrary recursion.",
+    "Shared preflight only validates dangerous reference shapes; other validation remains delegated.",
+    "Type-first moves duplicate checking after type validation; error precedence for malformed calls may differ.",
+    "View flag truthiness is recorded as an unresolved policy; not treated as invalid.",
+    "Per-policy comparison does not resolve prior correction or semantic policy disagreements.",
+    "Source metrics do not include wrapper dispatch overhead; no timing or production cost claim."
+  ],
+  "production_authorized": false,
+  "raw_sha256": "876a3d774b5bcec07198ece23183a13f8fe30b661c900ddf9bd7c2d20dc1944a",
+  "rows": {
+    "align": {
+      "direct_accepted": 41,
+      "direct_knowledge_error": 173,
+      "direct_unexpected_exception": 46,
+      "other_invalid": 82,
+      "other_invalid_direct_knowledge_error": 82,
+      "other_invalid_shared_preflight_knowledge_error": 82,
+      "other_invalid_type_first_knowledge_error": 82,
+      "policy": 15,
+      "policy_direct_accepted": 15,
+      "policy_shared_preflight_accepted": 15,
+      "policy_type_first_accepted": 15,
+      "prior": 10,
+      "prior_direct_knowledge_error": 2,
+      "prior_direct_unexpected_exception": 8,
+      "prior_shared_preflight_knowledge_error": 10,
+      "prior_type_first_knowledge_error": 10,
+      "reference": 112,
+      "reference_direct_knowledge_error": 74,
+      "reference_direct_unexpected_exception": 38,
+      "reference_shared_preflight_knowledge_error": 112,
+      "reference_type_first_knowledge_error": 112,
+      "relational": 15,
+      "relational_direct_knowledge_error": 15,
+      "relational_shared_preflight_knowledge_error": 15,
+      "relational_type_first_knowledge_error": 15,
+      "shared_preflight_accepted": 41,
+      "shared_preflight_knowledge_error": 219,
+      "type_first_accepted": 41,
+      "type_first_knowledge_error": 219,
+      "valid": 26,
+      "valid_direct_accepted": 26,
+      "valid_shared_preflight_accepted": 26,
+      "valid_type_first_accepted": 26
+    },
+    "align_only": {
+      "direct_accepted": 41,
+      "direct_knowledge_error": 173,
+      "direct_unexpected_exception": 46,
+      "other_invalid": 82,
+      "other_invalid_direct_knowledge_error": 82,
+      "other_invalid_shared_preflight_knowledge_error": 82,
+      "other_invalid_type_first_knowledge_error": 82,
+      "policy": 15,
+      "policy_direct_accepted": 15,
+      "policy_shared_preflight_accepted": 15,
+      "policy_type_first_accepted": 15,
+      "prior": 10,
+      "prior_direct_knowledge_error": 2,
+      "prior_direct_unexpected_exception": 8,
+      "prior_shared_preflight_knowledge_error": 10,
+      "prior_type_first_knowledge_error": 10,
+      "reference": 112,
+      "reference_direct_knowledge_error": 74,
+      "reference_direct_unexpected_exception": 38,
+      "reference_shared_preflight_knowledge_error": 112,
+      "reference_type_first_knowledge_error": 112,
+      "relational": 15,
+      "relational_direct_knowledge_error": 15,
+      "relational_shared_preflight_knowledge_error": 15,
+      "relational_type_first_knowledge_error": 15,
+      "shared_preflight_accepted": 41,
+      "shared_preflight_knowledge_error": 219,
+      "type_first_accepted": 41,
+      "type_first_knowledge_error": 219,
+      "valid": 26,
+      "valid_direct_accepted": 26,
+      "valid_shared_preflight_accepted": 26,
+      "valid_type_first_accepted": 26
+    },
+    "baseline": {
+      "direct_accepted": 41,
+      "direct_knowledge_error": 173,
+      "direct_unexpected_exception": 46,
+      "other_invalid": 82,
+      "other_invalid_direct_knowledge_error": 82,
+      "other_invalid_shared_preflight_knowledge_error": 82,
+      "other_invalid_type_first_knowledge_error": 82,
+      "policy": 15,
+      "policy_direct_accepted": 15,
+      "policy_shared_preflight_accepted": 15,
+      "policy_type_first_accepted": 15,
+      "prior": 10,
+      "prior_direct_knowledge_error": 2,
+      "prior_direct_unexpected_exception": 8,
+      "prior_shared_preflight_knowledge_error": 10,
+      "prior_type_first_knowledge_error": 10,
+      "reference": 112,
+      "reference_direct_knowledge_error": 74,
+      "reference_direct_unexpected_exception": 38,
+      "reference_shared_preflight_knowledge_error": 112,
+      "reference_type_first_knowledge_error": 112,
+      "relational": 15,
+      "relational_direct_knowledge_error": 15,
+      "relational_shared_preflight_knowledge_error": 15,
+      "relational_type_first_knowledge_error": 15,
+      "shared_preflight_accepted": 41,
+      "shared_preflight_knowledge_error": 219,
+      "type_first_accepted": 41,
+      "type_first_knowledge_error": 219,
+      "valid": 26,
+      "valid_direct_accepted": 26,
+      "valid_shared_preflight_accepted": 26,
+      "valid_type_first_accepted": 26
+    },
+    "provenance": {
+      "direct_accepted": 41,
+      "direct_knowledge_error": 173,
+      "direct_unexpected_exception": 46,
+      "other_invalid": 82,
+      "other_invalid_direct_knowledge_error": 82,
+      "other_invalid_shared_preflight_knowledge_error": 82,
+      "other_invalid_type_first_knowledge_error": 82,
+      "policy": 15,
+      "policy_direct_accepted": 15,
+      "policy_shared_preflight_accepted": 15,
+      "policy_type_first_accepted": 15,
+      "prior": 10,
+      "prior_direct_knowledge_error": 2,
+      "prior_direct_unexpected_exception": 8,
+      "prior_shared_preflight_knowledge_error": 10,
+      "prior_type_first_knowledge_error": 10,
+      "reference": 112,
+      "reference_direct_knowledge_error": 74,
+      "reference_direct_unexpected_exception": 38,
+      "reference_shared_preflight_knowledge_error": 112,
+      "reference_type_first_knowledge_error": 112,
+      "relational": 15,
+      "relational_direct_knowledge_error": 15,
+      "relational_shared_preflight_knowledge_error": 15,
+      "relational_type_first_knowledge_error": 15,
+      "shared_preflight_accepted": 41,
+      "shared_preflight_knowledge_error": 219,
+      "type_first_accepted": 41,
+      "type_first_knowledge_error": 219,
+      "valid": 26,
+      "valid_direct_accepted": 26,
+      "valid_shared_preflight_accepted": 26,
+      "valid_type_first_accepted": 26
+    },
+    "restrict": {
+      "direct_accepted": 41,
+      "direct_knowledge_error": 173,
+      "direct_unexpected_exception": 46,
+      "other_invalid": 82,
+      "other_invalid_direct_knowledge_error": 82,
+      "other_invalid_shared_preflight_knowledge_error": 82,
+      "other_invalid_type_first_knowledge_error": 82,
+      "policy": 15,
+      "policy_direct_accepted": 15,
+      "policy_shared_preflight_accepted": 15,
+      "policy_type_first_accepted": 15,
+      "prior": 10,
+      "prior_direct_knowledge_error": 2,
+      "prior_direct_unexpected_exception": 8,
+      "prior_shared_preflight_knowledge_error": 10,
+      "prior_type_first_knowledge_error": 10,
+      "reference": 112,
+      "reference_direct_knowledge_error": 74,
+      "reference_direct_unexpected_exception": 38,
+      "reference_shared_preflight_knowledge_error": 112,
+      "reference_type_first_knowledge_error": 112,
+      "relational": 15,
+      "relational_direct_knowledge_error": 15,
+      "relational_shared_preflight_knowledge_error": 15,
+      "relational_type_first_knowledge_error": 15,
+      "shared_preflight_accepted": 41,
+      "shared_preflight_knowledge_error": 219,
+      "type_first_accepted": 41,
+      "type_first_knowledge_error": 219,
+      "valid": 26,
+      "valid_direct_accepted": 26,
+      "valid_shared_preflight_accepted": 26,
+      "valid_type_first_accepted": 26
+    },
+    "restrict_only": {
+      "direct_accepted": 41,
+      "direct_knowledge_error": 173,
+      "direct_unexpected_exception": 46,
+      "other_invalid": 82,
+      "other_invalid_direct_knowledge_error": 82,
+      "other_invalid_shared_preflight_knowledge_error": 82,
+      "other_invalid_type_first_knowledge_error": 82,
+      "policy": 15,
+      "policy_direct_accepted": 15,
+      "policy_shared_preflight_accepted": 15,
+      "policy_type_first_accepted": 15,
+      "prior": 10,
+      "prior_direct_knowledge_error": 2,
+      "prior_direct_unexpected_exception": 8,
+      "prior_shared_preflight_knowledge_error": 10,
+      "prior_type_first_knowledge_error": 10,
+      "reference": 112,
+      "reference_direct_knowledge_error": 74,
+      "reference_direct_unexpected_exception": 38,
+      "reference_shared_preflight_knowledge_error": 112,
+      "reference_type_first_knowledge_error": 112,
+      "relational": 15,
+      "relational_direct_knowledge_error": 15,
+      "relational_shared_preflight_knowledge_error": 15,
+      "relational_type_first_knowledge_error": 15,
+      "shared_preflight_accepted": 41,
+      "shared_preflight_knowledge_error": 219,
+      "type_first_accepted": 41,
+      "type_first_knowledge_error": 219,
+      "valid": 26,
+      "valid_direct_accepted": 26,
+      "valid_shared_preflight_accepted": 26,
+      "valid_type_first_accepted": 26
+    }
+  },
+  "shared_predicate_metrics": {
+    "ast_statements": 23,
+    "lines": 27,
+    "sha256": "493be681bc6e0bd2c4107eec21569cfd73aadee22ec7263f7f8793e035204ca0"
+  },
+  "source_metrics": {
+    "align": {
+      "direct": {
+        "ast_statements": 487,
+        "lines": 700,
+        "sha256": "2810fe1d0163160b4ea6bc628a969e1d4e859643a55e47317ea4c4eace605c77"
+      },
+      "shared_preflight_core": {
+        "ast_statements": 487,
+        "lines": 700,
+        "sha256": "2810fe1d0163160b4ea6bc628a969e1d4e859643a55e47317ea4c4eace605c77"
+      },
+      "type_first": {
+        "ast_statements": 490,
+        "lines": 703,
+        "sha256": "5fbfbb90df96f514bcd2ee095953659e53783108080c5aba6a51bff1ae4cd87b"
+      }
+    },
+    "align_only": {
+      "direct": {
+        "ast_statements": 485,
+        "lines": 698,
+        "sha256": "231ced739f166550da7cbd614262192dfd3e5a7621012af0d2ebff7c76d85e55"
+      },
+      "shared_preflight_core": {
+        "ast_statements": 485,
+        "lines": 698,
+        "sha256": "231ced739f166550da7cbd614262192dfd3e5a7621012af0d2ebff7c76d85e55"
+      },
+      "type_first": {
+        "ast_statements": 488,
+        "lines": 701,
+        "sha256": "f94082e17c6544d9748c540677274fd906307497b29435094064db76e7d1c8ea"
+      }
+    },
+    "baseline": {
+      "direct": {
+        "ast_statements": 483,
+        "lines": 696,
+        "sha256": "66b3587ed9f4b09ed10897ba66b95b662f84119286e1f6c2faefc34a044c11ae"
+      },
+      "shared_preflight_core": {
+        "ast_statements": 483,
+        "lines": 696,
+        "sha256": "66b3587ed9f4b09ed10897ba66b95b662f84119286e1f6c2faefc34a044c11ae"
+      },
+      "type_first": {
+        "ast_statements": 486,
+        "lines": 699,
+        "sha256": "6ec273280188efead8362756390c31c25484a5833601bcc757473f82c108899c"
+      }
+    },
+    "provenance": {
+      "direct": {
+        "ast_statements": 485,
+        "lines": 698,
+        "sha256": "383c3405d79de03b9fc8d2bff6fa1a90643c4d718470bc76e46d27ee6d502898"
+      },
+      "shared_preflight_core": {
+        "ast_statements": 485,
+        "lines": 698,
+        "sha256": "383c3405d79de03b9fc8d2bff6fa1a90643c4d718470bc76e46d27ee6d502898"
+      },
+      "type_first": {
+        "ast_statements": 488,
+        "lines": 701,
+        "sha256": "d8385d1961b6700edff544e7b3e7430279853b293928d56a013b602bc8eb170b"
+      }
+    },
+    "restrict": {
+      "direct": {
+        "ast_statements": 487,
+        "lines": 700,
+        "sha256": "51f5c535cbcaf20a392100ff7bb498f7406bcbd8c99b2c9b7f414079e7274d6b"
+      },
+      "shared_preflight_core": {
+        "ast_statements": 487,
+        "lines": 700,
+        "sha256": "51f5c535cbcaf20a392100ff7bb498f7406bcbd8c99b2c9b7f414079e7274d6b"
+      },
+      "type_first": {
+        "ast_statements": 490,
+        "lines": 703,
+        "sha256": "a278ab9b98a8ef1b9f88487019982516e9f413a48aadab442c7a4c270dfa70c5"
+      }
+    },
+    "restrict_only": {
+      "direct": {
+        "ast_statements": 485,
+        "lines": 698,
+        "sha256": "172d941a068a90b067d4112e1acb0d95e4374088cd13123ae318fb769be4751c"
+      },
+      "shared_preflight_core": {
+        "ast_statements": 485,
+        "lines": 698,
+        "sha256": "172d941a068a90b067d4112e1acb0d95e4374088cd13123ae318fb769be4751c"
+      },
+      "type_first": {
+        "ast_statements": 488,
+        "lines": 701,
+        "sha256": "5c6417252c7a6bc63b1ff93153a107218ece80381d77671f6ae130b68a8a31e4"
+      }
+    }
+  },
+  "winner": null,
+  "witnesses": {
+    "align": {
+      "direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_shared_preflight_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_type_first_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "reference_direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe.fact_id.6",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "shared_preflight_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "type_first_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      }
+    },
+    "align_only": {
+      "direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_shared_preflight_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_type_first_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "reference_direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe.fact_id.6",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "shared_preflight_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "type_first_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      }
+    },
+    "baseline": {
+      "direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_shared_preflight_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_type_first_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "reference_direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe.fact_id.6",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "shared_preflight_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "type_first_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      }
+    },
+    "provenance": {
+      "direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_shared_preflight_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_type_first_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "reference_direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe.fact_id.6",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "shared_preflight_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "type_first_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      }
+    },
+    "restrict": {
+      "direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_shared_preflight_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_type_first_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "reference_direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe.fact_id.6",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "shared_preflight_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "type_first_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      }
+    },
+    "restrict_only": {
+      "direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_shared_preflight_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "prior_type_first_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "reference_direct_unexpected_exception": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe.fact_id.6",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "shared_preflight_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      },
+      "type_first_knowledge_error": {
+        "arguments": {
+          "actor": "a",
+          "details": {
+            "x": 2
+          },
+          "fact_id": []
+        },
+        "name": "observe_fact_list",
+        "operation": "observe",
+        "results": {
+          "direct": {
+            "error": "unhashable type: 'list'",
+            "exception": "TypeError",
+            "status": "unexpected_exception"
+          },
+          "shared_preflight": {
+            "error": "reference preflight: fact_id",
+            "status": "knowledge_error"
+          },
+          "type_first": {
+            "error": "fact_id must be a non-empty string",
+            "status": "knowledge_error"
+          }
+        }
+      }
+    }
+  }
+}
