@@ -1,0 +1,321 @@
+{
+  "chronology": {
+    "align_boundary": {
+      "cases": 2344,
+      "feasible_accepted_unreachable": 1,
+      "graph_feasible": 497,
+      "reachable": 54,
+      "reachable_continuation_failure": 0,
+      "reachable_graph_reject": 0,
+      "reachable_restore_reject": 0,
+      "restore_accept": 239,
+      "restore_and_feasible": 55,
+      "restore_reject": 2105
+    },
+    "align_graph": {
+      "cases": 2344,
+      "feasible_accepted_unreachable": 1,
+      "graph_feasible": 497,
+      "reachable": 54,
+      "reachable_continuation_failure": 0,
+      "reachable_graph_reject": 0,
+      "reachable_restore_reject": 0,
+      "restore_accept": 55,
+      "restore_and_feasible": 55,
+      "restore_reject": 2289
+    },
+    "baseline": {
+      "cases": 2344,
+      "feasible_accepted_unreachable": 1,
+      "graph_feasible": 497,
+      "reachable": 54,
+      "reachable_continuation_failure": 1,
+      "reachable_graph_reject": 0,
+      "reachable_restore_reject": 1,
+      "restore_accept": 236,
+      "restore_and_feasible": 54,
+      "restore_reject": 2108
+    },
+    "restrict_boundary": {
+      "cases": 2344,
+      "feasible_accepted_unreachable": 1,
+      "graph_feasible": 497,
+      "reachable": 53,
+      "reachable_continuation_failure": 0,
+      "reachable_graph_reject": 0,
+      "reachable_restore_reject": 0,
+      "restore_accept": 236,
+      "restore_and_feasible": 54,
+      "restore_reject": 2108
+    },
+    "restrict_graph": {
+      "cases": 2344,
+      "feasible_accepted_unreachable": 1,
+      "graph_feasible": 497,
+      "reachable": 53,
+      "reachable_continuation_failure": 0,
+      "reachable_graph_reject": 0,
+      "reachable_restore_reject": 0,
+      "restore_accept": 54,
+      "restore_and_feasible": 54,
+      "restore_reject": 2290
+    }
+  },
+  "cycle": "integrated_candidate_qualification_v1",
+  "evidence": {
+    "coverage.json": "88a2ab67dc74c1efdaf14dadc76c082d3dc0bfae9712997ac646104e96bb6f68",
+    "model_tests.log": "d2e19278f2acef7cfe468afa87fbba8925315ff38a8d23649526ec4f7bbe6521",
+    "pre_integrated.tar.gz": "00689a880d5bc1f85c7757bda89fec138d5c32e01d9f224b529e3295937d3f7c",
+    "regression.log": "cd656423e2a5c8e7835295b1ae81aaf5a4daf9f1539f47a5124331a9bf6dbc03",
+    "regression.xml": "fc11b80b8ae4f3ecff2fbd5f0c12ad173d689ffc3e1d180767a4d4898c1d3317",
+    "release_core.py": "bb19bc4f0c91d8f63be84c3f4b9c41b4c215752c185bf38401a4ecf16c5c929f",
+    "repeat.chronology.json": "c2a0de85d98b9fcc04eef46e89f409c9f38da1bef6f53765fc7be896e52bc643",
+    "repeat.chronology.jsonl": "00c26dfa4ca81bb6ddd2bed9fed3cbe8a21eff5090461fa9005acbd5cc1e9034",
+    "repeat.json": "9929a35176753c9d42ec1880b3bd67784f0f0ade99eeb13b93fd78c9a2c7922b",
+    "repeat.jsonl": "ce9994474ea8479287d4d3cf442410c28cd7d3264213c0fe0087f2cdf67925ed",
+    "repeat.log": "718447727838e97588d8a5af5fe354ce64440a9dd363d26a2d00d8913b1f7db0",
+    "result.chronology.json": "c2a0de85d98b9fcc04eef46e89f409c9f38da1bef6f53765fc7be896e52bc643",
+    "result.chronology.jsonl": "00c26dfa4ca81bb6ddd2bed9fed3cbe8a21eff5090461fa9005acbd5cc1e9034",
+    "result.json": "9929a35176753c9d42ec1880b3bd67784f0f0ade99eeb13b93fd78c9a2c7922b",
+    "result.jsonl": "ce9994474ea8479287d4d3cf442410c28cd7d3264213c0fe0087f2cdf67925ed",
+    "run.log": "718447727838e97588d8a5af5fe354ce64440a9dd363d26a2d00d8913b1f7db0",
+    "telemetry.json": "89b21c5357775e684ddf77d4b5da967aa2ffa2d2936200ad8da89a9191d2903d",
+    "tracked_before.json": "5e859fb24128677555102c4d7cb2da871017eb9b8e7b19199a45bf4b241884ac"
+  },
+  "independent_review_followup": "pending",
+  "next_stage": "finite policy adjudication and blocker disposition, not automatic promotion",
+  "open_decisions": [
+    "correction and rollback policy",
+    "strict v4 envelope and authentic legacy support",
+    "chronology reachability residual",
+    "typed JSON and delivery identity",
+    "operational budgets and independent follow-up"
+  ],
+  "predecessor": "63455e74d3f664c6774813e78f0ffd6f81385954",
+  "production_authorized": false,
+  "summary": {
+    "align_boundary": {
+      "gameplay": 1,
+      "local_witness_difference": 4,
+      "migration": 53,
+      "migration_align_boundary_to_align_boundary_roundtrip_exact": 13,
+      "migration_align_boundary_to_release_roundtrip_exact": 12,
+      "migration_align_boundary_to_release_upgrade_rejected": 1,
+      "migration_release_to_align_boundary_rollback_rejected": 1,
+      "migration_release_to_align_boundary_roundtrip_exact": 12,
+      "migration_release_to_release_roundtrip_exact": 12,
+      "migration_release_to_release_upgrade_rejected": 1,
+      "oracle": 1300,
+      "plain_equivalent_collision": 2,
+      "request_collision": 2,
+      "restore_bool_number_accepted": 44,
+      "restore_strict_difference": 68,
+      "retention": 2,
+      "runtime": 260,
+      "runtime_bool_number_accepted": 44,
+      "runtime_strict_difference": 68,
+      "semantic": 796,
+      "structural": 1314
+    },
+    "align_graph": {
+      "gameplay": 1,
+      "local_witness_difference": 4,
+      "migration": 53,
+      "migration_align_graph_to_align_graph_roundtrip_exact": 13,
+      "migration_align_graph_to_release_roundtrip_exact": 12,
+      "migration_align_graph_to_release_upgrade_rejected": 1,
+      "migration_release_to_align_graph_rollback_rejected": 1,
+      "migration_release_to_align_graph_roundtrip_exact": 12,
+      "migration_release_to_release_roundtrip_exact": 12,
+      "migration_release_to_release_upgrade_rejected": 1,
+      "oracle": 1300,
+      "plain_equivalent_collision": 2,
+      "request_collision": 2,
+      "restore_bool_number_accepted": 44,
+      "restore_strict_difference": 68,
+      "retention": 2,
+      "runtime": 260,
+      "runtime_bool_number_accepted": 44,
+      "runtime_strict_difference": 68,
+      "semantic": 796,
+      "structural": 1314
+    },
+    "restrict_boundary": {
+      "gameplay": 1,
+      "local_witness_difference": 4,
+      "migration": 53,
+      "migration_release_to_release_roundtrip_exact": 12,
+      "migration_release_to_release_upgrade_rejected": 1,
+      "migration_release_to_restrict_boundary_roundtrip_exact": 12,
+      "migration_release_to_restrict_boundary_upgrade_rejected": 1,
+      "migration_restrict_boundary_to_release_roundtrip_exact": 13,
+      "migration_restrict_boundary_to_restrict_boundary_roundtrip_exact": 13,
+      "oracle": 1300,
+      "plain_equivalent_collision": 2,
+      "request_collision": 2,
+      "restore_bool_number_accepted": 44,
+      "restore_strict_difference": 68,
+      "retention": 2,
+      "runtime": 260,
+      "runtime_bool_number_accepted": 44,
+      "runtime_strict_difference": 68,
+      "semantic": 796,
+      "structural": 1314
+    },
+    "restrict_graph": {
+      "gameplay": 1,
+      "local_witness_difference": 4,
+      "migration": 53,
+      "migration_release_to_release_roundtrip_exact": 12,
+      "migration_release_to_release_upgrade_rejected": 1,
+      "migration_release_to_restrict_graph_roundtrip_exact": 12,
+      "migration_release_to_restrict_graph_upgrade_rejected": 1,
+      "migration_restrict_graph_to_release_roundtrip_exact": 13,
+      "migration_restrict_graph_to_restrict_graph_roundtrip_exact": 13,
+      "oracle": 1300,
+      "plain_equivalent_collision": 2,
+      "request_collision": 2,
+      "restore_bool_number_accepted": 44,
+      "restore_strict_difference": 68,
+      "retention": 2,
+      "runtime": 260,
+      "runtime_bool_number_accepted": 44,
+      "runtime_strict_difference": 68,
+      "semantic": 796,
+      "structural": 1314
+    }
+  },
+  "telemetry": [
+    {
+      "median_ns": 1262774,
+      "observations": 100,
+      "peak_python_bytes": 81584,
+      "samples_ns": [
+        1261367,
+        1287852,
+        1260312,
+        1262774,
+        1276094
+      ],
+      "variant": "baseline"
+    },
+    {
+      "median_ns": 1411211,
+      "observations": 100,
+      "peak_python_bytes": 81712,
+      "samples_ns": [
+        1408242,
+        1410469,
+        1425547,
+        1413946,
+        1411211
+      ],
+      "variant": "restrict_boundary"
+    },
+    {
+      "median_ns": 1883906,
+      "observations": 100,
+      "peak_python_bytes": 94304,
+      "samples_ns": [
+        1883906,
+        1871289,
+        1873476,
+        1889453,
+        1887617
+      ],
+      "variant": "restrict_graph"
+    },
+    {
+      "median_ns": 1425078,
+      "observations": 100,
+      "peak_python_bytes": 81712,
+      "samples_ns": [
+        1434765,
+        1425078,
+        1409727,
+        1411328,
+        1460235
+      ],
+      "variant": "align_boundary"
+    },
+    {
+      "median_ns": 1876446,
+      "observations": 100,
+      "peak_python_bytes": 94296,
+      "samples_ns": [
+        1876446,
+        1872265,
+        1873359,
+        1891679,
+        1928750
+      ],
+      "variant": "align_graph"
+    },
+    {
+      "median_ns": 13000976,
+      "observations": 1000,
+      "peak_python_bytes": 919224,
+      "samples_ns": [
+        12903320,
+        13000976,
+        12704453,
+        13025821,
+        13074726
+      ],
+      "variant": "baseline"
+    },
+    {
+      "median_ns": 14373984,
+      "observations": 1000,
+      "peak_python_bytes": 919360,
+      "samples_ns": [
+        14458164,
+        14459141,
+        13918125,
+        14280039,
+        14373984
+      ],
+      "variant": "restrict_boundary"
+    },
+    {
+      "median_ns": 19116797,
+      "observations": 1000,
+      "peak_python_bytes": 1023340,
+      "samples_ns": [
+        18736640,
+        19739140,
+        19506680,
+        19116797,
+        18781329
+      ],
+      "variant": "restrict_graph"
+    },
+    {
+      "median_ns": 14354453,
+      "observations": 1000,
+      "peak_python_bytes": 919360,
+      "samples_ns": [
+        14373907,
+        14354453,
+        14191406,
+        14601368,
+        14257852
+      ],
+      "variant": "align_boundary"
+    },
+    {
+      "median_ns": 19242773,
+      "observations": 1000,
+      "peak_python_bytes": 1023284,
+      "samples_ns": [
+        19160117,
+        19306797,
+        19242773,
+        19531640,
+        18947773
+      ],
+      "variant": "align_graph"
+    }
+  ],
+  "winner": null
+}
