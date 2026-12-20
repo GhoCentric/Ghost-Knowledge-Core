@@ -1,0 +1,399 @@
+{
+  "calibration": {
+    "duplicate_field": {
+      "control": {
+        "failures": [],
+        "status": "knowledge_error"
+      },
+      "detected": true,
+      "first": [
+        "x",
+        "none"
+      ],
+      "kind": "restore",
+      "mutant": {
+        "failures": [
+          "restore_admission"
+        ],
+        "status": "accepted"
+      },
+      "required_detection": "restore_admission",
+      "second": [
+        "x",
+        "none"
+      ],
+      "sha256": "7921d577c7efd2a8dde2a045df542df9ab841276d22eb91d21eca91e21020d91"
+    },
+    "duplicate_whole": {
+      "control": {
+        "failures": [],
+        "status": "knowledge_error"
+      },
+      "detected": true,
+      "first": [
+        "whole",
+        "none"
+      ],
+      "kind": "restore",
+      "mutant": {
+        "failures": [
+          "restore_admission"
+        ],
+        "status": "accepted"
+      },
+      "required_detection": "restore_admission",
+      "second": [
+        "whole",
+        "none"
+      ],
+      "sha256": "ac5383a0806f53a9fdd56dbd9ad3e0120f54c8bbc81b6b0543724b6d6aea2dff"
+    },
+    "overreject_multi": {
+      "control": {
+        "failures": [],
+        "status": "accepted"
+      },
+      "detected": true,
+      "first": [
+        "whole",
+        "whole"
+      ],
+      "kind": "restore",
+      "mutant": {
+        "failures": [
+          "restore_admission"
+        ],
+        "status": "knowledge_error"
+      },
+      "required_detection": "restore_admission",
+      "second": [
+        "none",
+        "none"
+      ],
+      "sha256": "7a5b4204248eaf6f820ec1f9fd7bac2b6b315845b1c09a89e864d59145cb017a"
+    },
+    "reject_mutates": {
+      "control": [
+        {
+          "actual_id": "obs_000004",
+          "actual_state_sha256": "7860966f287bc0b9a927d4d2d43221c73e009dd89a47a11d7bbc1a8129c1b0d7",
+          "event": 1,
+          "expected": "accepted",
+          "expected_id": "obs_000004",
+          "expected_state_sha256": "7860966f287bc0b9a927d4d2d43221c73e009dd89a47a11d7bbc1a8129c1b0d7",
+          "failures": [],
+          "status": "accepted"
+        },
+        {
+          "actual_id": null,
+          "actual_state_sha256": "7860966f287bc0b9a927d4d2d43221c73e009dd89a47a11d7bbc1a8129c1b0d7",
+          "event": 2,
+          "expected": "knowledge_error",
+          "expected_id": null,
+          "expected_state_sha256": "7860966f287bc0b9a927d4d2d43221c73e009dd89a47a11d7bbc1a8129c1b0d7",
+          "failures": [],
+          "status": "knowledge_error"
+        }
+      ],
+      "detected": true,
+      "first": [
+        "whole",
+        "none"
+      ],
+      "kind": "runtime",
+      "mutant": [
+        {
+          "actual_id": "obs_000004",
+          "actual_state_sha256": "7860966f287bc0b9a927d4d2d43221c73e009dd89a47a11d7bbc1a8129c1b0d7",
+          "event": 1,
+          "expected": "accepted",
+          "expected_id": "obs_000004",
+          "expected_state_sha256": "7860966f287bc0b9a927d4d2d43221c73e009dd89a47a11d7bbc1a8129c1b0d7",
+          "failures": [],
+          "status": "accepted"
+        },
+        {
+          "actual_id": null,
+          "actual_state_sha256": "33c5313fcf5c6454d6c8e40b55fb6ee0fbb51b0c5d6eb4b25f854a49b75ab5fe",
+          "event": 2,
+          "expected": "knowledge_error",
+          "expected_id": null,
+          "expected_state_sha256": "7860966f287bc0b9a927d4d2d43221c73e009dd89a47a11d7bbc1a8129c1b0d7",
+          "failures": [
+            "runtime_rejection_atomicity",
+            "runtime_state"
+          ],
+          "status": "knowledge_error"
+        }
+      ],
+      "required_detection": "runtime_rejection_atomicity",
+      "second": [
+        "whole",
+        "none"
+      ],
+      "sha256": "dc0d20d14b5e4abeb72c717eb3b5731e80b9cf8521e795ea0baea9b8b2120cb4"
+    },
+    "same_event": {
+      "control": {
+        "failures": [],
+        "status": "knowledge_error"
+      },
+      "detected": true,
+      "first": [
+        "both",
+        "none"
+      ],
+      "kind": "restore",
+      "mutant": {
+        "failures": [
+          "restore_admission"
+        ],
+        "status": "accepted"
+      },
+      "required_detection": "restore_admission",
+      "second": [
+        "none",
+        "none"
+      ],
+      "sha256": "b36d939a5560045dfe1291cac507e510a3014601f005e8e5a6ae0d3abb8d2219"
+    },
+    "wrong_return": {
+      "control": [
+        {
+          "actual_id": "obs_000004",
+          "actual_state_sha256": "c1d4c452865892b854b4e5101431cc804de62dc51b170c1099414755d6e863b2",
+          "event": 1,
+          "expected": "accepted",
+          "expected_id": "obs_000004",
+          "expected_state_sha256": "c1d4c452865892b854b4e5101431cc804de62dc51b170c1099414755d6e863b2",
+          "failures": [],
+          "status": "accepted"
+        },
+        {
+          "actual_id": "obs_000005",
+          "actual_state_sha256": "5796eaaca2045793226301aaf714bd752d0929b21dab768ca854682392cb2a6f",
+          "event": 2,
+          "expected": "accepted",
+          "expected_id": "obs_000005",
+          "expected_state_sha256": "5796eaaca2045793226301aaf714bd752d0929b21dab768ca854682392cb2a6f",
+          "failures": [],
+          "status": "accepted"
+        }
+      ],
+      "detected": true,
+      "first": [
+        "none",
+        "none"
+      ],
+      "kind": "runtime",
+      "mutant": [
+        {
+          "actual_id": "wrong-id",
+          "actual_state_sha256": "c1d4c452865892b854b4e5101431cc804de62dc51b170c1099414755d6e863b2",
+          "event": 1,
+          "expected": "accepted",
+          "expected_id": "obs_000004",
+          "expected_state_sha256": "c1d4c452865892b854b4e5101431cc804de62dc51b170c1099414755d6e863b2",
+          "failures": [
+            "runtime_return_id"
+          ],
+          "status": "accepted"
+        },
+        {
+          "actual_id": "wrong-id",
+          "actual_state_sha256": "5796eaaca2045793226301aaf714bd752d0929b21dab768ca854682392cb2a6f",
+          "event": 2,
+          "expected": "accepted",
+          "expected_id": "obs_000005",
+          "expected_state_sha256": "5796eaaca2045793226301aaf714bd752d0929b21dab768ca854682392cb2a6f",
+          "failures": [
+            "runtime_return_id"
+          ],
+          "status": "accepted"
+        }
+      ],
+      "required_detection": "runtime_return_id",
+      "second": [
+        "none",
+        "none"
+      ],
+      "sha256": "f9d94b3831cb390c50cd71bff958249aebc3f6b6df3a46f1ba84f6b6699b4f09"
+    }
+  },
+  "experiment": "oracle_integrity_v1",
+  "historical": {
+    "cases": 5526
+  },
+  "limitations": [
+    "Two older observation targets, two later observation correction events, fixed actor/fact and order.",
+    "Other provenance/semantic/chronological findings remain open; report-operation interactions not newly expanded here.",
+    "Historical domain replay compares oracle decisions, not a new full historical implementation regression.",
+    "Six hand-built source mutants calibrate the selected witness assertions; not universal mutation adequacy.",
+    "Semantic coverage describes executed adjudication paths; full candidate coverage is not claimed."
+  ],
+  "production_authorized": false,
+  "raw_sha256": "a5b7d0c1b5fd16af4f69cec67acfa984da6cb7ed6a0a81fe11530a38a5ecab83",
+  "representative": {
+    "align": {
+      "historical_oracle_disagreement": {
+        "coordinate_expected_reject": true,
+        "corrected_expected_reject": true,
+        "first": [
+          "none",
+          "none"
+        ],
+        "old_expected_reject": false,
+        "policy": "align",
+        "restore": {
+          "failures": [],
+          "status": "knowledge_error"
+        },
+        "runtime": [
+          {
+            "actual_id": "obs_000004",
+            "actual_state_sha256": "c1d4c452865892b854b4e5101431cc804de62dc51b170c1099414755d6e863b2",
+            "event": 1,
+            "expected": "accepted",
+            "expected_id": "obs_000004",
+            "expected_state_sha256": "c1d4c452865892b854b4e5101431cc804de62dc51b170c1099414755d6e863b2",
+            "failures": [],
+            "status": "accepted"
+          },
+          {
+            "actual_id": null,
+            "actual_state_sha256": "c1d4c452865892b854b4e5101431cc804de62dc51b170c1099414755d6e863b2",
+            "event": 2,
+            "expected": "knowledge_error",
+            "expected_id": null,
+            "expected_state_sha256": "c1d4c452865892b854b4e5101431cc804de62dc51b170c1099414755d6e863b2",
+            "failures": [],
+            "status": "knowledge_error"
+          }
+        ],
+        "second": [
+          "none",
+          "both"
+        ],
+        "stage2_labels": [
+          "WHOLE_FIELD_OVERLAP"
+        ],
+        "tags": [
+          "historical_oracle_disagreement"
+        ]
+      }
+    },
+    "align_only": {
+      "historical_oracle_disagreement": {
+        "coordinate_expected_reject": true,
+        "corrected_expected_reject": true,
+        "first": [
+          "none",
+          "none"
+        ],
+        "old_expected_reject": false,
+        "policy": "align_only",
+        "restore": {
+          "failures": [],
+          "status": "knowledge_error"
+        },
+        "runtime": [
+          {
+            "actual_id": "obs_000004",
+            "actual_state_sha256": "c1d4c452865892b854b4e5101431cc804de62dc51b170c1099414755d6e863b2",
+            "event": 1,
+            "expected": "accepted",
+            "expected_id": "obs_000004",
+            "expected_state_sha256": "c1d4c452865892b854b4e5101431cc804de62dc51b170c1099414755d6e863b2",
+            "failures": [],
+            "status": "accepted"
+          },
+          {
+            "actual_id": null,
+            "actual_state_sha256": "c1d4c452865892b854b4e5101431cc804de62dc51b170c1099414755d6e863b2",
+            "event": 2,
+            "expected": "knowledge_error",
+            "expected_id": null,
+            "expected_state_sha256": "c1d4c452865892b854b4e5101431cc804de62dc51b170c1099414755d6e863b2",
+            "failures": [],
+            "status": "knowledge_error"
+          }
+        ],
+        "second": [
+          "none",
+          "both"
+        ],
+        "stage2_labels": [
+          "WHOLE_FIELD_OVERLAP"
+        ],
+        "tags": [
+          "historical_oracle_disagreement"
+        ]
+      }
+    },
+    "baseline": {},
+    "provenance": {},
+    "restrict": {},
+    "restrict_only": {}
+  },
+  "rows": {
+    "align": {
+      "cases": 1300,
+      "historical_oracle_disagreement": 93,
+      "runtime_expected_accepted": 1375,
+      "runtime_expected_knowledge_error": 1225,
+      "runtime_steps": 2600,
+      "snapshot_expected_accept": 196,
+      "snapshot_expected_reject": 1104
+    },
+    "align_only": {
+      "cases": 1300,
+      "historical_oracle_disagreement": 93,
+      "runtime_expected_accepted": 1375,
+      "runtime_expected_knowledge_error": 1225,
+      "runtime_steps": 2600,
+      "snapshot_expected_accept": 196,
+      "snapshot_expected_reject": 1104
+    },
+    "baseline": {
+      "cases": 1300,
+      "runtime_expected_accepted": 1375,
+      "runtime_expected_knowledge_error": 1225,
+      "runtime_steps": 2600,
+      "snapshot_expected_accept": 121,
+      "snapshot_expected_reject": 1179
+    },
+    "provenance": {
+      "cases": 1300,
+      "runtime_expected_accepted": 1375,
+      "runtime_expected_knowledge_error": 1225,
+      "runtime_steps": 2600,
+      "snapshot_expected_accept": 121,
+      "snapshot_expected_reject": 1179
+    },
+    "restrict": {
+      "cases": 1300,
+      "runtime_expected_accepted": 1300,
+      "runtime_expected_knowledge_error": 1300,
+      "runtime_steps": 2600,
+      "snapshot_expected_accept": 121,
+      "snapshot_expected_reject": 1179
+    },
+    "restrict_only": {
+      "cases": 1300,
+      "runtime_expected_accepted": 1300,
+      "runtime_expected_knowledge_error": 1300,
+      "runtime_steps": 2600,
+      "snapshot_expected_accept": 121,
+      "snapshot_expected_reject": 1179
+    }
+  },
+  "source_hashes": {
+    "align": "2810fe1d0163160b4ea6bc628a969e1d4e859643a55e47317ea4c4eace605c77",
+    "align_only": "231ced739f166550da7cbd614262192dfd3e5a7621012af0d2ebff7c76d85e55",
+    "baseline": "66b3587ed9f4b09ed10897ba66b95b662f84119286e1f6c2faefc34a044c11ae",
+    "provenance": "383c3405d79de03b9fc8d2bff6fa1a90643c4d718470bc76e46d27ee6d502898",
+    "restrict": "51f5c535cbcaf20a392100ff7bb498f7406bcbd8c99b2c9b7f414079e7274d6b",
+    "restrict_only": "172d941a068a90b067d4112e1acb0d95e4374088cd13123ae318fb769be4751c"
+  },
+  "winner": null
+}
