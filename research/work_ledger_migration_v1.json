@@ -1,0 +1,157 @@
+{
+  "cycle": "migration_rollback_integrity_v1",
+  "evidence": {
+    "coverage.json": "9216a9230535a1fe23ee53ea557bc08bcd86d788affb9fec742cd44c9ec652b3",
+    "history_inventory.json": "c90626cb9ade886c782c43f73b50e6816776e9c78e8c889c29b79e62f8501ed9",
+    "model_tests.log": "09fe4441627f625ef92c265990f13e7b462b863c5c79a8b5dc18c887f0020ca0",
+    "regression.log": "08d5cfd403b38f0103bd550045d3fe03ae41a7dd41613a1cdb1f5ce145826de1",
+    "regression.xml": "0e42f2ffc4a833c0af5826b66cfb68bc5f921b57254dcf424f1b1281c6790d04",
+    "release_core.py": "bb19bc4f0c91d8f63be84c3f4b9c41b4c215752c185bf38401a4ecf16c5c929f",
+    "repeat.json": "2ee51b9715bbf42f36702ed3c57f4ec6c17f34c9c6cf4df5024e08a66fc7d3ad",
+    "repeat.jsonl": "69e951c299f871be4db26c9758960117bf477cf8a2a0a86939f5cd7dd1a2ca1b",
+    "repeat.log": "b321923eaf0c5c072fa99757f3b8ac70a8f5ac6b883b18def978038cd9b7b228",
+    "repeat.saves.json": "63e90c7aeb64c83f2398396e0dfc5971f9f02c7cc4c4bffa47ec75c3f9856ffa",
+    "result.json": "2ee51b9715bbf42f36702ed3c57f4ec6c17f34c9c6cf4df5024e08a66fc7d3ad",
+    "result.jsonl": "69e951c299f871be4db26c9758960117bf477cf8a2a0a86939f5cd7dd1a2ca1b",
+    "result.saves.json": "63e90c7aeb64c83f2398396e0dfc5971f9f02c7cc4c4bffa47ec75c3f9856ffa",
+    "run.log": "b321923eaf0c5c072fa99757f3b8ac70a8f5ac6b883b18def978038cd9b7b228"
+  },
+  "finding_disposition": "bounded v4 compatibility evidence; genuine legacy qualification remains pending",
+  "history_inventory": {
+    "genuine_legacy_fixture_qualification": "pending; no reviewed v1-v3 generator supplied",
+    "legacy_declared_revisions": [],
+    "older_sources_executed": false,
+    "release_commit": "f8eef2a844aa271c90e5e3f6fbbc3f4e97c8a94e",
+    "revisions": [
+      {
+        "blob": "5ce07a9eda3fc3d7808adf6cd9e993881fde115f",
+        "commit": "f8eef2a844aa271c90e5e3f6fbbc3f4e97c8a94e",
+        "declared_versions": [
+          4
+        ],
+        "sha256": "bb19bc4f0c91d8f63be84c3f4b9c41b4c215752c185bf38401a4ecf16c5c929f"
+      },
+      {
+        "blob": "5b1ec84959e3d49f8299d04e4ac98c400487282b",
+        "commit": "f0a7f943260081bf140bbbdced19d125defd0c70",
+        "declared_versions": [
+          4
+        ],
+        "sha256": "856bf571227bd9e0dc2d8678fc7aa653c340d945b47318460e139e9f801d2b6d"
+      },
+      {
+        "blob": "6a9ef8a61cd876f4edf86df48150e20b04f399f6",
+        "commit": "f7fb052d88a5c758be518cf30851fec6085edb52",
+        "declared_versions": [
+          4
+        ],
+        "sha256": "66b3587ed9f4b09ed10897ba66b95b662f84119286e1f6c2faefc34a044c11ae"
+      }
+    ],
+    "scope": "reachable HEAD history for exact core.py path",
+    "shallow": "false",
+    "unclassified": []
+  },
+  "independent_review_followup": "pending",
+  "predecessor": "a8a1641aafcbc5ac6c45d4088f20a48338b7d184",
+  "production_authorized": false,
+  "roadmap": "docs/RESEARCH_TO_GAMEPLAY_ROADMAP.md",
+  "scope": "research_only",
+  "summary": {
+    "align": {
+      "deployment": 1,
+      "deployment_release_knowledge_error": 1,
+      "deployment_self_accepted": 1,
+      "deployment_whole_accepted": 1,
+      "rollback_rejected": 3,
+      "roundtrip_exact": 88,
+      "synthetic_erasure_cases": 7,
+      "synthetic_legacy_extension": 7,
+      "synthetic_legacy_shape": 5,
+      "synthetic_projection_exact": 12,
+      "v4_matrix": 91
+    },
+    "align_only": {
+      "deployment": 1,
+      "deployment_release_knowledge_error": 1,
+      "deployment_self_accepted": 1,
+      "deployment_whole_accepted": 1,
+      "rollback_rejected": 3,
+      "roundtrip_exact": 88,
+      "synthetic_erasure_cases": 7,
+      "synthetic_legacy_extension": 7,
+      "synthetic_legacy_shape": 5,
+      "synthetic_projection_exact": 12,
+      "v4_matrix": 91
+    },
+    "baseline": {
+      "deployment": 1,
+      "deployment_release_knowledge_error": 1,
+      "deployment_self_knowledge_error": 1,
+      "deployment_whole_accepted": 1,
+      "roundtrip_exact": 86,
+      "synthetic_erasure_cases": 7,
+      "synthetic_legacy_extension": 7,
+      "synthetic_legacy_shape": 5,
+      "synthetic_projection_exact": 12,
+      "upgrade_rejected": 5,
+      "v4_matrix": 91
+    },
+    "provenance": {
+      "deployment": 1,
+      "deployment_release_knowledge_error": 1,
+      "deployment_self_knowledge_error": 1,
+      "deployment_whole_accepted": 1,
+      "roundtrip_exact": 86,
+      "synthetic_erasure_cases": 7,
+      "synthetic_legacy_extension": 7,
+      "synthetic_legacy_shape": 5,
+      "synthetic_projection_exact": 12,
+      "upgrade_rejected": 5,
+      "v4_matrix": 91
+    },
+    "release_v0_0_12": {
+      "deployment": 1,
+      "deployment_release_knowledge_error": 1,
+      "deployment_self_knowledge_error": 1,
+      "deployment_whole_accepted": 1,
+      "roundtrip_exact": 86,
+      "synthetic_erasure_cases": 7,
+      "synthetic_legacy_extension": 7,
+      "synthetic_legacy_shape": 5,
+      "synthetic_projection_exact": 12,
+      "upgrade_rejected": 5,
+      "v4_matrix": 91
+    },
+    "restrict": {
+      "deployment": 1,
+      "deployment_release_accepted": 1,
+      "deployment_self_accepted": 1,
+      "deployment_whole_knowledge_error": 1,
+      "roundtrip_exact": 86,
+      "synthetic_erasure_cases": 7,
+      "synthetic_legacy_extension": 7,
+      "synthetic_legacy_shape": 5,
+      "synthetic_projection_exact": 12,
+      "upgrade_rejected": 5,
+      "v4_matrix": 91
+    },
+    "restrict_only": {
+      "deployment": 1,
+      "deployment_release_accepted": 1,
+      "deployment_self_accepted": 1,
+      "deployment_whole_knowledge_error": 1,
+      "roundtrip_exact": 86,
+      "synthetic_erasure_cases": 7,
+      "synthetic_legacy_extension": 7,
+      "synthetic_legacy_shape": 5,
+      "synthetic_projection_exact": 12,
+      "upgrade_rejected": 5,
+      "v4_matrix": 91
+    }
+  },
+  "target_findings": [
+    "IR-013"
+  ],
+  "winner": null
+}
