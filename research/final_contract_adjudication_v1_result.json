@@ -1,0 +1,423 @@
+{
+  "counts": {
+    "accepted_without_local_witness": 4,
+    "collapsed_redundant_requests": 2,
+    "collision": 2,
+    "delivery_identity": 2,
+    "equivalence": 24,
+    "legacy_semantic": 1,
+    "numeric_representation_allowed": 24,
+    "payload": 768,
+    "plain_equivalent_collision": 2,
+    "release_save": 13,
+    "release_save_accepted": 12,
+    "release_save_knowledge_error": 1,
+    "residual": 1,
+    "restore_contract_difference": 44,
+    "runtime_contract_difference": 44,
+    "view_contract_difference": 42
+  },
+  "experiment": "final_contract_adjudication_v1",
+  "future_align": "preserve; only consider after actual product evidence and separate contract/compatibility qualification",
+  "policy": {
+    "correction": "restrict",
+    "equivalent_delivery": "independent plain reports distinct from explicit redundant field corrections",
+    "json_identity": "typed_recursive_numeric_equality",
+    "legacy": "no blanket guarantee; preserve input, fail closed, explicit migration disposition",
+    "restore_chronology": "graph_after_relational_validation",
+    "snapshot_exactness": "no_value_rewrite",
+    "view_has_none": "existing_key_presence_semantics"
+  },
+  "prior_evidence_sha256": "9929a35176753c9d42ec1880b3bd67784f0f0ade99eeb13b93fd78c9a2c7922b",
+  "production_authorized": false,
+  "raw_sha256": "a71cae7ec8f1d63705484a011d71b3ccba53c370c1eeda8b652eb03105d1a577",
+  "release_save_rejections": [
+    {
+      "candidate_restore": {
+        "error": "cannot partially supersede fully superseded record",
+        "input_unchanged": true,
+        "status": "knowledge_error"
+      },
+      "family": "release_save",
+      "release_operations": [
+        {
+          "args": [
+            "b",
+            "f"
+          ],
+          "kwargs": {
+            "details": {
+              "x": 2,
+              "y": 3
+            },
+            "supersedes_fields": {
+              "obs_000003": [
+                "x"
+              ]
+            }
+          },
+          "name": "observe",
+          "result": {
+            "id": "obs_000005",
+            "status": "accepted",
+            "unchanged": false
+          }
+        },
+        {
+          "args": [
+            "b",
+            "f"
+          ],
+          "kwargs": {
+            "details": {
+              "x": 2,
+              "y": 3
+            },
+            "supersedes": [
+              "obs_000003"
+            ]
+          },
+          "name": "observe",
+          "result": {
+            "id": "obs_000006",
+            "status": "accepted",
+            "unchanged": false
+          }
+        }
+      ],
+      "scenario": "field_then_whole",
+      "snapshot": {
+        "actor_records": {
+          "a": [
+            "obs_000001"
+          ],
+          "b": [
+            "obs_000003",
+            "obs_000004",
+            "obs_000005",
+            "obs_000006"
+          ],
+          "c": [
+            "rep_000001"
+          ],
+          "d": [
+            "obs_000002"
+          ],
+          "e": [
+            "rep_000002"
+          ]
+        },
+        "facts": {
+          "f": {
+            "metadata": {},
+            "predicate": "cloak",
+            "subject": "player",
+            "value": "blue"
+          },
+          "g": {
+            "metadata": {},
+            "predicate": "location",
+            "subject": "player",
+            "value": {
+              "x": 5
+            }
+          }
+        },
+        "obs_counter": 6,
+        "records": {
+          "obs_000001": {
+            "actor": "a",
+            "details": {
+              "x": 2,
+              "y": 3
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "obs_000002": {
+            "actor": "d",
+            "details": {
+              "x": 2,
+              "y": 3
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "obs_000003": {
+            "actor": "b",
+            "details": {
+              "x": 1,
+              "y": 1
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "obs_000004": {
+            "actor": "b",
+            "details": {
+              "x": 5
+            },
+            "equivalent_to": null,
+            "fact_ref": "g",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "obs_000005": {
+            "actor": "b",
+            "details": {
+              "x": 2,
+              "y": 3
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [],
+            "supersedes_fields": {
+              "obs_000003": [
+                "x"
+              ]
+            }
+          },
+          "obs_000006": {
+            "actor": "b",
+            "details": {
+              "x": 2,
+              "y": 3
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "observation",
+            "source_actor": null,
+            "source_record": null,
+            "supersedes": [
+              "obs_000003"
+            ],
+            "supersedes_fields": {}
+          },
+          "rep_000001": {
+            "actor": "c",
+            "details": {
+              "x": 2,
+              "y": 3
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "a",
+            "source_record": "obs_000001",
+            "supersedes": [],
+            "supersedes_fields": {}
+          },
+          "rep_000002": {
+            "actor": "e",
+            "details": {
+              "x": 2
+            },
+            "equivalent_to": null,
+            "fact_ref": "f",
+            "kind": "report",
+            "source_actor": "c",
+            "source_record": "rep_000001",
+            "supersedes": [],
+            "supersedes_fields": {}
+          }
+        },
+        "report_counter": 2,
+        "snapshot_version": 4
+      },
+      "snapshot_sha256": "0e03fb81ff5768ae54b5be993a9498587e6c0622b03e037118e2231f7dec6a39"
+    }
+  ],
+  "released_semantic_violation": {
+    "candidate_restore": {
+      "erased_relations": [],
+      "exact": true,
+      "input_unchanged": true,
+      "snapshot_sha256": "b2887be1903cf38441ebbbe5ff688c208e87be558f09bf0edf7f68b3ee1a6697",
+      "status": "accepted",
+      "views_sha256": "b52b50dff0378bc42a26be68c703d85461698e19b5ac1d04a4469f54a1f510c9"
+    },
+    "family": "legacy_semantic",
+    "proposed_admit": false,
+    "snapshot": {
+      "actor_records": {
+        "a": [
+          "obs_000001"
+        ],
+        "b": [
+          "rep_000001"
+        ]
+      },
+      "facts": {
+        "f": {
+          "metadata": {},
+          "predicate": "p",
+          "subject": "s",
+          "value": "truth"
+        }
+      },
+      "obs_counter": 1,
+      "records": {
+        "obs_000001": {
+          "actor": "a",
+          "details": {
+            "x": true
+          },
+          "equivalent_to": null,
+          "fact_ref": "f",
+          "kind": "observation",
+          "source_actor": null,
+          "source_record": null,
+          "supersedes": [],
+          "supersedes_fields": {}
+        },
+        "rep_000001": {
+          "actor": "b",
+          "details": {
+            "x": 1
+          },
+          "equivalent_to": null,
+          "fact_ref": "f",
+          "kind": "report",
+          "source_actor": "a",
+          "source_record": "obs_000001",
+          "supersedes": [],
+          "supersedes_fields": {}
+        }
+      },
+      "report_counter": 1,
+      "snapshot_version": 4
+    },
+    "source": "actual v0.0.12 code"
+  },
+  "residual": {
+    "family": "residual",
+    "graph_feasible": true,
+    "historical_bounded_replay": "unreached",
+    "restore": {
+      "exact": true,
+      "input_unchanged": true,
+      "status": "accepted"
+    },
+    "snapshot": {
+      "actor_records": {
+        "a": [
+          "obs_000001"
+        ],
+        "b": [
+          "rep_000001",
+          "rep_000002"
+        ],
+        "d": [
+          "obs_000002"
+        ]
+      },
+      "facts": {
+        "f": {
+          "metadata": {},
+          "predicate": "p",
+          "subject": "s",
+          "value": "truth"
+        }
+      },
+      "obs_counter": 2,
+      "records": {
+        "obs_000001": {
+          "actor": "a",
+          "details": {
+            "x": 1
+          },
+          "equivalent_to": null,
+          "fact_ref": "f",
+          "kind": "observation",
+          "source_actor": null,
+          "source_record": null,
+          "supersedes": [],
+          "supersedes_fields": {}
+        },
+        "obs_000002": {
+          "actor": "d",
+          "details": {
+            "x": 1
+          },
+          "equivalent_to": null,
+          "fact_ref": "f",
+          "kind": "observation",
+          "source_actor": null,
+          "source_record": null,
+          "supersedes": [],
+          "supersedes_fields": {}
+        },
+        "rep_000001": {
+          "actor": "b",
+          "details": {
+            "x": 1
+          },
+          "equivalent_to": null,
+          "fact_ref": "f",
+          "kind": "report",
+          "source_actor": "a",
+          "source_record": "obs_000001",
+          "supersedes": [],
+          "supersedes_fields": {}
+        },
+        "rep_000002": {
+          "actor": "b",
+          "details": {
+            "x": 1
+          },
+          "equivalent_to": "rep_000001",
+          "fact_ref": "f",
+          "kind": "report",
+          "source_actor": "d",
+          "source_record": "obs_000002",
+          "supersedes": [],
+          "supersedes_fields": {}
+        }
+      },
+      "report_counter": 2,
+      "snapshot_version": 4
+    },
+    "witness_by_record": {
+      "obs_000001": true,
+      "obs_000002": true,
+      "rep_000001": true,
+      "rep_000002": false
+    }
+  },
+  "selected_target": "restrict_graph",
+  "selection_basis": "owner agreed Restrict first and recommendations; prospective research target only",
+  "source_metrics": {
+    "ast_statements": 490,
+    "lines": 703,
+    "sha256": "a278ab9b98a8ef1b9f88487019982516e9f413a48aadab442c7a4c270dfa70c5"
+  },
+  "unresolved": [
+    "exact redundant correction request identity granularity and persisted representation",
+    "real historical v1-v3 fixture support, save version and migration/rollback disposition",
+    "operational workload and acceptable performance/memory budgets",
+    "C# numeric range/precision and raw JSON parsing contract",
+    "repair implementation, release regression and independent follow-up"
+  ],
+  "winner": null
+}

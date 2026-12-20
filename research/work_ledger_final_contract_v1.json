@@ -1,0 +1,50 @@
+{
+  "counts": {
+    "accepted_without_local_witness": 4,
+    "collapsed_redundant_requests": 2,
+    "collision": 2,
+    "delivery_identity": 2,
+    "equivalence": 24,
+    "legacy_semantic": 1,
+    "numeric_representation_allowed": 24,
+    "payload": 768,
+    "plain_equivalent_collision": 2,
+    "release_save": 13,
+    "release_save_accepted": 12,
+    "release_save_knowledge_error": 1,
+    "residual": 1,
+    "restore_contract_difference": 44,
+    "runtime_contract_difference": 44,
+    "view_contract_difference": 42
+  },
+  "cycle": "final_contract_adjudication_v1",
+  "decision_status": "prospective target recorded; remaining release blockers open",
+  "evidence": {
+    "coverage.json": "3e5f1a26caec9e9a6a96849a44d745c2f38e0d8e7778f77857e730512928dbb0",
+    "model_tests.log": "09fe4441627f625ef92c265990f13e7b462b863c5c79a8b5dc18c887f0020ca0",
+    "pre_adjudication.tar.gz": "7f482bb7ee0ed4d18cb53ed0a307ce79ac44d2e68097d25a9d587c61c8cc049e",
+    "regression.log": "4e7bb3d13cf916040f7d5f4e4b4abf1ff84b36ca46bd7dde8e7c18af7fa95f08",
+    "regression.xml": "8c39798f8693664cbc8c18add5e0d7461b24dce9decfada13f81edc27109672e",
+    "release_core.py": "bb19bc4f0c91d8f63be84c3f4b9c41b4c215752c185bf38401a4ecf16c5c929f",
+    "repeat.json": "8f1cc45e363c72e9e115c38c903d3f24111e2c14c716dd731bb5f99b0cf6dd48",
+    "repeat.jsonl": "a71cae7ec8f1d63705484a011d71b3ccba53c370c1eeda8b652eb03105d1a577",
+    "repeat.log": "0ab53f7284f0eab1506e1b7c401c05d829f96b22b6bcd9d0cdb907d1413ffdab",
+    "result.json": "8f1cc45e363c72e9e115c38c903d3f24111e2c14c716dd731bb5f99b0cf6dd48",
+    "result.jsonl": "a71cae7ec8f1d63705484a011d71b3ccba53c370c1eeda8b652eb03105d1a577",
+    "run.log": "0ab53f7284f0eab1506e1b7c401c05d829f96b22b6bcd9d0cdb907d1413ffdab",
+    "tracked_before.json": "5c573d317ea15767c3392c8a6f2bb256902dddd3e98ddecc49aca967ba612ae1"
+  },
+  "future_align": "preserved_not_promoted",
+  "independent_review_followup": "pending",
+  "predecessor": "cba1d66e41331812b5a297500b4fa0bf7920c1f1",
+  "production_authorized": false,
+  "selected_target": "restrict_graph",
+  "unresolved": [
+    "exact redundant correction request identity granularity and persisted representation",
+    "real historical v1-v3 fixture support, save version and migration/rollback disposition",
+    "operational workload and acceptable performance/memory budgets",
+    "C# numeric range/precision and raw JSON parsing contract",
+    "repair implementation, release regression and independent follow-up"
+  ],
+  "winner": null
+}
