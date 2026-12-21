@@ -1,0 +1,50 @@
+--- original/_core.py
++++ combined/_core.py
+@@ -670,14 +670,14 @@
+             replacement_id = superseded_by.get(record_id)
+             field_replacements = field_superseded_by.get(record_id, {})
+             equivalent_to = record.get("equivalent_to")
++            if current_only and (replacement_id is not None or equivalent_to is not None):
++                continue
+             current_details = {
+                 key: deepcopy(value)
+                 for key, value in record["details"].items()
+                 if key not in field_replacements
+-            }
+-            if current_only and (
+-                replacement_id is not None or equivalent_to is not None or not current_details
+-            ):
++            } if current_only or include_status else {}
++            if current_only and not current_details:
+                 continue
+             item: dict[str, Any] = {
+                 "id": record_id,
+@@ -698,16 +698,18 @@
+ 
+     def snapshot(self) -> dict[str, Any]:
+         """Return an exact JSON-safe snapshot. Caller receives a deep copy."""
+-        return deepcopy(
+-            {
+-                "snapshot_version": self.SNAPSHOT_VERSION,
+-                "facts": self._facts,
+-                "records": self._records,
+-                "actor_records": self._actor_records,
+-                "obs_counter": self._obs_counter,
+-                "report_counter": self._report_counter,
+-            }
+-        )
++        return deepcopy(self._snapshot_data())
++
++    def _snapshot_data(self):
++        # Internal borrowed envelope; only synchronous serialization may consume it.
++        return {
++            "snapshot_version": self.SNAPSHOT_VERSION,
++            "facts": self._facts,
++            "records": self._records,
++            "actor_records": self._actor_records,
++            "obs_counter": self._obs_counter,
++            "report_counter": self._report_counter,
++        }
+ 
+     @classmethod
+     def restore(cls, snapshot: Mapping[str, Any]) -> "KnowledgeWorld":

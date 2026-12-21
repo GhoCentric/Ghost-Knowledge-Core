@@ -1,0 +1,93 @@
+{
+  "candidate_api_sha256": "e8da28bafb6e028f4a000ce0817895fdc6585b817a4ffa671ba7427c62d7e4fe",
+  "candidate_core_sha256": "5ce2ab85dcc74f7eff58cd08cca9eb38b056e5966a9c5c9be93b560c15793ce0",
+  "distribution_authorized": false,
+  "evidence_counts": {
+    "optimization": 35,
+    "preview": 36,
+    "scaling": 22,
+    "usability": 25
+  },
+  "local_run_names": {
+    "optimization": "targeted_boundary_copy_cost_optimization_v1_20261221_165406_4786",
+    "preview": "developer_preview_qualification_v1_20261221_022219_26827",
+    "scaling": "gameplay_complexity_scaling_overhead_attribution_v1_20261221_154831_12519",
+    "usability": "developer_usability_value_pilot_v1_20261221_023646_7282"
+  },
+  "median_profile_ratios_optimized_vs_original": {
+    "boundary": {
+      "cpu": 0.6579055100691601,
+      "restore": 0.5882550610487426,
+      "runtime": 0.6583066711012285,
+      "save": 1.0060700162074554
+    },
+    "combined": {
+      "cpu": 0.6563018821249448,
+      "restore": 0.5871434116609762,
+      "runtime": 0.6562782112423607,
+      "save": 0.24150208514610647
+    },
+    "copyonly": {
+      "cpu": 0.9984475427670123,
+      "restore": 0.9985510289150048,
+      "runtime": 0.9977490069660429,
+      "save": 0.24538264625491724
+    }
+  },
+  "original_script_sha256": {
+    "ghocentric_research_harness_v1.py": "03bb922f0fa08a543e866100d082357ce860d5bf83861e7df401a3186e84dcc2",
+    "ghost_knowledge_core_developer_preview_qualification_v1.sh": "f629ecf8c8d824707508a441259c48a6ab7291fe60ef23ff811f68247b4ea15e",
+    "ghost_knowledge_core_developer_usability_value_pilot_v1.sh": "db42a81a39fc67c3001d6068933179f33419b72ba35777671f6925e54a6bb091",
+    "ghost_knowledge_core_gameplay_complexity_scaling_overhead_attribution_v1.sh": "7b20ba8b1a0439e667772ba595d13e48cb9aef8f068cca5732c441d69beb56f6",
+    "ghost_knowledge_core_targeted_boundary_copy_cost_optimization_v1.sh": "833a04db2991eea62716a454acbfaaa2d76e2dfcc9f81fcebb4f44242c18c1cd"
+  },
+  "parent": "edd38931a8f24908fc6809490b880fa8a430742c",
+  "production_promotion": false,
+  "research_direction": "targeted optimization adjudication: independent equivalence and performance review, then gameplay integration and developer value validation",
+  "semantic_sha256": "92472f1cbb20de4d737d45fb958a6d19f696c1064a9dbf738416781bb8fc84c8",
+  "source_member_sha256": {
+    "checkpoint/checkpoint.py": "05009da853d28cca919adbe29af6117cd174df2eb6b9753c9238773e72c3f5bb",
+    "optimization/combined/ghost_knowledge_preview/__init__.py": "960196860ede36f57d8d0280e372a0972468aa62bd9b5af40defd38850048294",
+    "optimization/combined/ghost_knowledge_preview/_core.py": "5ce2ab85dcc74f7eff58cd08cca9eb38b056e5966a9c5c9be93b560c15793ce0",
+    "optimization/combined/ghost_knowledge_preview/api.py": "e8da28bafb6e028f4a000ce0817895fdc6585b817a4ffa671ba7427c62d7e4fe",
+    "optimization/execute.py": "30ec75ad10088aec7338a7d52679720c2ef390d29f1a264be6b93d111144ec57",
+    "optimization/finalize.py": "7879dfab07d0671854d578188f4a997ca068f5556ec1db98f3926604fd1098ff",
+    "optimization/ghocentric_research_harness_v1.py": "03bb922f0fa08a543e866100d082357ce860d5bf83861e7df401a3186e84dcc2",
+    "optimization/ghost_backend.py": "9ead70089ca468f91ee0db6051539c123887d736a66f04e21b1e106dd24ee310",
+    "optimization/native_upgrade.py": "73fbf136ff0f7ed664488c5c12b85471955b5cb2270b2b4b32925070a0842cbd",
+    "optimization/patch.py": "600a701c16b4cb14451492f5b036e3fd3cf098ecacd60b1c8a014a8d425c775c",
+    "optimization/probe.py": "fa3a3302d760b57231934deba8a27e29f058544e2671d55c7f3e2fd1f9747043",
+    "optimization/scale_conventional.py": "cff5fedc4aa7078e37acb6f3dd41eba7667a35837692b758199868b718543881",
+    "optimization/scale_model.py": "b50ceedc04b90c340ca383013f05bf12b846591521329c49d5e6416dd2a921fa",
+    "optimization/scale_run.py": "26a9fcbee7bdccb6bbff2856c7f41ee551b6685981bdd04e19db18721d45f876",
+    "preview/README.md": "86a044b7abacc33bd5b7a0affa81f82d7fb4618b47e5077d916d6c558a13009d",
+    "preview/check_wheel.py": "3c2b67879c7a56f701f7f13aba797b7befbfe8d9b653ad5bb16bc4a276c2aa4e",
+    "preview/example.py": "ebd84a367686918d5654c8b829544b68b16decb8e90d16371ff766d7ebd34d76",
+    "preview/ghost_knowledge_preview/__init__.py": "960196860ede36f57d8d0280e372a0972468aa62bd9b5af40defd38850048294",
+    "preview/ghost_knowledge_preview/_core.py": "952efbaa3b6465832862933e9c16a894a6ba896f62a059815d41df7aa447bedb",
+    "preview/ghost_knowledge_preview/api.py": "b4e53238e18bc33884822f1cafebe966cfbbcbc3477d249ad3d395bd2142d061",
+    "preview/migration_check.py": "b363e65fc053324a7a8f5ffc25f2ba3b88846c40af110e9170d02666263988e7",
+    "preview/pilot.py": "4d4779634f10de361604d2cb98d1a127d2deb7512ee7cac264b6c26dabe08341",
+    "preview/pyproject.toml": "16d4cc1f0ff9783956021d2af878f32c99f2c5d23007480d2b6683eeef5b37f4",
+    "preview/test_preview.py": "ea560536adf060447a3a9e18c84ade164a6e8c4ea9cce59c3053efa65db1c077",
+    "scaling/README.md": "84790b12f67c8c5c684114d003907969cb0177be3846ae95e8840483219a5885",
+    "scaling/execute.py": "30ec75ad10088aec7338a7d52679720c2ef390d29f1a264be6b93d111144ec57",
+    "scaling/ghost_backend.py": "9ead70089ca468f91ee0db6051539c123887d736a66f04e21b1e106dd24ee310",
+    "scaling/native_upgrade.py": "73fbf136ff0f7ed664488c5c12b85471955b5cb2270b2b4b32925070a0842cbd",
+    "scaling/scale_conventional.py": "cff5fedc4aa7078e37acb6f3dd41eba7667a35837692b758199868b718543881",
+    "scaling/scale_model.py": "b50ceedc04b90c340ca383013f05bf12b846591521329c49d5e6416dd2a921fa",
+    "scaling/scale_run.py": "26a9fcbee7bdccb6bbff2856c7f41ee551b6685981bdd04e19db18721d45f876",
+    "scaling/test_scale.py": "74949313f5495762d0a5fe08ab7c3fa6c5c35c031d5853a968ccc9d9031e1cad",
+    "usability/README.md": "888c492c196520403d467626e1cc7590ec6e250f9c42a7dd9fc55c0fbf496cfb",
+    "usability/conventional.py": "d945f75dcea1488a2665321de1c323879c8dc08083eef52809d4ddb701cbfc35",
+    "usability/ghost_backend.py": "9ead70089ca468f91ee0db6051539c123887d736a66f04e21b1e106dd24ee310",
+    "usability/native_upgrade.py": "73fbf136ff0f7ed664488c5c12b85471955b5cb2270b2b4b32925070a0842cbd",
+    "usability/oracle.py": "8e89a6e31a13e8339c0612dbc849d9cc5b52083ea794e4fb7922c1d66dfe7934",
+    "usability/pilot_value.py": "48c56c0a8753d531c86819224950f830e633fc1dfcc70dc39fd61938ad801232",
+    "usability/play.py": "1e3186f31e4ed2c7a29bea362b584c947d13e0f0b2d26b2a4acabc628cbf8366",
+    "usability/scenario.py": "d35ff03173ef9abf9edd8c4959857090bf7cdebffcea338df6b9f0c236ee0d0a",
+    "usability/test_value.py": "4f0b6ac0cee5dac913505df1c9ef02a244b686d321a1909a1bbe6eea65a30d31"
+  },
+  "wheel_sha256": "99f90e8e9046f426f23c86165fb51310ddad83af4b8f367ff0d14c7ef22d2977",
+  "winner": null
+}

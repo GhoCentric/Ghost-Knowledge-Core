@@ -1,0 +1,15 @@
+{
+  "README.md": "e8797402f86aef7af6ba1a4c25ac1f85f6c65c3496c5af473887170d782eaa9c",
+  "candidate__core.py.diff": "4df13c3fa55cabaac6884b823310df447a6a25bdf155f3c80473860b469df53d",
+  "candidate_api.py.diff": "9043b39bf2ae6a9239e6850ebf732148c96a45c7efc6c58ccbf9b264bc8bf6b5",
+  "checkpoint_summary.json": "c6953676370c17a7f349f1b28ad5e41074d89b776770db261a545aec75c802b0",
+  "optimization_qualification.json": "00b98a517d553e69e4cb10358b99eb4b46402e06ee2f6da482cd5160dc81d6c2",
+  "optimization_result.json.gz": "b669da3732991ef75e5b38871a1f80a01693375d0a59f859b5051f1ede96cf7c",
+  "preview_qualification.json": "f83d6ef9614ecacec3f1191812a1c67cc5e2e05e324f99e179ca67a92d70d576",
+  "preview_result.json.gz": "4182d799d2bc4471412041e2be4dc189e906a23076df64cd09c64b91c0f0678e",
+  "research_sources.zip": "6d143992e9fbe094528c6f8a7aff9488fc17a722d012a359dc74c4e0fddced3a",
+  "scaling_qualification.json": "e088d32a57cb22f09b92f696aabf69e325183a082f85971c093250949140de59",
+  "scaling_result.json.gz": "4badd2b37f1567d7ae0e42a56b93344bc25e9563fdc6353da9bd2f5c67f07f87",
+  "usability_qualification.json": "d1477bf09386b97a5f95e331f05c6f79906578b13ac2bc17ab78738411d06c86",
+  "usability_result.json.gz": "e60d8e308359710c9b3bb8d9e676cfdb49cdf6e452a4a3d36c0ec4176a70b63f"
+}
