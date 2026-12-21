@@ -1,0 +1,23 @@
+{
+  "cycle": "operational_gameplay_qualification_v1",
+  "evidence": {
+    "coverage.json": "9b88d441764e9f432182e1983800959e4ce77875157e8411308662e44c633712",
+    "environment.json": "b7c36a7131d2a42af39ce91744a3c1419a3ec729717dd04f825332794fd90f0d",
+    "partial_results.json": "7d95dfb76b2dc78db7fb4772956646640e751a10a4394cbd460d3da95c005bba",
+    "pre_operational.tar.gz": "7de25370fcbf09bc4894ec19511d7200038512029663613a0e1a63b57751502d",
+    "prior_verification.json": "acbeb811861decda9c16b8803e2d84cd195b5a963171156cd6965b96b104ea75",
+    "regression.log": "22a176e92910e07475094e0cb03ff78cea775986e649ce5db3b2ad525075cee3",
+    "regression.xml": "24b3b73a8a8a891c3172fae6e13ddf6d290b39673302229c2732f72fcd2a7377",
+    "release_core.py": "bb19bc4f0c91d8f63be84c3f4b9c41b4c215752c185bf38401a4ecf16c5c929f",
+    "run.log": "391bca8efe5d918f286d7df8e16753449e8a2228ed8acffd61114cdcc318550e",
+    "tracked_before.json": "259255f3a35dca28d4b5a1820ddde0249bdcfb13026e2df5ba8927c5ecd3cc08",
+    "unit.log": "17feda5895d98a605722f3dd9aae47864274f86f7259833489b540335156f5c3",
+    "unit.xml": "8683ce439122389c0a46139ea13cdac0fac1daf50a9b2dd0cd3106c27bae58c2",
+    "workload_raw.json": "3ddc80c0bd6cc49db92e6750f34b690ad3b2b1487723ed7c065d82104b03d894"
+  },
+  "predecessor": "459296cdfaf7535ba6b2e5e8fee07d575f92400d",
+  "production_authorized": false,
+  "result_sha256": "33c6c6bf0e5920b5472e7fc6d9f9c6fca72a2477b0c8e510615a216ecfffd327",
+  "semantic_gate": true,
+  "winner": null
+}

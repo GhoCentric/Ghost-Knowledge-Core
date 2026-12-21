@@ -1,0 +1,1802 @@
+{
+  "baseline_regression": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 392
+  },
+  "budget_authority": "illustrative_only",
+  "coverage": {
+    "covered_branches": 22,
+    "covered_lines": 145,
+    "excluded_lines": 0,
+    "missing_branches": 0,
+    "missing_lines": 0,
+    "num_branches": 22,
+    "num_partial_branches": 0,
+    "num_statements": 145,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100",
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100"
+  },
+  "environment": {
+    "cpu_count": 10,
+    "machine": "aarch64",
+    "platform": "Android-17-aarch64-64bit",
+    "python": "3.13.13 (main, Apr 10 2026, 16:12:19) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f0",
+    "timer": "perf_counter_ns"
+  },
+  "experiment": "operational_gameplay_qualification_v1",
+  "prior_result_sha256": "5db23a556bc6c9ddde603b5ae145ca4161c5bcfc6e26c337fc62f2685e58353f",
+  "production_authorized": false,
+  "profiles": [
+    {
+      "illustrative_budget_screen": {
+        "frame_1ms_p95": true,
+        "frame_60hz_p95": true,
+        "restore_100ms_p95": true,
+        "save_100ms_p95": true
+      },
+      "profile": {
+        "checkpoint_every": 60,
+        "frames": 120,
+        "hotspot": false,
+        "incidents": 1,
+        "name": "distributed_100",
+        "population": 100,
+        "queries": 1
+      },
+      "semantic": {
+        "checkpoints": [
+          {
+            "facts": 1,
+            "frame": 0,
+            "max_actor_records": 1,
+            "observations": 100,
+            "records": 100,
+            "reports": 0,
+            "retries": 0,
+            "state_sha256": "f762f74142590ab87c25b18f1f3798bfa1e40c761534e879c139682c214ec69b"
+          },
+          {
+            "facts": 1,
+            "frame": 60,
+            "max_actor_records": 5,
+            "observations": 220,
+            "records": 340,
+            "reports": 120,
+            "retries": 60,
+            "state_sha256": "5fc2a86f855de47813b6dd77661d9a17b73ebe281ddf51c7a8c8280b571a0c16"
+          },
+          {
+            "facts": 1,
+            "frame": 120,
+            "max_actor_records": 7,
+            "observations": 340,
+            "records": 580,
+            "reports": 240,
+            "retries": 120,
+            "state_sha256": "caece99bda94b53996ce5bce48fec7bd2f4f33dd14226998fa9b38ff15b5ff86"
+          }
+        ],
+        "extra_gameplay_views": 240,
+        "frame_trace_sha256": "c38855462bec8b60c07f7e2cf66cc91b36f8538c5bd8bc114bc86885be17c581",
+        "incidents": 120,
+        "queries": 120,
+        "retry_calls": 120,
+        "runtime_write_calls": 600
+      },
+      "semantic_sha256": "d19f7b4af6d786a7447d8aaa4a6f207a9a9f1711ae3cb2a76b0722b70b0c5f01",
+      "summary": {
+        "protected_baseline": {
+          "build_ns": [
+            606602,
+            534297
+          ],
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 10495586,
+            "median_ns": 5880801.0,
+            "p95_ns": 10495586,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_frame_1ms": {
+            "above_reference": 0,
+            "max_ns": 160743,
+            "median_ns": 82617.0,
+            "p95_ns": 111561,
+            "reference_ns": 1000000,
+            "samples": 240
+          },
+          "engine_frame_60hz": {
+            "above_reference": 0,
+            "max_ns": 160743,
+            "median_ns": 82617.0,
+            "p95_ns": 111561,
+            "reference_ns": 16666667,
+            "samples": 240
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 190469,
+            "median_ns": 107226.5,
+            "p95_ns": 143828,
+            "reference_ns": 16666667,
+            "samples": 240
+          },
+          "memory": [
+            {
+              "frame": 0,
+              "stage": "before_restart",
+              "traced_live_bytes": 85760,
+              "traced_peak_bytes": 85760
+            },
+            {
+              "frame": 0,
+              "stage": "after_restart",
+              "traced_live_bytes": 133580,
+              "traced_peak_bytes": 490236
+            },
+            {
+              "frame": 60,
+              "stage": "before_restart",
+              "traced_live_bytes": 363418,
+              "traced_peak_bytes": 490236
+            },
+            {
+              "frame": 60,
+              "stage": "after_restart",
+              "traced_live_bytes": 470715,
+              "traced_peak_bytes": 1771370
+            },
+            {
+              "frame": 120,
+              "stage": "before_restart",
+              "traced_live_bytes": 673110,
+              "traced_peak_bytes": 1771370
+            },
+            {
+              "frame": 120,
+              "stage": "after_restart",
+              "traced_live_bytes": 773080,
+              "traced_peak_bytes": 3103312
+            }
+          ],
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 6538359,
+            "median_ns": 3804042.5,
+            "p95_ns": 6538359,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 23306
+            },
+            {
+              "frame": 60,
+              "snapshot_bytes": 85373
+            },
+            {
+              "frame": 120,
+              "snapshot_bytes": 147543
+            }
+          ]
+        },
+        "release_v0_0_12": {
+          "build_ns": [
+            2240274
+          ],
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 10999961,
+            "median_ns": 6399570,
+            "p95_ns": 10999961,
+            "reference_ns": 100000000,
+            "samples": 3
+          },
+          "engine_frame_1ms": {
+            "above_reference": 52,
+            "max_ns": 1600391,
+            "median_ns": 936270.0,
+            "p95_ns": 1506015,
+            "reference_ns": 1000000,
+            "samples": 120
+          },
+          "engine_frame_60hz": {
+            "above_reference": 0,
+            "max_ns": 1600391,
+            "median_ns": 936270.0,
+            "p95_ns": 1506015,
+            "reference_ns": 16666667,
+            "samples": 120
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 1631094,
+            "median_ns": 962012.0,
+            "p95_ns": 1536992,
+            "reference_ns": 16666667,
+            "samples": 120
+          },
+          "memory": null,
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 6591289,
+            "median_ns": 3998125,
+            "p95_ns": 6591289,
+            "reference_ns": 100000000,
+            "samples": 3
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 23306
+            },
+            {
+              "frame": 60,
+              "snapshot_bytes": 85373
+            },
+            {
+              "frame": 120,
+              "snapshot_bytes": 147543
+            }
+          ]
+        },
+        "v5": {
+          "build_ns": [
+            890196,
+            582109
+          ],
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 14744297,
+            "median_ns": 8112715.0,
+            "p95_ns": 14744297,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_frame_1ms": {
+            "above_reference": 0,
+            "max_ns": 159450,
+            "median_ns": 89845.5,
+            "p95_ns": 114802,
+            "reference_ns": 1000000,
+            "samples": 240
+          },
+          "engine_frame_60hz": {
+            "above_reference": 0,
+            "max_ns": 159450,
+            "median_ns": 89845.5,
+            "p95_ns": 114802,
+            "reference_ns": 16666667,
+            "samples": 240
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 192539,
+            "median_ns": 113828.5,
+            "p95_ns": 143985,
+            "reference_ns": 16666667,
+            "samples": 240
+          },
+          "memory": [
+            {
+              "frame": 0,
+              "stage": "before_restart",
+              "traced_live_bytes": 85760,
+              "traced_peak_bytes": 85760
+            },
+            {
+              "frame": 0,
+              "stage": "after_restart",
+              "traced_live_bytes": 133788,
+              "traced_peak_bytes": 490444
+            },
+            {
+              "frame": 60,
+              "stage": "before_restart",
+              "traced_live_bytes": 363414,
+              "traced_peak_bytes": 490444
+            },
+            {
+              "frame": 60,
+              "stage": "after_restart",
+              "traced_live_bytes": 493247,
+              "traced_peak_bytes": 1793902
+            },
+            {
+              "frame": 120,
+              "stage": "before_restart",
+              "traced_live_bytes": 695562,
+              "traced_peak_bytes": 1793902
+            },
+            {
+              "frame": 120,
+              "stage": "after_restart",
+              "traced_live_bytes": 819052,
+              "traced_peak_bytes": 3149284
+            }
+          ],
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 6495703,
+            "median_ns": 3713828.0,
+            "p95_ns": 6495703,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 23306
+            },
+            {
+              "frame": 60,
+              "snapshot_bytes": 85373
+            },
+            {
+              "frame": 120,
+              "snapshot_bytes": 147543
+            }
+          ]
+        }
+      },
+      "v5_over_protected": {
+        "final_traced_live": 1.059466031975992,
+        "frame_p95": 1.0290513709988258,
+        "restore_p95": 1.404809316983349
+      }
+    },
+    {
+      "illustrative_budget_screen": {
+        "frame_1ms_p95": true,
+        "frame_60hz_p95": true,
+        "restore_100ms_p95": true,
+        "save_100ms_p95": true
+      },
+      "profile": {
+        "checkpoint_every": 60,
+        "frames": 120,
+        "hotspot": false,
+        "incidents": 1,
+        "name": "distributed_1000",
+        "population": 1000,
+        "queries": 10
+      },
+      "semantic": {
+        "checkpoints": [
+          {
+            "facts": 1,
+            "frame": 0,
+            "max_actor_records": 1,
+            "observations": 1000,
+            "records": 1000,
+            "reports": 0,
+            "retries": 0,
+            "state_sha256": "094f077c49b9fad648504dcbe279d970409a8ea691cfac5cac8632316479c5b5"
+          },
+          {
+            "facts": 1,
+            "frame": 60,
+            "max_actor_records": 3,
+            "observations": 1120,
+            "records": 1240,
+            "reports": 120,
+            "retries": 60,
+            "state_sha256": "f1d9b77dcabee1bc9af9bc9c04b8cbab9169313d9a09dc1f41e949e47ad7e89e"
+          },
+          {
+            "facts": 1,
+            "frame": 120,
+            "max_actor_records": 3,
+            "observations": 1240,
+            "records": 1480,
+            "reports": 240,
+            "retries": 120,
+            "state_sha256": "261844646b583f70e0bbfa52e621a1b6c9eb7dd470510559a2b0e0749fac5702"
+          }
+        ],
+        "extra_gameplay_views": 240,
+        "frame_trace_sha256": "cf7d50c7dd9927d0adc2115fec49cd4969afc250370f0d8fe7e2bab5ac797308",
+        "incidents": 120,
+        "queries": 1200,
+        "retry_calls": 120,
+        "runtime_write_calls": 600
+      },
+      "semantic_sha256": "f493da739f62dc8ac55fe9363a157e5ab8f071fcf2af1609c94a956336a97d43",
+      "summary": {
+        "protected_baseline": {
+          "build_ns": [
+            5224766,
+            5351562
+          ],
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 25380234,
+            "median_ns": 20432910.5,
+            "p95_ns": 25380234,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_frame_1ms": {
+            "above_reference": 0,
+            "max_ns": 169727,
+            "median_ns": 100002.0,
+            "p95_ns": 122500,
+            "reference_ns": 1000000,
+            "samples": 240
+          },
+          "engine_frame_60hz": {
+            "above_reference": 0,
+            "max_ns": 169727,
+            "median_ns": 100002.0,
+            "p95_ns": 122500,
+            "reference_ns": 16666667,
+            "samples": 240
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 287265,
+            "median_ns": 178750.0,
+            "p95_ns": 220235,
+            "reference_ns": 16666667,
+            "samples": 240
+          },
+          "memory": [
+            {
+              "frame": 0,
+              "stage": "before_restart",
+              "traced_live_bytes": 843372,
+              "traced_peak_bytes": 843372
+            },
+            {
+              "frame": 0,
+              "stage": "after_restart",
+              "traced_live_bytes": 1120476,
+              "traced_peak_bytes": 4790111
+            },
+            {
+              "frame": 60,
+              "stage": "before_restart",
+              "traced_live_bytes": 1373010,
+              "traced_peak_bytes": 4790111
+            },
+            {
+              "frame": 60,
+              "stage": "after_restart",
+              "traced_live_bytes": 1492790,
+              "traced_peak_bytes": 6263793
+            },
+            {
+              "frame": 120,
+              "stage": "before_restart",
+              "traced_live_bytes": 1768602,
+              "traced_peak_bytes": 6263793
+            },
+            {
+              "frame": 120,
+              "stage": "after_restart",
+              "traced_live_bytes": 1890135,
+              "traced_peak_bytes": 7750503
+            }
+          ],
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 16622890,
+            "median_ns": 13730918.5,
+            "p95_ns": 16622890,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 232107
+            },
+            {
+              "frame": 60,
+              "snapshot_bytes": 294174
+            },
+            {
+              "frame": 120,
+              "snapshot_bytes": 356344
+            }
+          ]
+        },
+        "release_v0_0_12": {
+          "build_ns": [
+            190429297
+          ],
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 25700781,
+            "median_ns": 20767656,
+            "p95_ns": 25700781,
+            "reference_ns": 100000000,
+            "samples": 3
+          },
+          "engine_frame_1ms": {
+            "above_reference": 120,
+            "max_ns": 7883399,
+            "median_ns": 6171363.5,
+            "p95_ns": 7321912,
+            "reference_ns": 1000000,
+            "samples": 120
+          },
+          "engine_frame_60hz": {
+            "above_reference": 0,
+            "max_ns": 7883399,
+            "median_ns": 6171363.5,
+            "p95_ns": 7321912,
+            "reference_ns": 16666667,
+            "samples": 120
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 7987695,
+            "median_ns": 6262891.0,
+            "p95_ns": 7423398,
+            "reference_ns": 16666667,
+            "samples": 120
+          },
+          "memory": null,
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 16605235,
+            "median_ns": 14449141,
+            "p95_ns": 16605235,
+            "reference_ns": 100000000,
+            "samples": 3
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 232107
+            },
+            {
+              "frame": 60,
+              "snapshot_bytes": 294174
+            },
+            {
+              "frame": 120,
+              "snapshot_bytes": 356344
+            }
+          ]
+        },
+        "v5": {
+          "build_ns": [
+            5546329,
+            5479219
+          ],
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 37523868,
+            "median_ns": 29483183.5,
+            "p95_ns": 37523868,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_frame_1ms": {
+            "above_reference": 0,
+            "max_ns": 175465,
+            "median_ns": 108989.0,
+            "p95_ns": 134298,
+            "reference_ns": 1000000,
+            "samples": 240
+          },
+          "engine_frame_60hz": {
+            "above_reference": 0,
+            "max_ns": 175465,
+            "median_ns": 108989.0,
+            "p95_ns": 134298,
+            "reference_ns": 16666667,
+            "samples": 240
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 291484,
+            "median_ns": 187734.5,
+            "p95_ns": 231015,
+            "reference_ns": 16666667,
+            "samples": 240
+          },
+          "memory": [
+            {
+              "frame": 0,
+              "stage": "before_restart",
+              "traced_live_bytes": 843372,
+              "traced_peak_bytes": 843372
+            },
+            {
+              "frame": 0,
+              "stage": "after_restart",
+              "traced_live_bytes": 1120684,
+              "traced_peak_bytes": 4790319
+            },
+            {
+              "frame": 60,
+              "stage": "before_restart",
+              "traced_live_bytes": 1373170,
+              "traced_peak_bytes": 4790319
+            },
+            {
+              "frame": 60,
+              "stage": "after_restart",
+              "traced_live_bytes": 1515410,
+              "traced_peak_bytes": 6286413
+            },
+            {
+              "frame": 120,
+              "stage": "before_restart",
+              "traced_live_bytes": 1791222,
+              "traced_peak_bytes": 6286413
+            },
+            {
+              "frame": 120,
+              "stage": "after_restart",
+              "traced_live_bytes": 1918243,
+              "traced_peak_bytes": 7778611
+            }
+          ],
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 16288047,
+            "median_ns": 13466485.0,
+            "p95_ns": 16288047,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 232107
+            },
+            {
+              "frame": 60,
+              "snapshot_bytes": 294174
+            },
+            {
+              "frame": 120,
+              "snapshot_bytes": 356344
+            }
+          ]
+        }
+      },
+      "v5_over_protected": {
+        "final_traced_live": 1.0148708954651386,
+        "frame_p95": 1.0963102040816326,
+        "restore_p95": 1.4784681654235339
+      }
+    },
+    {
+      "illustrative_budget_screen": {
+        "frame_1ms_p95": false,
+        "frame_60hz_p95": true,
+        "restore_100ms_p95": false,
+        "save_100ms_p95": false
+      },
+      "profile": {
+        "checkpoint_every": 30,
+        "frames": 60,
+        "hotspot": false,
+        "incidents": 10,
+        "name": "distributed_10000",
+        "population": 10000,
+        "queries": 100
+      },
+      "semantic": {
+        "checkpoints": [
+          {
+            "facts": 1,
+            "frame": 0,
+            "max_actor_records": 1,
+            "observations": 10000,
+            "records": 10000,
+            "reports": 0,
+            "retries": 0,
+            "state_sha256": "a6cdb8d2fee0c78980a57bb772c7a7468fd40add4b6e18163e636e8b56884ef9"
+          },
+          {
+            "facts": 1,
+            "frame": 30,
+            "max_actor_records": 3,
+            "observations": 10600,
+            "records": 11200,
+            "reports": 600,
+            "retries": 300,
+            "state_sha256": "2214cc763972cd070ca9b9b9c0ed81d52f59d02a00a830ef7c9ec694256d1bb2"
+          },
+          {
+            "facts": 1,
+            "frame": 60,
+            "max_actor_records": 3,
+            "observations": 11200,
+            "records": 12400,
+            "reports": 1200,
+            "retries": 600,
+            "state_sha256": "8a2e7f32ac1732baadeb2451e62bfb2b04c855cd0941a007d0d3935e3f577b65"
+          }
+        ],
+        "extra_gameplay_views": 1200,
+        "frame_trace_sha256": "1529b245f3815de1c9d1b7fc0e4bcef2e3feaeeb518c64564dfd15e6e76ad99b",
+        "incidents": 600,
+        "queries": 6000,
+        "retry_calls": 600,
+        "runtime_write_calls": 3000
+      },
+      "semantic_sha256": "e7c404e0b74cb69230141d00a61d359e042e8bdab738dda6d00bed3b58b5a4eb",
+      "summary": {
+        "protected_baseline": {
+          "build_ns": [
+            58942734,
+            59515976
+          ],
+          "decode_restore": {
+            "above_reference": 6,
+            "max_ns": 222442773,
+            "median_ns": 195062793.0,
+            "p95_ns": 222442773,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_frame_1ms": {
+            "above_reference": 108,
+            "max_ns": 1500622,
+            "median_ns": 1053737.5,
+            "p95_ns": 1141558,
+            "reference_ns": 1000000,
+            "samples": 120
+          },
+          "engine_frame_60hz": {
+            "above_reference": 0,
+            "max_ns": 1500622,
+            "median_ns": 1053737.5,
+            "p95_ns": 1141558,
+            "reference_ns": 16666667,
+            "samples": 120
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 2308047,
+            "median_ns": 1866698.5,
+            "p95_ns": 1977500,
+            "reference_ns": 16666667,
+            "samples": 120
+          },
+          "memory": [
+            {
+              "frame": 0,
+              "stage": "before_restart",
+              "traced_live_bytes": 8379504,
+              "traced_peak_bytes": 8379504
+            },
+            {
+              "frame": 0,
+              "stage": "after_restart",
+              "traced_live_bytes": 10493668,
+              "traced_peak_bytes": 47371440
+            },
+            {
+              "frame": 30,
+              "stage": "before_restart",
+              "traced_live_bytes": 11961794,
+              "traced_peak_bytes": 47371440
+            },
+            {
+              "frame": 30,
+              "stage": "after_restart",
+              "traced_live_bytes": 12455678,
+              "traced_peak_bytes": 56292320
+            },
+            {
+              "frame": 60,
+              "stage": "before_restart",
+              "traced_live_bytes": 13721782,
+              "traced_peak_bytes": 56292320
+            },
+            {
+              "frame": 60,
+              "stage": "after_restart",
+              "traced_live_bytes": 14242843,
+              "traced_peak_bytes": 63022425
+            }
+          ],
+          "save_encode": {
+            "above_reference": 6,
+            "max_ns": 145201054,
+            "median_ns": 139824004.0,
+            "p95_ns": 145201054,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 2329108
+            },
+            {
+              "frame": 30,
+              "snapshot_bytes": 2640275
+            },
+            {
+              "frame": 60,
+              "snapshot_bytes": 2951826
+            }
+          ]
+        },
+        "release_v0_0_12": {
+          "build_ns": [
+            19253443281
+          ],
+          "decode_restore": {
+            "above_reference": 3,
+            "max_ns": 228228399,
+            "median_ns": 200909219,
+            "p95_ns": 228228399,
+            "reference_ns": 100000000,
+            "samples": 3
+          },
+          "engine_frame_1ms": {
+            "above_reference": 60,
+            "max_ns": 660010389,
+            "median_ns": 577590908.5,
+            "p95_ns": 652658680,
+            "reference_ns": 1000000,
+            "samples": 60
+          },
+          "engine_frame_60hz": {
+            "above_reference": 60,
+            "max_ns": 660010389,
+            "median_ns": 577590908.5,
+            "p95_ns": 652658680,
+            "reference_ns": 16666667,
+            "samples": 60
+          },
+          "harness_wall_frame": {
+            "above_reference": 60,
+            "max_ns": 661626836,
+            "median_ns": 579066699.0,
+            "p95_ns": 654274649,
+            "reference_ns": 16666667,
+            "samples": 60
+          },
+          "memory": null,
+          "save_encode": {
+            "above_reference": 3,
+            "max_ns": 148543125,
+            "median_ns": 144811055,
+            "p95_ns": 148543125,
+            "reference_ns": 100000000,
+            "samples": 3
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 2329108
+            },
+            {
+              "frame": 30,
+              "snapshot_bytes": 2640275
+            },
+            {
+              "frame": 60,
+              "snapshot_bytes": 2951826
+            }
+          ]
+        },
+        "v5": {
+          "build_ns": [
+            60066797,
+            59911328
+          ],
+          "decode_restore": {
+            "above_reference": 6,
+            "max_ns": 329337188,
+            "median_ns": 284538672.0,
+            "p95_ns": 329337188,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_frame_1ms": {
+            "above_reference": 120,
+            "max_ns": 1405822,
+            "median_ns": 1151367.0,
+            "p95_ns": 1279585,
+            "reference_ns": 1000000,
+            "samples": 120
+          },
+          "engine_frame_60hz": {
+            "above_reference": 0,
+            "max_ns": 1405822,
+            "median_ns": 1151367.0,
+            "p95_ns": 1279585,
+            "reference_ns": 16666667,
+            "samples": 120
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 2230000,
+            "median_ns": 1960878.5,
+            "p95_ns": 2165390,
+            "reference_ns": 16666667,
+            "samples": 120
+          },
+          "memory": [
+            {
+              "frame": 0,
+              "stage": "before_restart",
+              "traced_live_bytes": 8379500,
+              "traced_peak_bytes": 8379500
+            },
+            {
+              "frame": 0,
+              "stage": "after_restart",
+              "traced_live_bytes": 10493876,
+              "traced_peak_bytes": 47371648
+            },
+            {
+              "frame": 30,
+              "stage": "before_restart",
+              "traced_live_bytes": 11961954,
+              "traced_peak_bytes": 47371648
+            },
+            {
+              "frame": 30,
+              "stage": "after_restart",
+              "traced_live_bytes": 12455838,
+              "traced_peak_bytes": 56292480
+            },
+            {
+              "frame": 60,
+              "stage": "before_restart",
+              "traced_live_bytes": 13721894,
+              "traced_peak_bytes": 56292480
+            },
+            {
+              "frame": 60,
+              "stage": "after_restart",
+              "traced_live_bytes": 14243067,
+              "traced_peak_bytes": 63022649
+            }
+          ],
+          "save_encode": {
+            "above_reference": 6,
+            "max_ns": 163039649,
+            "median_ns": 135206172.0,
+            "p95_ns": 163039649,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 2329108
+            },
+            {
+              "frame": 30,
+              "snapshot_bytes": 2640275
+            },
+            {
+              "frame": 60,
+              "snapshot_bytes": 2951826
+            }
+          ]
+        }
+      },
+      "v5_over_protected": {
+        "final_traced_live": 1.0000157271971615,
+        "frame_p95": 1.1209110706595722,
+        "restore_p95": 1.4805479340072785
+      }
+    },
+    {
+      "illustrative_budget_screen": {
+        "frame_1ms_p95": true,
+        "frame_60hz_p95": true,
+        "restore_100ms_p95": false,
+        "save_100ms_p95": false
+      },
+      "profile": {
+        "checkpoint_every": 150,
+        "frames": 600,
+        "hotspot": false,
+        "incidents": 4,
+        "name": "long_session_1000",
+        "population": 1000,
+        "queries": 10
+      },
+      "semantic": {
+        "checkpoints": [
+          {
+            "facts": 1,
+            "frame": 0,
+            "max_actor_records": 1,
+            "observations": 1000,
+            "records": 1000,
+            "reports": 0,
+            "retries": 0,
+            "state_sha256": "094f077c49b9fad648504dcbe279d970409a8ea691cfac5cac8632316479c5b5"
+          },
+          {
+            "facts": 1,
+            "frame": 150,
+            "max_actor_records": 5,
+            "observations": 2200,
+            "records": 3400,
+            "reports": 1200,
+            "retries": 600,
+            "state_sha256": "a264214b7d6e1ebacf29d570d4b206095d00a1af8b489eed454c341f325263e3"
+          },
+          {
+            "facts": 1,
+            "frame": 300,
+            "max_actor_records": 8,
+            "observations": 3400,
+            "records": 5800,
+            "reports": 2400,
+            "retries": 1200,
+            "state_sha256": "49f5cd8134099116b06260e8e4a78fcb4f3f642492f77a9b0400d98e202d9d4c"
+          },
+          {
+            "facts": 1,
+            "frame": 450,
+            "max_actor_records": 9,
+            "observations": 4600,
+            "records": 8200,
+            "reports": 3600,
+            "retries": 1800,
+            "state_sha256": "05ec8a5d3bef6d67107116fa729287be72f3ea65582ae0248a61d7ca38335b48"
+          },
+          {
+            "facts": 1,
+            "frame": 600,
+            "max_actor_records": 13,
+            "observations": 5800,
+            "records": 10600,
+            "reports": 4800,
+            "retries": 2400,
+            "state_sha256": "7d1cb90a3d62def892fe882b98798615ba56d21b32e938b7ecada0a91ff7e99d"
+          }
+        ],
+        "extra_gameplay_views": 4800,
+        "frame_trace_sha256": "be45ff3a9f23050f63d7fd3c48fe794fb615aacbd9b9cd01326f11bfa818479c",
+        "incidents": 2400,
+        "queries": 6000,
+        "retry_calls": 2400,
+        "runtime_write_calls": 12000
+      },
+      "semantic_sha256": "73ef7f1d65990bc84554c4a0dcb3fd78fdc1d7efcb4aec9435bcd72bde7d9045",
+      "summary": {
+        "protected_baseline": {
+          "build_ns": [
+            5749336,
+            5585118
+          ],
+          "decode_restore": {
+            "above_reference": 6,
+            "max_ns": 222487500,
+            "median_ns": 118233926.0,
+            "p95_ns": 222487500,
+            "reference_ns": 100000000,
+            "samples": 10
+          },
+          "engine_frame_1ms": {
+            "above_reference": 1,
+            "max_ns": 1022575,
+            "median_ns": 589051.0,
+            "p95_ns": 863743,
+            "reference_ns": 1000000,
+            "samples": 1200
+          },
+          "engine_frame_60hz": {
+            "above_reference": 0,
+            "max_ns": 1022575,
+            "median_ns": 589051.0,
+            "p95_ns": 863743,
+            "reference_ns": 16666667,
+            "samples": 1200
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 1379375,
+            "median_ns": 825058.0,
+            "p95_ns": 1190195,
+            "reference_ns": 16666667,
+            "samples": 1200
+          },
+          "memory": [
+            {
+              "frame": 0,
+              "stage": "before_restart",
+              "traced_live_bytes": 843332,
+              "traced_peak_bytes": 843332
+            },
+            {
+              "frame": 0,
+              "stage": "after_restart",
+              "traced_live_bytes": 1120448,
+              "traced_peak_bytes": 4790043
+            },
+            {
+              "frame": 150,
+              "stage": "before_restart",
+              "traced_live_bytes": 3557830,
+              "traced_peak_bytes": 4790043
+            },
+            {
+              "frame": 150,
+              "stage": "after_restart",
+              "traced_live_bytes": 4472036,
+              "traced_peak_bytes": 17807018
+            },
+            {
+              "frame": 300,
+              "stage": "before_restart",
+              "traced_live_bytes": 6621576,
+              "traced_peak_bytes": 17807018
+            },
+            {
+              "frame": 300,
+              "stage": "after_restart",
+              "traced_live_bytes": 7429516,
+              "traced_peak_bytes": 31218764
+            },
+            {
+              "frame": 450,
+              "stage": "before_restart",
+              "traced_live_bytes": 9411701,
+              "traced_peak_bytes": 31218764
+            },
+            {
+              "frame": 450,
+              "stage": "after_restart",
+              "traced_live_bytes": 10204636,
+              "traced_peak_bytes": 44077577
+            },
+            {
+              "frame": 600,
+              "stage": "before_restart",
+              "traced_live_bytes": 12189286,
+              "traced_peak_bytes": 44077577
+            },
+            {
+              "frame": 600,
+              "stage": "after_restart",
+              "traced_live_bytes": 12986037,
+              "traced_peak_bytes": 56928270
+            }
+          ],
+          "save_encode": {
+            "above_reference": 4,
+            "max_ns": 141885976,
+            "median_ns": 75963633.0,
+            "p95_ns": 141885976,
+            "reference_ns": 100000000,
+            "samples": 10
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 232107
+            },
+            {
+              "frame": 150,
+              "snapshot_bytes": 854825
+            },
+            {
+              "frame": 300,
+              "snapshot_bytes": 1478625
+            },
+            {
+              "frame": 450,
+              "snapshot_bytes": 2103825
+            },
+            {
+              "frame": 600,
+              "snapshot_bytes": 2729025
+            }
+          ]
+        },
+        "release_v0_0_12": {
+          "build_ns": [
+            196246328
+          ],
+          "decode_restore": {
+            "above_reference": 3,
+            "max_ns": 227616680,
+            "median_ns": 118433907,
+            "p95_ns": 227616680,
+            "reference_ns": 100000000,
+            "samples": 5
+          },
+          "engine_frame_1ms": {
+            "above_reference": 600,
+            "max_ns": 160317071,
+            "median_ns": 77546932.0,
+            "p95_ns": 140921641,
+            "reference_ns": 1000000,
+            "samples": 600
+          },
+          "engine_frame_60hz": {
+            "above_reference": 577,
+            "max_ns": 160317071,
+            "median_ns": 77546932.0,
+            "p95_ns": 140921641,
+            "reference_ns": 16666667,
+            "samples": 600
+          },
+          "harness_wall_frame": {
+            "above_reference": 578,
+            "max_ns": 161129882,
+            "median_ns": 77898398.5,
+            "p95_ns": 141487461,
+            "reference_ns": 16666667,
+            "samples": 600
+          },
+          "memory": null,
+          "save_encode": {
+            "above_reference": 2,
+            "max_ns": 145482969,
+            "median_ns": 76529532,
+            "p95_ns": 145482969,
+            "reference_ns": 100000000,
+            "samples": 5
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 232107
+            },
+            {
+              "frame": 150,
+              "snapshot_bytes": 854825
+            },
+            {
+              "frame": 300,
+              "snapshot_bytes": 1478625
+            },
+            {
+              "frame": 450,
+              "snapshot_bytes": 2103825
+            },
+            {
+              "frame": 600,
+              "snapshot_bytes": 2729025
+            }
+          ]
+        },
+        "v5": {
+          "build_ns": [
+            5722813,
+            5569882
+          ],
+          "decode_restore": {
+            "above_reference": 6,
+            "max_ns": 355568867,
+            "median_ns": 169548359.5,
+            "p95_ns": 355568867,
+            "reference_ns": 100000000,
+            "samples": 10
+          },
+          "engine_frame_1ms": {
+            "above_reference": 5,
+            "max_ns": 1437186,
+            "median_ns": 626427.5,
+            "p95_ns": 912617,
+            "reference_ns": 1000000,
+            "samples": 1200
+          },
+          "engine_frame_60hz": {
+            "above_reference": 0,
+            "max_ns": 1437186,
+            "median_ns": 626427.5,
+            "p95_ns": 912617,
+            "reference_ns": 16666667,
+            "samples": 1200
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 1783984,
+            "median_ns": 866211.0,
+            "p95_ns": 1243790,
+            "reference_ns": 16666667,
+            "samples": 1200
+          },
+          "memory": [
+            {
+              "frame": 0,
+              "stage": "before_restart",
+              "traced_live_bytes": 843332,
+              "traced_peak_bytes": 843332
+            },
+            {
+              "frame": 0,
+              "stage": "after_restart",
+              "traced_live_bytes": 1120652,
+              "traced_peak_bytes": 4790247
+            },
+            {
+              "frame": 150,
+              "stage": "before_restart",
+              "traced_live_bytes": 3557910,
+              "traced_peak_bytes": 4790247
+            },
+            {
+              "frame": 150,
+              "stage": "after_restart",
+              "traced_live_bytes": 4472112,
+              "traced_peak_bytes": 17807094
+            },
+            {
+              "frame": 300,
+              "stage": "before_restart",
+              "traced_live_bytes": 6621568,
+              "traced_peak_bytes": 17807094
+            },
+            {
+              "frame": 300,
+              "stage": "after_restart",
+              "traced_live_bytes": 7429512,
+              "traced_peak_bytes": 31218760
+            },
+            {
+              "frame": 450,
+              "stage": "before_restart",
+              "traced_live_bytes": 9411697,
+              "traced_peak_bytes": 31218760
+            },
+            {
+              "frame": 450,
+              "stage": "after_restart",
+              "traced_live_bytes": 10204844,
+              "traced_peak_bytes": 44077785
+            },
+            {
+              "frame": 600,
+              "stage": "before_restart",
+              "traced_live_bytes": 12189446,
+              "traced_peak_bytes": 44077785
+            },
+            {
+              "frame": 600,
+              "stage": "after_restart",
+              "traced_live_bytes": 12984737,
+              "traced_peak_bytes": 56926970
+            }
+          ],
+          "save_encode": {
+            "above_reference": 4,
+            "max_ns": 143244688,
+            "median_ns": 75709531.0,
+            "p95_ns": 143244688,
+            "reference_ns": 100000000,
+            "samples": 10
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 232107
+            },
+            {
+              "frame": 150,
+              "snapshot_bytes": 854825
+            },
+            {
+              "frame": 300,
+              "snapshot_bytes": 1478625
+            },
+            {
+              "frame": 450,
+              "snapshot_bytes": 2103825
+            },
+            {
+              "frame": 600,
+              "snapshot_bytes": 2729025
+            }
+          ]
+        }
+      },
+      "v5_over_protected": {
+        "final_traced_live": 0.9998998924768195,
+        "frame_p95": 1.0565839607383214,
+        "restore_p95": 1.5981521074217653
+      }
+    },
+    {
+      "illustrative_budget_screen": {
+        "frame_1ms_p95": false,
+        "frame_60hz_p95": true,
+        "restore_100ms_p95": true,
+        "save_100ms_p95": true
+      },
+      "profile": {
+        "checkpoint_every": 60,
+        "frames": 180,
+        "hotspot": true,
+        "incidents": 2,
+        "name": "dispatch_hotspot_1000",
+        "population": 1000,
+        "queries": 3
+      },
+      "semantic": {
+        "checkpoints": [
+          {
+            "facts": 1,
+            "frame": 0,
+            "max_actor_records": 1,
+            "observations": 1000,
+            "records": 1000,
+            "reports": 0,
+            "retries": 0,
+            "state_sha256": "094f077c49b9fad648504dcbe279d970409a8ea691cfac5cac8632316479c5b5"
+          },
+          {
+            "facts": 1,
+            "frame": 60,
+            "max_actor_records": 241,
+            "observations": 1240,
+            "records": 1480,
+            "reports": 240,
+            "retries": 120,
+            "state_sha256": "f1f585221c5c97854174b5404af18fbd15a7ed6945b0b7ee3bcac3d8faa3d9dd"
+          },
+          {
+            "facts": 1,
+            "frame": 120,
+            "max_actor_records": 481,
+            "observations": 1480,
+            "records": 1960,
+            "reports": 480,
+            "retries": 240,
+            "state_sha256": "8ebca39afa210347ac4e818fae7dfb5ced8001fc40ca11d26bc911fdbfa5f64c"
+          },
+          {
+            "facts": 1,
+            "frame": 180,
+            "max_actor_records": 721,
+            "observations": 1720,
+            "records": 2440,
+            "reports": 720,
+            "retries": 360,
+            "state_sha256": "8d16644cd2aa21f9f9c0f7960f27662f78e8b1f3a874af3caf60ec8c06a85ec5"
+          }
+        ],
+        "extra_gameplay_views": 720,
+        "frame_trace_sha256": "d8a9d14ccaab765f4ed8e8d3d67d298a97adccc135683614179f1e400f288206",
+        "incidents": 360,
+        "queries": 540,
+        "retry_calls": 360,
+        "runtime_write_calls": 1800
+      },
+      "semantic_sha256": "9522ec260d3fb580367f2b3866c94577570b22da0cab87a743cd794070580477",
+      "summary": {
+        "protected_baseline": {
+          "build_ns": [
+            5840117,
+            5587461
+          ],
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 46792930,
+            "median_ns": 32097480.0,
+            "p95_ns": 46792930,
+            "reference_ns": 100000000,
+            "samples": 8
+          },
+          "engine_frame_1ms": {
+            "above_reference": 333,
+            "max_ns": 12141250,
+            "median_ns": 5767187.0,
+            "p95_ns": 11259924,
+            "reference_ns": 1000000,
+            "samples": 360
+          },
+          "engine_frame_60hz": {
+            "above_reference": 0,
+            "max_ns": 12141250,
+            "median_ns": 5767187.0,
+            "p95_ns": 11259924,
+            "reference_ns": 16666667,
+            "samples": 360
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 15576914,
+            "median_ns": 7386133.0,
+            "p95_ns": 14350898,
+            "reference_ns": 16666667,
+            "samples": 360
+          },
+          "memory": [
+            {
+              "frame": 0,
+              "stage": "before_restart",
+              "traced_live_bytes": 843332,
+              "traced_peak_bytes": 843332
+            },
+            {
+              "frame": 0,
+              "stage": "after_restart",
+              "traced_live_bytes": 1120448,
+              "traced_peak_bytes": 4790043
+            },
+            {
+              "frame": 60,
+              "stage": "before_restart",
+              "traced_live_bytes": 1795266,
+              "traced_peak_bytes": 4790043
+            },
+            {
+              "frame": 60,
+              "stage": "after_restart",
+              "traced_live_bytes": 2006300,
+              "traced_peak_bytes": 7795287
+            },
+            {
+              "frame": 120,
+              "stage": "before_restart",
+              "traced_live_bytes": 2624314,
+              "traced_peak_bytes": 7795287
+            },
+            {
+              "frame": 120,
+              "stage": "after_restart",
+              "traced_live_bytes": 2898562,
+              "traced_peak_bytes": 10613451
+            },
+            {
+              "frame": 180,
+              "stage": "before_restart",
+              "traced_live_bytes": 3455691,
+              "traced_peak_bytes": 10613451
+            },
+            {
+              "frame": 180,
+              "stage": "after_restart",
+              "traced_live_bytes": 3772483,
+              "traced_peak_bytes": 13414956
+            }
+          ],
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 31203320,
+            "median_ns": 20646796.5,
+            "p95_ns": 31203320,
+            "reference_ns": 100000000,
+            "samples": 8
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 232107
+            },
+            {
+              "frame": 60,
+              "snapshot_bytes": 356344
+            },
+            {
+              "frame": 120,
+              "snapshot_bytes": 480964
+            },
+            {
+              "frame": 180,
+              "snapshot_bytes": 605584
+            }
+          ]
+        },
+        "release_v0_0_12": {
+          "build_ns": [
+            196279102
+          ],
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 46429297,
+            "median_ns": 31863339.5,
+            "p95_ns": 46429297,
+            "reference_ns": 100000000,
+            "samples": 4
+          },
+          "engine_frame_1ms": {
+            "above_reference": 180,
+            "max_ns": 24141406,
+            "median_ns": 14201054.0,
+            "p95_ns": 22689336,
+            "reference_ns": 1000000,
+            "samples": 180
+          },
+          "engine_frame_60hz": {
+            "above_reference": 67,
+            "max_ns": 24141406,
+            "median_ns": 14201054.0,
+            "p95_ns": 22689336,
+            "reference_ns": 16666667,
+            "samples": 180
+          },
+          "harness_wall_frame": {
+            "above_reference": 83,
+            "max_ns": 27580508,
+            "median_ns": 15834316.5,
+            "p95_ns": 25745235,
+            "reference_ns": 16666667,
+            "samples": 180
+          },
+          "memory": null,
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 29746914,
+            "median_ns": 20632304.5,
+            "p95_ns": 29746914,
+            "reference_ns": 100000000,
+            "samples": 4
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 232107
+            },
+            {
+              "frame": 60,
+              "snapshot_bytes": 356344
+            },
+            {
+              "frame": 120,
+              "snapshot_bytes": 480964
+            },
+            {
+              "frame": 180,
+              "snapshot_bytes": 605584
+            }
+          ]
+        },
+        "v5": {
+          "build_ns": [
+            5611836,
+            5815195
+          ],
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 67640820,
+            "median_ns": 45565937.0,
+            "p95_ns": 67640820,
+            "reference_ns": 100000000,
+            "samples": 8
+          },
+          "engine_frame_1ms": {
+            "above_reference": 332,
+            "max_ns": 12233164,
+            "median_ns": 5857890.0,
+            "p95_ns": 11400937,
+            "reference_ns": 1000000,
+            "samples": 360
+          },
+          "engine_frame_60hz": {
+            "above_reference": 0,
+            "max_ns": 12233164,
+            "median_ns": 5857890.0,
+            "p95_ns": 11400937,
+            "reference_ns": 16666667,
+            "samples": 360
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 15547813,
+            "median_ns": 7494922.5,
+            "p95_ns": 14469493,
+            "reference_ns": 16666667,
+            "samples": 360
+          },
+          "memory": [
+            {
+              "frame": 0,
+              "stage": "before_restart",
+              "traced_live_bytes": 843332,
+              "traced_peak_bytes": 843332
+            },
+            {
+              "frame": 0,
+              "stage": "after_restart",
+              "traced_live_bytes": 1120652,
+              "traced_peak_bytes": 4790247
+            },
+            {
+              "frame": 60,
+              "stage": "before_restart",
+              "traced_live_bytes": 1795262,
+              "traced_peak_bytes": 4790247
+            },
+            {
+              "frame": 60,
+              "stage": "after_restart",
+              "traced_live_bytes": 2034120,
+              "traced_peak_bytes": 7823107
+            },
+            {
+              "frame": 120,
+              "stage": "before_restart",
+              "traced_live_bytes": 2652138,
+              "traced_peak_bytes": 7823107
+            },
+            {
+              "frame": 120,
+              "stage": "after_restart",
+              "traced_live_bytes": 2899382,
+              "traced_peak_bytes": 10614271
+            },
+            {
+              "frame": 180,
+              "stage": "before_restart",
+              "traced_live_bytes": 3456511,
+              "traced_peak_bytes": 10614271
+            },
+            {
+              "frame": 180,
+              "stage": "after_restart",
+              "traced_live_bytes": 3772235,
+              "traced_peak_bytes": 13414708
+            }
+          ],
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 30876132,
+            "median_ns": 20934335.5,
+            "p95_ns": 30876132,
+            "reference_ns": 100000000,
+            "samples": 8
+          },
+          "snapshot_sizes": [
+            {
+              "frame": 0,
+              "snapshot_bytes": 232107
+            },
+            {
+              "frame": 60,
+              "snapshot_bytes": 356344
+            },
+            {
+              "frame": 120,
+              "snapshot_bytes": 480964
+            },
+            {
+              "frame": 180,
+              "snapshot_bytes": 605584
+            }
+          ]
+        }
+      },
+      "v5_over_protected": {
+        "final_traced_live": 0.999934260803826,
+        "frame_p95": 1.0125234415436553,
+        "restore_p95": 1.4455350412979056
+      }
+    }
+  ],
+  "raw_sha256": "3ddc80c0bd6cc49db92e6750f34b690ad3b2b1487723ed7c065d82104b03d894",
+  "remaining": [
+    "independent review",
+    "operator migration workflow",
+    "genuine legacy fixtures",
+    "commercial workload budget confirmation"
+  ],
+  "semantic_gate": true,
+  "source_sha256": {
+    "ghost_knowledge/core.py": "66b3587ed9f4b09ed10897ba66b95b662f84119286e1f6c2faefc34a044c11ae",
+    "research/operational_gameplay.py": "c91ab00dd0c6af7d9a79db4ccbca72b3e7f849bd29c4862cdd403aa80f493765",
+    "research/operational_gameplay_experiment.py": "9147b08e2e36bb3b3860d7b2d864b537a5ee8af3cdb255d6e7be79733b208f0c",
+    "research/release_candidate_v5.py": "e116cda53e6c13d7a7e4b0edbd081e881fcfd1dfd5e58fec9ddd74fedeb7a9c7"
+  },
+  "timing_gate": "none",
+  "unit_regression": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 3
+  },
+  "winner": null
+}
