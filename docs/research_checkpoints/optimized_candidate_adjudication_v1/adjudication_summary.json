@@ -1,0 +1,224 @@
+{
+  "api_coverage": {
+    "covered_branches": 84,
+    "covered_lines": 196,
+    "excluded_lines": 0,
+    "missing_branches": 0,
+    "missing_lines": 0,
+    "num_branches": 84,
+    "num_partial_branches": 0,
+    "num_statements": 196,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100",
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100"
+  },
+  "baseline": 402,
+  "budget_gate": true,
+  "candidate_api_sha256": "e8da28bafb6e028f4a000ce0817895fdc6585b817a4ffa671ba7427c62d7e4fe",
+  "candidate_core_sha256": "5ce2ab85dcc74f7eff58cd08cca9eb38b056e5966a9c5c9be93b560c15793ce0",
+  "capacity": {
+    "actors": 1000,
+    "records": 2000,
+    "sha256": "bfbe9e61ba44524951453eb398c559171ba31593edb036d86d2bb9e457956ea2",
+    "snapshot_bytes": 408611
+  },
+  "core_coverage": {
+    "covered_branches": 446,
+    "covered_lines": 665,
+    "excluded_lines": 0,
+    "missing_branches": 0,
+    "missing_lines": 0,
+    "num_branches": 446,
+    "num_partial_branches": 0,
+    "num_statements": 665,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100",
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100"
+  },
+  "decision": "OPTIMIZED_CANDIDATE_FOR_PRIVATE_VISUAL_DEMO",
+  "distribution_authorized": false,
+  "facade": 127,
+  "frozen_counts": {
+    "chronology_v4_input": 2344,
+    "chronology_v4_input_accepted": 53,
+    "chronology_v5_input": 2344,
+    "chronology_v5_input_accepted": 53,
+    "legacy_semantic": 1,
+    "legacy_semantic_accepted": 0,
+    "native_v5_continuation": 53,
+    "native_v5_delivery_order": 2,
+    "native_v5_gameplay": 1,
+    "native_v5_payload": 768,
+    "native_v5_retry": 8,
+    "release_save": 13,
+    "release_save_accepted": 12,
+    "residual": 1,
+    "residual_accepted": 0,
+    "semantic_identity": 6,
+    "semantic_identity_accepted": 6,
+    "structural_v4_input": 1314,
+    "structural_v4_input_accepted": 11,
+    "structural_v5_input": 1290,
+    "structural_v5_input_accepted": 11,
+    "synthetic_legacy": 12,
+    "synthetic_legacy_accepted": 12,
+    "synthetic_legacy_continuation": 12,
+    "synthetic_legacy_continuation_accepted": 12
+  },
+  "frozen_raw_sha256": {
+    "chronology.jsonl": "980cd98cd028e7c3e6e757a8371fb9826448f513909479457c24857f542465df",
+    "jsonl": "35ee56691509fd8672e1b14ec518f2247687091113088b1b90a32f9ad3b37141",
+    "version.jsonl": "4c6e62d0c49f670c7b4c0318d2e2a09f589ec979fbd10e0557fdef1a3e80b7b3"
+  },
+  "native": 127,
+  "native_contract": 6,
+  "parent": "040745cc7cf4f70381fc5dbe25061a89c2c199bd",
+  "pilot": [
+    {
+      "candidate_budget": {
+        "frame": true,
+        "memory": true,
+        "restore": true,
+        "save": true
+      },
+      "metrics_ms": {
+        "combined": {
+          "frame_ns": 0.147773,
+          "restore_ns": 27.004688,
+          "save_ns": 1.487343
+        },
+        "original": {
+          "frame_ns": 0.187969,
+          "restore_ns": 39.958945,
+          "save_ns": 5.673633
+        }
+      },
+      "peak_traced_bytes": {
+        "combined": 8847900,
+        "original": 8847570
+      },
+      "profile": [
+        "distributed_100",
+        100,
+        100,
+        2,
+        false,
+        2.0
+      ],
+      "reference": {
+        "actors": 99,
+        "fingerprints": [
+          "2d6476d2401179dbdaf1a0997b245f6ee650b00dff77f19bbdb6d2683f048826",
+          "1e8e8345141b512ffb2709b26a857c7a13ef5bc59f364e1fb12f9405aa1a9f91",
+          "1c66f1eca0a8e875189b285b1d599fe21c67a638e50b7317564c4315dfc87a84"
+        ],
+        "records": 499
+      }
+    },
+    {
+      "candidate_budget": {
+        "frame": true,
+        "memory": true,
+        "restore": true,
+        "save": true
+      },
+      "metrics_ms": {
+        "combined": {
+          "frame_ns": 0.128555,
+          "restore_ns": 53.97957,
+          "save_ns": 3.10125
+        },
+        "original": {
+          "frame_ns": 0.181836,
+          "restore_ns": 89.348008,
+          "save_ns": 12.683945
+        }
+      },
+      "peak_traced_bytes": {
+        "combined": 9493246,
+        "original": 9430165
+      },
+      "profile": [
+        "distributed_500",
+        500,
+        150,
+        2,
+        false,
+        2.0
+      ],
+      "reference": {
+        "actors": 499,
+        "fingerprints": [
+          "fb72630b6932e57f62585c3f15a7fbbfc0d3a8c6e669907c185707c5dd0b7fe1",
+          "e3b4880b209e6e7e9129b4c271d88a23fbe36265e1c7a8580be38142de65d300",
+          "0cf5232ea8eb48e683468861fc065f2b2d93dd7808b4b2208f8f2731644d299b"
+        ],
+        "records": 1099
+      }
+    },
+    {
+      "candidate_budget": {
+        "frame": true,
+        "memory": true,
+        "restore": true,
+        "save": true
+      },
+      "metrics_ms": {
+        "combined": {
+          "frame_ns": 1.128399,
+          "restore_ns": 29.488984,
+          "save_ns": 1.825976
+        },
+        "original": {
+          "frame_ns": 1.150234,
+          "restore_ns": 47.791993,
+          "save_ns": 6.682539
+        }
+      },
+      "peak_traced_bytes": {
+        "combined": 8918985,
+        "original": 8918985
+      },
+      "profile": [
+        "dispatch_100",
+        100,
+        120,
+        2,
+        true,
+        8.0
+      ],
+      "reference": {
+        "actors": 100,
+        "fingerprints": [
+          "8520ba689f355c30c1141fe8c8999b58e47922c96fea941cd00cdd20e9f222ec",
+          "e5a56e5bcc947c934de61e358d2a1da7a93182d9ae870091d5fd5d85e62de223",
+          "b70728a175bca9631b19841592a0e4b8681f54f8e7a6db6bbd15f60949d2c9dc"
+        ],
+        "records": 579
+      }
+    }
+  ],
+  "preview": 7,
+  "production_promotion": false,
+  "rejects": {
+    "rejection_cases": 33
+  },
+  "source_sha256": "7fb17a7ce662d18e59a2f12a75a7c7ddb79c82789b39a81cdb515cc04708d726",
+  "strings": {
+    "boundary_checks": 864,
+    "unicode_and_mixed": 1115443
+  },
+  "views": {
+    "continuation_sha256": "d08df78b7b8ea419520349ca5aa770e318b5e9b4e11e603c6f249eb876bc507d",
+    "snapshot_sha256": "20bc6143da33045ec2e76f689490db457ffb998b8ea2ba183e0988922e6c74b6",
+    "view_flag_cases": 48
+  },
+  "winner": null,
+  "witness": 8
+}

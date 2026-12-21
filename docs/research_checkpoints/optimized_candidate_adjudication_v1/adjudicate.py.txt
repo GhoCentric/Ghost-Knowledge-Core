@@ -1,0 +1,165 @@
+"""Independent targeted differential checks under the documented plain JSON, single-owner contract."""
+import hashlib,itertools,json,math,statistics,sys,tempfile,tracemalloc
+from copy import deepcopy
+from pathlib import Path
+import ghost_knowledge_preview as old
+import combined.ghost_knowledge_preview as new
+import pilot
+MODULES=(old,new)
+def enc(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode('ascii')
+def digest(x):return hashlib.sha256(enc(x)).hexdigest()
+def outcome(fn):
+    try:return ('ok',fn())
+    except Exception as e:return ('error',type(e).__name__,str(e))
+def strings():
+    n=0
+    # Every Unicode code point, including lone surrogates, is escaped by the original encoder.
+    for i in range(0x110000):
+        s=chr(i)
+        assert new.api._string_bytes(s)==len(enc(s)),i
+        n+=1
+    for tup in itertools.product(('','x',' ','"','\\','\x00','\n','\x7f','é','💡','\ud800'),repeat=3):
+        s=''.join(tup)
+        assert new.api._string_bytes(s)==len(enc(s))
+        n+=1
+    bounds=0
+    for char in ('x','"','\\','\x00','\n','\x7f','é','💡','\ud800'):
+        for limit in (2,8,128,1024):
+            for size in (0,1,limit//max(1,len(enc(char))-2)-1,limit//max(1,len(enc(char))-2),limit,limit+1):
+                s=char*max(size,0)
+                assert outcome(lambda:old.api._bounded(s,limit))==outcome(lambda:new.api._bounded(s,limit))
+                for value in ([s],{'key':s},{s:None}):
+                    assert outcome(lambda:old.api._bounded(value,limit))==outcome(lambda:new.api._bounded(value,limit))
+                    bounds+=1
+                bounds+=1
+    return dict(unicode_and_mixed=n,boundary_checks=bounds)
+def fixture(module):
+    w=module.KnowledgeWorld()
+    w.fact('f',subject='s',predicate='p',value={'payload':[1,True,None,'é']},metadata={'x':[2]})
+    a=w.observe('a','f',details={'x':2,'y':2,'nested':[{'v':1}]})
+    b=w.observe('b','f',details={'x':1,'y':1,'nested':[{'v':0}]})
+    r=w.report('a','b',a,supersedes_fields={b:['x','y']})
+    t=w.report('a','b',a,supersedes_fields={b:['x']})
+    assert t!=r and w.snapshot()['records'][t]['equivalent_to']==r
+    c=w.observe('c','f',details={'x':[1,2]})
+    w.observe('c','f',details={'x':[3]},supersedes=[c])
+    d=w.observe('d','f',details={'x':1})
+    w.observe('d','f',details={'x':2},supersedes_fields={d:['x']})
+    w.report('b','e',r,details={'x':2,'nested':[{'v':1}]})
+    return w
+def views_saves():
+    first,second=[fixture(m) for m in MODULES]
+    baseline=first.to_bytes();assert second.to_bytes()==baseline
+    total=0
+    for actor in ('a','b','c','d','e','absent'):
+        for prov,cur,status in itertools.product((False,True),repeat=3):
+            kwargs=dict(include_provenance=prov,current_only=cur,include_status=status)
+            a,b=[w.view(actor,**kwargs) for w in (first,second)]
+            assert enc(a.as_dict())==enc(b.as_dict())
+            for w,v in ((first,a),(second,b)):
+                for item in v.items:
+                    if status:
+                        assert (item['details'] is item['current_details'])==cur
+                        item['current_details']['local']=[1,2]
+                        item['superseded_fields']['local']='other'
+                    item['details']['local']={'x':[9]}
+                assert w.to_bytes()==baseline
+            total+=1
+    for m,w in zip(MODULES,(first,second)):
+        s=w.snapshot();s['facts']['f']['value']['payload'].append(9)
+        s['records']['obs_000001']['details']['nested'][0]['v']=999
+        s['actor_records']['a'].append('fake')
+        w.truth('f')['value']['payload'].append(88)
+        assert w.to_bytes()==baseline
+        inp={'nested':[{'x':1}]};rid=w.observe('z','f',details=inp);inp['nested'][0]['x']=99
+        assert w.view('z').items[0]['details']['nested'][0]['x']==1
+        raw=w.to_bytes();restored=m.KnowledgeWorld.from_bytes(raw)
+        assert restored.to_bytes()==raw and restored.snapshot()==w.snapshot()
+        snap=w.snapshot();clone=m.KnowledgeWorld.restore(snap)
+        snap['records'][rid]['details']['nested'][0]['x']=55
+        assert clone.to_bytes()==raw
+    assert first.to_bytes()==second.to_bytes()
+    return dict(view_flag_cases=total,snapshot_sha256=hashlib.sha256(baseline).hexdigest(),continuation_sha256=hashlib.sha256(first.to_bytes()).hexdigest())
+def rejects():
+    raw=fixture(old).to_bytes();state=json.loads(raw)
+    mutations=[
+      lambda s:s.update(snapshot_version=4),lambda s:s.update(snapshot_version=True),
+      lambda s:s.pop('records'),lambda s:s.update(obs_counter=999999),
+      lambda s:s.update(report_counter=-1),lambda s:s['records']['obs_000001'].update(actor='wrong'),
+      lambda s:s['records']['obs_000001'].update(details={'x':'é'*200}),
+      lambda s:s['records']['rep_000001'].update(source_record='rep_000001'),
+      lambda s:s['records']['rep_000001'].update(source_actor='wrong'),
+      lambda s:s['actor_records']['a'].append('obs_999999'),
+      lambda s:s['actor_records']['a'].append('obs_000001'),
+      lambda s:s['records']['rep_000002'].update(equivalent_to='rep_999999'),
+      lambda s:s['records']['rep_000001'].update(supersedes_fields={'obs_999999':['x']}),
+      lambda s:s['facts']['f'].update(value=10**128),
+      lambda s:s['records']['obs_000001'].update(details={'x':float('nan')}),
+      lambda s:s['records']['obs_000001'].update(details={'x':object()}),
+    ]
+    counts=0
+    for fn in mutations:
+        state=json.loads(raw);fn(state)
+        a,b=[outcome(lambda:m.KnowledgeWorld.restore(state)) for m in MODULES]
+        assert a==b and a[0]=='error',(a,b)
+        counts+=1
+    for bad in (b'',b'null',b'[]',b'NaN',b'Infinity',b'\xff',b'{"x":1,"x":2}',b'1'+b'0'*128,b'['*2000+b']'*2000,b' '* (8*1024*1024+1)):
+        a,b=[outcome(lambda:m.KnowledgeWorld.from_bytes(bad)) for m in MODULES]
+        assert a==b and a[0]=='error',(a,b)
+        counts+=1
+    for value in ('x'*1025,'💡'*100,{'x':float('inf')},{'x':10**128},[None]*513,{1:2},object()):
+        seen=[]
+        for m in MODULES:
+            w=m.KnowledgeWorld.from_bytes(raw)
+            seen.append(outcome(lambda:w.observe('a','f',details={'x':value})))
+            assert w.to_bytes()==raw
+        assert seen[0]==seen[1] and seen[0][0]=='error'
+        counts+=1
+    return dict(rejection_cases=counts)
+def pilot_mode(m):
+    pilot.KnowledgeWorld=m.KnowledgeWorld;pilot.KnowledgeError=m.KnowledgeError;pilot.save_new=m.save_new;pilot.load=m.load
+def capacity():
+    results=[]
+    for m in MODULES:
+        pilot_mode(m);results.append(pilot.capacity())
+    assert results[0]==results[1] and results[0]['sha256']=='bfbe9e61ba44524951453eb398c559171ba31593edb036d86d2bb9e457956ea2'
+    return results[0]
+def matched_pilot(prior):
+    rows=[]
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        for p,ref in zip(pilot.PROFILES,prior['profiles']):
+            assert list(p)==ref['profile']
+            measures={'original':[],'combined':[]}
+            for i in range(3):
+                modes=('original','combined') if i%2==0 else ('combined','original')
+                for name in modes:
+                    m=old if name=='original' else new
+                    pilot_mode(m);d=root/f'{p[0]}_{name}_{i}';d.mkdir()
+                    trial=pilot.run(p,d)
+                    assert all(trial[k]==v for k,v in ref['reference'].items())
+                    measures[name].append(trial)
+            memory={}
+            for name,m in (('original',old),('combined',new)):
+                pilot_mode(m);d=root/f'{p[0]}_{name}_mem';d.mkdir()
+                tracemalloc.start()
+                try:trial=pilot.run(p,d);_,peak=tracemalloc.get_traced_memory()
+                finally:tracemalloc.stop()
+                assert all(trial[k]==v for k,v in ref['reference'].items())
+                memory[name]=peak
+            metrics={name:{k:max(pilot.p95(x[k]) for x in rs) for k in ('frame_ns','save_ns','restore_ns')} for name,rs in measures.items()}
+            c=metrics['combined']
+            budget=dict(frame=c['frame_ns']<=p[-1],save=c['save_ns']<=pilot.SAVE_MS,restore=c['restore_ns']<=pilot.RESTORE_MS,memory=memory['combined']<=pilot.PEAK_BYTES)
+            rows.append(dict(profile=p,reference=ref['reference'],raw=measures,metrics_ms=metrics,peak_traced_bytes=memory,candidate_budget=budget))
+            print('PILOT',p[0],budget,flush=True)
+    return rows
+def main():
+    output=Path(sys.argv[1]);prior=json.loads(Path(sys.argv[2]).read_text()) if len(sys.argv)>2 else None
+    r=dict(strings=strings(),views=views_saves(),rejects=rejects(),capacity=capacity())
+    if prior:
+        r['pilot']=matched_pilot(prior)
+        r['budget_gate']=all(all(x['candidate_budget'].values()) for x in r['pilot'])
+    r['semantic_gate']=True;r['production_promotion']=False;r['distribution_authorized']=False
+    output.write_text(json.dumps(r,indent=2,sort_keys=True)+'\n')
+    print('ADJUDICATION_DIFFERENTIAL=PASS',r['strings'],r['views']['view_flag_cases'],r['rejects'],flush=True)
+if __name__=='__main__':main()
