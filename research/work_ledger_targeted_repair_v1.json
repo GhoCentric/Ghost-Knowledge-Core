@@ -1,0 +1,217 @@
+{
+  "baseline_regression": {
+    "errors": 0,
+    "failed": [],
+    "failures": 0,
+    "skipped": 0,
+    "tests": 380
+  },
+  "candidate_core_regression": {
+    "errors": 0,
+    "failed": [
+      {
+        "classname": "tests.test_partial_supersession",
+        "kind": "failure",
+        "message": "targeted_repair_candidate.KnowledgeError: v4 structural preflight: record:obs_000001,record:obs_000002,record:rep_000001,version",
+        "name": "test_partial_supersession_survives_snapshot_restore_and_migrates_v2"
+      },
+      {
+        "classname": "tests.test_partial_supersession",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'non-empty lists'\n  Actual message: 'v4 structural preflight: record:obs_000002'",
+        "name": "test_restore_rejects_malformed_field_supersession_graph"
+      },
+      {
+        "classname": "tests.test_partial_supersession",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'must be a mapping'\n  Actual message: 'v4 structural preflight: record:obs_000001'",
+        "name": "test_restore_rejects_nonmapping_field_supersession_container"
+      },
+      {
+        "classname": "tests.test_provenance_cycles",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'cyclic provenance|provenance cycle'\n  Actual message: 'v4 structural preflight: record:rep_000002'",
+        "name": "test_restore_rejects_record_id_cycle_with_valid_record_kinds"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'snapshot must be a mapping'\n  Actual message: 'v4 structural preflight: envelope'",
+        "name": "test_restore_top_level_validation[<lambda>-snapshot must be a mapping]"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'snapshot keys'\n  Actual message: 'v4 structural preflight: envelope'",
+        "name": "test_restore_top_level_validation[<lambda>-snapshot keys]"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'unsupported snapshot version'\n  Actual message: 'v4 structural preflight: version'",
+        "name": "test_restore_top_level_validation[<lambda>-unsupported snapshot version]"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'facts must be a mapping'\n  Actual message: 'v4 structural preflight: facts'",
+        "name": "test_restore_top_level_validation[<lambda>-facts must be a mapping]"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'records must be a mapping'\n  Actual message: 'v4 structural preflight: records'",
+        "name": "test_restore_top_level_validation[<lambda>-records must be a mapping]"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'actor_records must be a mapping'\n  Actual message: 'v4 structural preflight: actor_records'",
+        "name": "test_restore_top_level_validation[<lambda>-actor_records must be a mapping]"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'invalid obs_counter'\n  Actual message: 'v4 structural preflight: obs_counter'",
+        "name": "test_restore_top_level_validation[<lambda>-invalid obs_counter0]"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'invalid obs_counter'\n  Actual message: 'v4 structural preflight: obs_counter'",
+        "name": "test_restore_top_level_validation[<lambda>-invalid obs_counter1]"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'invalid report_counter'\n  Actual message: 'v4 structural preflight: report_counter'",
+        "name": "test_restore_top_level_validation[<lambda>-invalid report_counter0]"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'invalid report_counter'\n  Actual message: 'v4 structural preflight: report_counter'",
+        "name": "test_restore_top_level_validation[<lambda>-invalid report_counter1]"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'record list'\n  Actual message: 'v4 structural preflight: index:a'",
+        "name": "test_restore_actor_record_validation_paths"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'record shape'\n  Actual message: 'v4 structural preflight: record:obs_000001'",
+        "name": "test_restore_record_validation_paths"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'fact shape'\n  Actual message: 'v4 structural preflight: fact:f1'",
+        "name": "test_restore_rejects_malformed_fact_payload_and_ids"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'fact must be a mapping'\n  Actual message: 'v4 structural preflight: fact:f1'",
+        "name": "test_restore_rejects_non_mapping_fact_entry"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "targeted_repair_candidate.KnowledgeError: v4 structural preflight: version",
+        "name": "test_restore_migrates_empty_v1_snapshot"
+      },
+      {
+        "classname": "tests.test_snapshots_restore",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'record must be a mapping'\n  Actual message: 'v4 structural preflight: record:obs_000001'",
+        "name": "test_restore_rejects_nonmapping_v2_record_cleanly"
+      },
+      {
+        "classname": "tests.test_supersession",
+        "kind": "failure",
+        "message": "targeted_repair_candidate.KnowledgeError: v4 structural preflight: record:obs_000001,record:rep_000001,version",
+        "name": "test_restore_migrates_v1_snapshot_to_unsuperseded_v2_records"
+      },
+      {
+        "classname": "tests.test_supersession",
+        "kind": "failure",
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'must be a list'\n  Actual message: 'v4 structural preflight: record:obs_000001'",
+        "name": "test_restore_rejects_nonmapping_and_bad_supersedes_shapes_and_self_supersession"
+      }
+    ],
+    "failures": 22,
+    "skipped": 0,
+    "tests": 127
+  },
+  "chronology": {
+    "baseline": {
+      "cases": 2344,
+      "feasible_accepted_unreachable": 1,
+      "graph_feasible": 497,
+      "reachable": 54,
+      "reachable_continuation_failure": 1,
+      "reachable_graph_reject": 0,
+      "reachable_restore_reject": 1,
+      "restore_accept": 236,
+      "restore_and_feasible": 54,
+      "restore_reject": 2108
+    },
+    "targeted": {
+      "cases": 2344,
+      "feasible_accepted_unreachable": 0,
+      "graph_feasible": 497,
+      "reachable": 53,
+      "reachable_continuation_failure": 0,
+      "reachable_graph_reject": 0,
+      "reachable_restore_reject": 0,
+      "restore_accept": 53,
+      "restore_and_feasible": 53,
+      "restore_reject": 2291
+    }
+  },
+  "cycle": "targeted_repair_qualification_v1",
+  "evidence": {
+    "candidate.py": "ddc2a57cda85df8de33e113fb66e329c39e5dff7388b45430cab4f86334605f2",
+    "candidate_coverage.json": "815ffff73daad250faa83de182adb972edd3aae28bea58af3484b485c8b9db49",
+    "candidate_rc.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "candidate_regression.log": "f23db8ac977dd5d0fa163fa0c7f1ac90cbbdcbc03e2671bffc42a0711f9c0fc2",
+    "candidate_regression.xml": "ad4c162b4da88093e0dd3d417e6c83fe20351bee1d5a1f67afcbeb04cd242cbd",
+    "candidate_suite.py": "36ad652ad00e75712b6442db51a15d0ae250c4ae71fc49b7cb3433cb913ed7db",
+    "coverage.json": "3dba4a94e819b7562cb96638a125625180237f88d800600cf4a77cd043f32ed4",
+    "model_tests.log": "f299cb0ffb4580215f4b9643a2f31cdf09e6c57c46f955b1d1c6a26a088f6fb3",
+    "pre_targeted_repair.tar.gz": "d8842e4035422c4649411227e64be63d1aa226179af19e6b7b1bbe652ae92c15",
+    "preflight_ledger_verification.json": "0ec54d941a75e3a148d9a3bdc05237cf46c74d3974c6058b002ce07c3aa440c6",
+    "regression.log": "34c8bcfa00a8aa89c4dc8568e44f47f265eb7914e3804b59651993ab4dd34bc6",
+    "regression.xml": "adfddb4d842fc7c668abcdc35a798f5c860bcb6440e7d5923d764c87321f021a",
+    "release_core.py": "bb19bc4f0c91d8f63be84c3f4b9c41b4c215752c185bf38401a4ecf16c5c929f",
+    "repeat.chronology.json": "10d901742a0ad7166d93f0d397a3c240d8405a652ce81ef29317012b6a8163d9",
+    "repeat.chronology.jsonl": "980cd98cd028e7c3e6e757a8371fb9826448f513909479457c24857f542465df",
+    "repeat.json": "942f308692eded27060e76d8059d154a5531041a9ff6a4b319dab3caaecad055",
+    "repeat.jsonl": "9f62eca1efb98975ad4dde2c2769e14b598f4eefb095395546739016e0831247",
+    "repeat.log": "1116596850bc3f790a30dcd4eb091c5dcf87eed1c23f4e67ee62927f0c9d8db8",
+    "repeat_candidate.py": "ddc2a57cda85df8de33e113fb66e329c39e5dff7388b45430cab4f86334605f2",
+    "result.chronology.json": "10d901742a0ad7166d93f0d397a3c240d8405a652ce81ef29317012b6a8163d9",
+    "result.chronology.jsonl": "980cd98cd028e7c3e6e757a8371fb9826448f513909479457c24857f542465df",
+    "result.json": "942f308692eded27060e76d8059d154a5531041a9ff6a4b319dab3caaecad055",
+    "result.jsonl": "9f62eca1efb98975ad4dde2c2769e14b598f4eefb095395546739016e0831247",
+    "run.log": "1116596850bc3f790a30dcd4eb091c5dcf87eed1c23f4e67ee62927f0c9d8db8",
+    "suite_candidate.py": "ddc2a57cda85df8de33e113fb66e329c39e5dff7388b45430cab4f86334605f2",
+    "telemetry.json": "9ff77e2a20a3ead1693c5d6d03d128df14abcd95857ec838850ee737f579d215",
+    "telemetry_candidate.py": "ddc2a57cda85df8de33e113fb66e329c39e5dff7388b45430cab4f86334605f2",
+    "tracked_before.json": "b2452f21c898628aa71436da49a7db7fee2ca6f324ed82232a45fdec4b9ba630"
+  },
+  "predecessor": "b0f272ea45f7848f3aca923333fe0a554ff996b7",
+  "production_authorized": false,
+  "release_blockers": [
+    "redundant request identity granularity",
+    "save version and legacy migration policy",
+    "rollback semantic compatibility",
+    "measured budgets and independent review",
+    "unchanged core-test failures require disposition"
+  ],
+  "targeted_gate": true,
+  "winner": null
+}
