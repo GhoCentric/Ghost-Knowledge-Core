@@ -1,0 +1,22 @@
+{
+  "cycle": "operational_bottleneck_attribution_v1",
+  "evidence": {
+    "bottleneck_raw.json": "567dbe906786ddda52930518c39a603eff2966d58d55290a81cb183d595a981b",
+    "coverage.json": "cfc56499031ef630a4e620aad2db693e16e377389f46fff2215956373cec5f20",
+    "environment.json": "b7c36a7131d2a42af39ce91744a3c1419a3ec729717dd04f825332794fd90f0d",
+    "partial_results.json": "567dbe906786ddda52930518c39a603eff2966d58d55290a81cb183d595a981b",
+    "pre_bottleneck.tar.gz": "22c59fe9aa28b5d525d4790eb1eb0bc9a885b271ac5ea9dd86ca494cd838dd88",
+    "prior_verification.json": "74478b2927f97c44fdfbe2ff9c6b81b7de80f9b1289fc903cc8f216f318fe853",
+    "regression.log": "5b3aae55404227af3df5f896fba0ef0665f256131ed477c31deb733a6bd2e8af",
+    "regression.xml": "07dce7f34d812c7a6742164936ffe21d5ad4208163af6fc029e8c8afc9dc7768",
+    "run.log": "de3f6cdffa5461faafc78da90d9f7da4c0de8d7c1c3ca1ccfaee8bd3888247cc",
+    "tracked_before.json": "f19df98df80e541365201ea27bb99525b4b19088c4b8e3707baec2893631e134",
+    "unit.log": "c6abffb8d65171e91b958748c9d37ef32046ef362e79a06b72182e089040d686",
+    "unit.xml": "b0547925d0cdc974a1b1d0ac4334d42b8e5f92122d817ea03ea2ad75407a931d"
+  },
+  "predecessor": "caa919e0c53c32c1458b97dd1ec5af56162c6479",
+  "production_authorized": false,
+  "result_sha256": "c23e1c4852ecfb5bc0ce6fa58ccf56c278a64f11137cb36799f9a5e5b1a0010f",
+  "semantic_gate": true,
+  "winner": null
+}

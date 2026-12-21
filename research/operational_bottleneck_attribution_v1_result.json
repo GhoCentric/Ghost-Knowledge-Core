@@ -1,0 +1,3374 @@
+{
+  "baseline_regression": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 394
+  },
+  "core_change_authorized": false,
+  "coverage": {
+    "covered_branches": 12,
+    "covered_lines": 84,
+    "excluded_lines": 0,
+    "missing_branches": 0,
+    "missing_lines": 0,
+    "num_branches": 12,
+    "num_partial_branches": 0,
+    "num_statements": 84,
+    "percent_branches_covered": 100.0,
+    "percent_branches_covered_display": "100",
+    "percent_covered": 100.0,
+    "percent_covered_display": "100",
+    "percent_statements_covered": 100.0,
+    "percent_statements_covered_display": "100"
+  },
+  "environment": {
+    "cpu_count": 10,
+    "machine": "aarch64",
+    "platform": "Android-17-aarch64-64bit",
+    "python": "3.13.13 (main, Apr 10 2026, 16:12:19) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f0",
+    "timer": "perf_counter_ns"
+  },
+  "experiment": "operational_bottleneck_attribution_v1",
+  "limitations": [
+    "host read-only single-thread adapter, not production API",
+    "timing includes instrumentation overhead",
+    "illustrative budget references",
+    "independent review pending",
+    "operator migration workflow pending",
+    "genuine legacy fixtures pending"
+  ],
+  "prior_result_sha256": "33c6c6bf0e5920b5472e7fc6d9f9c6fca72a2477b0c8e510615a216ecfffd327",
+  "production_authorized": false,
+  "profiles": [
+    {
+      "expected_cache_hits_each_repeat": 3,
+      "memory": [],
+      "plain_telemetry": {
+        "above_reference": 0,
+        "max_ns": 152617,
+        "median_ns": 94025.0,
+        "p95_ns": 119689,
+        "reference_ns": 1000000,
+        "samples": 120
+      },
+      "profile": {
+        "checkpoint_every": 60,
+        "frames": 120,
+        "hotspot": false,
+        "incidents": 1,
+        "name": "distributed_100",
+        "population": 100,
+        "queries": 1
+      },
+      "ratios": {
+        "coalesced_frame_p95_over_direct": 1.0391245713405002,
+        "coalesced_wall_p95_over_direct": 1.0195144853821938,
+        "core_view_builds_avoided": 6,
+        "direct_over_plain_p95": 1.084184845725171
+      },
+      "semantic": {
+        "checkpoints": [
+          {
+            "facts": 1,
+            "frame": 0,
+            "max_actor_records": 1,
+            "observations": 100,
+            "records": 100,
+            "reports": 0,
+            "retries": 0,
+            "state_sha256": "f762f74142590ab87c25b18f1f3798bfa1e40c761534e879c139682c214ec69b"
+          },
+          {
+            "facts": 1,
+            "frame": 60,
+            "max_actor_records": 5,
+            "observations": 220,
+            "records": 340,
+            "reports": 120,
+            "retries": 60,
+            "state_sha256": "5fc2a86f855de47813b6dd77661d9a17b73ebe281ddf51c7a8c8280b571a0c16"
+          },
+          {
+            "facts": 1,
+            "frame": 120,
+            "max_actor_records": 7,
+            "observations": 340,
+            "records": 580,
+            "reports": 240,
+            "retries": 120,
+            "state_sha256": "caece99bda94b53996ce5bce48fec7bd2f4f33dd14226998fa9b38ff15b5ff86"
+          }
+        ],
+        "extra_gameplay_views": 240,
+        "frame_trace_sha256": "c38855462bec8b60c07f7e2cf66cc91b36f8538c5bd8bc114bc86885be17c581",
+        "incidents": 120,
+        "queries": 120,
+        "retry_calls": 120,
+        "runtime_write_calls": 600
+      },
+      "semantic_sha256": "d19f7b4af6d786a7447d8aaa4a6f207a9a9f1711ae3cb2a76b0722b70b0c5f01",
+      "summary": {
+        "protected_direct": {
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 10648242,
+            "median_ns": 6232128.5,
+            "p95_ns": 10648242,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 0,
+            "max_ns": 248947,
+            "median_ns": 101464.5,
+            "p95_ns": 124493,
+            "reference_ns": 1000000,
+            "samples": 240
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 280117,
+            "median_ns": 127050.5,
+            "p95_ns": 156679,
+            "reference_ns": 16666667,
+            "samples": 240
+          },
+          "max_cache_entries": 0,
+          "max_cached_items": 0,
+          "operations": {
+            "build_observe": {
+              "above_reference": 0,
+              "count": 200,
+              "max_ns": 14336,
+              "median_ns": 5468.5,
+              "p95_ns": 6016,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 200,
+              "total_ns": 1114689
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 53398,
+              "median_ns": 8398.0,
+              "p95_ns": 9766,
+              "reference_ns": 1000000,
+              "runtime_share": 0.10218567632918175,
+              "samples": 240,
+              "total_ns": 2103705
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 18555,
+              "median_ns": 16699.5,
+              "p95_ns": 18555,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 33399
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 960,
+              "max_ns": 5821,
+              "median_ns": 547.0,
+              "p95_ns": 860,
+              "reference_ns": 1000000,
+              "runtime_share": 0.02714454495568896,
+              "samples": 960,
+              "total_ns": 558827
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 46680,
+              "median_ns": 10508.0,
+              "p95_ns": 11172,
+              "reference_ns": 1000000,
+              "runtime_share": 0.1253744884595841,
+              "samples": 240,
+              "total_ns": 2581095
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 13008,
+              "median_ns": 9765.0,
+              "p95_ns": 10274,
+              "reference_ns": 1000000,
+              "runtime_share": 0.11335408712346474,
+              "samples": 240,
+              "total_ns": 2333630
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 19609,
+              "median_ns": 10742.0,
+              "p95_ns": 11406,
+              "reference_ns": 1000000,
+              "runtime_share": 0.12589661196780524,
+              "samples": 240,
+              "total_ns": 2591844
+            },
+            "restore": {
+              "above_reference": 6,
+              "count": 6,
+              "max_ns": 9362968,
+              "median_ns": 5475879.0,
+              "p95_ns": 9362968,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 6,
+              "total_ns": 32573281
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 12382,
+              "median_ns": 8672.0,
+              "p95_ns": 9219,
+              "reference_ns": 1000000,
+              "runtime_share": 0.10126825641107096,
+              "samples": 240,
+              "total_ns": 2084818
+            },
+            "snapshot": {
+              "above_reference": 8,
+              "count": 12,
+              "max_ns": 5225234,
+              "median_ns": 2915039.5,
+              "p95_ns": 5225234,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 12,
+              "total_ns": 35376682
+            },
+            "view_build": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 41055,
+              "median_ns": 9883.0,
+              "p95_ns": 20000,
+              "reference_ns": 1000000,
+              "runtime_share": 0.40477633475320424,
+              "samples": 720,
+              "total_ns": 8333164
+            }
+          },
+          "runtime_attributed_ns": 20587083,
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 6769727,
+            "median_ns": 3905351.0,
+            "p95_ns": 6769727,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 248947,
+            "median_ns": 101464.5,
+            "p95_ns": 124493,
+            "reference_ns": 16666667,
+            "samples": 240
+          }
+        },
+        "v5_coalesced": {
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 15533477,
+            "median_ns": 8846035.0,
+            "p95_ns": 15533477,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 0,
+            "max_ns": 156095,
+            "median_ns": 115567.0,
+            "p95_ns": 134842,
+            "reference_ns": 1000000,
+            "samples": 240
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 191289,
+            "median_ns": 141640.5,
+            "p95_ns": 169375,
+            "reference_ns": 16666667,
+            "samples": 240
+          },
+          "max_cache_entries": 2,
+          "max_cached_items": 13,
+          "operations": {
+            "build_observe": {
+              "above_reference": 0,
+              "count": 200,
+              "max_ns": 27148,
+              "median_ns": 5508.0,
+              "p95_ns": 6094,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 200,
+              "total_ns": 1153049
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 10235,
+              "median_ns": 8632.5,
+              "p95_ns": 9766,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09170799173592857,
+              "samples": 240,
+              "total_ns": 2075974
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 15390,
+              "median_ns": 14413.5,
+              "p95_ns": 15390,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 28827
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 960,
+              "max_ns": 4219,
+              "median_ns": 664.0,
+              "p95_ns": 1484,
+              "reference_ns": 1000000,
+              "runtime_share": 0.03561464384693515,
+              "samples": 960,
+              "total_ns": 806201
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 17265,
+              "median_ns": 10859.5,
+              "p95_ns": 11406,
+              "reference_ns": 1000000,
+              "runtime_share": 0.11541612978239311,
+              "samples": 240,
+              "total_ns": 2612650
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 11719,
+              "median_ns": 10469.0,
+              "p95_ns": 10937,
+              "reference_ns": 1000000,
+              "runtime_share": 0.11016361688126723,
+              "samples": 240,
+              "total_ns": 2493750
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 19726,
+              "median_ns": 12891.0,
+              "p95_ns": 13437,
+              "reference_ns": 1000000,
+              "runtime_share": 0.13696592236777097,
+              "samples": 240,
+              "total_ns": 3100468
+            },
+            "restore": {
+              "above_reference": 6,
+              "count": 6,
+              "max_ns": 14262617,
+              "median_ns": 8065645.0,
+              "p95_ns": 14262617,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 6,
+              "total_ns": 48494102
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 31641,
+              "median_ns": 13125.0,
+              "p95_ns": 13594,
+              "reference_ns": 1000000,
+              "runtime_share": 0.13905071497788732,
+              "samples": 240,
+              "total_ns": 3147661
+            },
+            "snapshot": {
+              "above_reference": 8,
+              "count": 12,
+              "max_ns": 5119726,
+              "median_ns": 2987695.5,
+              "p95_ns": 5119726,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 12,
+              "total_ns": 35026015
+            },
+            "view_build": {
+              "above_reference": 0,
+              "count": 714,
+              "max_ns": 46562,
+              "median_ns": 10352.0,
+              "p95_ns": 19961,
+              "reference_ns": 1000000,
+              "runtime_share": 0.37090670653569874,
+              "samples": 714,
+              "total_ns": 8396135
+            },
+            "view_reuse": {
+              "above_reference": 0,
+              "count": 6,
+              "max_ns": 898,
+              "median_ns": 586.0,
+              "p95_ns": 898,
+              "reference_ns": 1000000,
+              "runtime_share": 0.00017427387211893703,
+              "samples": 6,
+              "total_ns": 3945
+            }
+          },
+          "runtime_attributed_ns": 22636784,
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 6574492,
+            "median_ns": 4011660.0,
+            "p95_ns": 6574492,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 156095,
+            "median_ns": 115567.0,
+            "p95_ns": 134842,
+            "reference_ns": 16666667,
+            "samples": 240
+          }
+        },
+        "v5_direct": {
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 15175938,
+            "median_ns": 8779531.5,
+            "p95_ns": 15175938,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 0,
+            "max_ns": 145234,
+            "median_ns": 110136.5,
+            "p95_ns": 129765,
+            "reference_ns": 1000000,
+            "samples": 240
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 238437,
+            "median_ns": 136191.5,
+            "p95_ns": 166133,
+            "reference_ns": 16666667,
+            "samples": 240
+          },
+          "max_cache_entries": 0,
+          "max_cached_items": 0,
+          "operations": {
+            "build_observe": {
+              "above_reference": 0,
+              "count": 200,
+              "max_ns": 10508,
+              "median_ns": 5781.5,
+              "p95_ns": 6250,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 200,
+              "total_ns": 1140649
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 33320,
+              "median_ns": 8515.0,
+              "p95_ns": 9688,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09278315589055863,
+              "samples": 240,
+              "total_ns": 2084146
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 16094,
+              "median_ns": 15625.0,
+              "p95_ns": 16094,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 31250
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 960,
+              "max_ns": 7227,
+              "median_ns": 664.0,
+              "p95_ns": 1446,
+              "reference_ns": 1000000,
+              "runtime_share": 0.03521047724463303,
+              "samples": 960,
+              "total_ns": 790917
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 17305,
+              "median_ns": 10665.0,
+              "p95_ns": 11367,
+              "reference_ns": 1000000,
+              "runtime_share": 0.11491208009492423,
+              "samples": 240,
+              "total_ns": 2581218
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 36719,
+              "median_ns": 10254.0,
+              "p95_ns": 11055,
+              "reference_ns": 1000000,
+              "runtime_share": 0.11114523210569131,
+              "samples": 240,
+              "total_ns": 2496605
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 45664,
+              "median_ns": 12695.0,
+              "p95_ns": 13555,
+              "reference_ns": 1000000,
+              "runtime_share": 0.13830826931603082,
+              "samples": 240,
+              "total_ns": 3106756
+            },
+            "restore": {
+              "above_reference": 6,
+              "count": 6,
+              "max_ns": 13907579,
+              "median_ns": 8016270.0,
+              "p95_ns": 13907579,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 6,
+              "total_ns": 47959455
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 37695,
+              "median_ns": 12929.5,
+              "p95_ns": 13711,
+              "reference_ns": 1000000,
+              "runtime_share": 0.13937230715644133,
+              "samples": 240,
+              "total_ns": 3130657
+            },
+            "snapshot": {
+              "above_reference": 8,
+              "count": 12,
+              "max_ns": 5348320,
+              "median_ns": 2916172.0,
+              "p95_ns": 5348320,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 12,
+              "total_ns": 35736132
+            },
+            "view_build": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 39219,
+              "median_ns": 10117.0,
+              "p95_ns": 19648,
+              "reference_ns": 1000000,
+              "runtime_share": 0.36826847819172065,
+              "samples": 720,
+              "total_ns": 8272248
+            }
+          },
+          "runtime_attributed_ns": 22462547,
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 6925078,
+            "median_ns": 4003300.5,
+            "p95_ns": 6925078,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 145234,
+            "median_ns": 110136.5,
+            "p95_ns": 129765,
+            "reference_ns": 16666667,
+            "samples": 240
+          }
+        }
+      }
+    },
+    {
+      "expected_cache_hits_each_repeat": 0,
+      "memory": [],
+      "plain_telemetry": {
+        "above_reference": 0,
+        "max_ns": 162851,
+        "median_ns": 108554.0,
+        "p95_ns": 132622,
+        "reference_ns": 1000000,
+        "samples": 120
+      },
+      "profile": {
+        "checkpoint_every": 60,
+        "frames": 120,
+        "hotspot": false,
+        "incidents": 1,
+        "name": "distributed_1000",
+        "population": 1000,
+        "queries": 10
+      },
+      "ratios": {
+        "coalesced_frame_p95_over_direct": 1.1346006220822127,
+        "coalesced_wall_p95_over_direct": 1.0790040342640101,
+        "core_view_builds_avoided": 0,
+        "direct_over_plain_p95": 1.326031880080228
+      },
+      "semantic": {
+        "checkpoints": [
+          {
+            "facts": 1,
+            "frame": 0,
+            "max_actor_records": 1,
+            "observations": 1000,
+            "records": 1000,
+            "reports": 0,
+            "retries": 0,
+            "state_sha256": "094f077c49b9fad648504dcbe279d970409a8ea691cfac5cac8632316479c5b5"
+          },
+          {
+            "facts": 1,
+            "frame": 60,
+            "max_actor_records": 3,
+            "observations": 1120,
+            "records": 1240,
+            "reports": 120,
+            "retries": 60,
+            "state_sha256": "f1d9b77dcabee1bc9af9bc9c04b8cbab9169313d9a09dc1f41e949e47ad7e89e"
+          },
+          {
+            "facts": 1,
+            "frame": 120,
+            "max_actor_records": 3,
+            "observations": 1240,
+            "records": 1480,
+            "reports": 240,
+            "retries": 120,
+            "state_sha256": "261844646b583f70e0bbfa52e621a1b6c9eb7dd470510559a2b0e0749fac5702"
+          }
+        ],
+        "extra_gameplay_views": 240,
+        "frame_trace_sha256": "cf7d50c7dd9927d0adc2115fec49cd4969afc250370f0d8fe7e2bab5ac797308",
+        "incidents": 120,
+        "queries": 1200,
+        "retry_calls": 120,
+        "runtime_write_calls": 600
+      },
+      "semantic_sha256": "f493da739f62dc8ac55fe9363a157e5ab8f071fcf2af1609c94a956336a97d43",
+      "summary": {
+        "protected_direct": {
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 25725781,
+            "median_ns": 20587949.5,
+            "p95_ns": 25725781,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 0,
+            "max_ns": 215076,
+            "median_ns": 138651.0,
+            "p95_ns": 168634,
+            "reference_ns": 1000000,
+            "samples": 240
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 330664,
+            "median_ns": 220723.0,
+            "p95_ns": 267930,
+            "reference_ns": 16666667,
+            "samples": 240
+          },
+          "max_cache_entries": 0,
+          "max_cached_items": 0,
+          "operations": {
+            "build_observe": {
+              "above_reference": 0,
+              "count": 2000,
+              "max_ns": 46914,
+              "median_ns": 5274.0,
+              "p95_ns": 5547,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2000,
+              "total_ns": 10849538
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 51679,
+              "median_ns": 8242.0,
+              "p95_ns": 8984,
+              "reference_ns": 1000000,
+              "runtime_share": 0.07911107266713469,
+              "samples": 240,
+              "total_ns": 2032219
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 20117,
+              "median_ns": 19765.5,
+              "p95_ns": 20117,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 39531
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 5280,
+              "max_ns": 3399,
+              "median_ns": 391.0,
+              "p95_ns": 508,
+              "reference_ns": 1000000,
+              "runtime_share": 0.08175427338665645,
+              "samples": 5280,
+              "total_ns": 2100118
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 38046,
+              "median_ns": 10723.0,
+              "p95_ns": 11524,
+              "reference_ns": 1000000,
+              "runtime_share": 0.10487736496957706,
+              "samples": 240,
+              "total_ns": 2694108
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 35078,
+              "median_ns": 9726.0,
+              "p95_ns": 10391,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09248788956350108,
+              "samples": 240,
+              "total_ns": 2375845
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 36757,
+              "median_ns": 10859.0,
+              "p95_ns": 11797,
+              "reference_ns": 1000000,
+              "runtime_share": 0.10496518748276931,
+              "samples": 240,
+              "total_ns": 2696364
+            },
+            "restore": {
+              "above_reference": 6,
+              "count": 6,
+              "max_ns": 22490898,
+              "median_ns": 18059394.0,
+              "p95_ns": 22490898,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 6,
+              "total_ns": 108447734
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 31250,
+              "median_ns": 8730.5,
+              "p95_ns": 9336,
+              "reference_ns": 1000000,
+              "runtime_share": 0.08371315142913623,
+              "samples": 240,
+              "total_ns": 2150438
+            },
+            "snapshot": {
+              "above_reference": 12,
+              "count": 12,
+              "max_ns": 12862773,
+              "median_ns": 10584668.0,
+              "p95_ns": 12862773,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 12,
+              "total_ns": 125011912
+            },
+            "view_build": {
+              "above_reference": 0,
+              "count": 2880,
+              "max_ns": 34531,
+              "median_ns": 3164.0,
+              "p95_ns": 8984,
+              "reference_ns": 1000000,
+              "runtime_share": 0.4530910605012252,
+              "samples": 2880,
+              "total_ns": 11639082
+            }
+          },
+          "runtime_attributed_ns": 25688174,
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 16859571,
+            "median_ns": 13925410.5,
+            "p95_ns": 16859571,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 215076,
+            "median_ns": 138651.0,
+            "p95_ns": 168634,
+            "reference_ns": 16666667,
+            "samples": 240
+          }
+        },
+        "v5_coalesced": {
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 37738984,
+            "median_ns": 29750234.0,
+            "p95_ns": 37738984,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 0,
+            "max_ns": 294018,
+            "median_ns": 168339.0,
+            "p95_ns": 199532,
+            "reference_ns": 1000000,
+            "samples": 240
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 409649,
+            "median_ns": 251406.0,
+            "p95_ns": 297148,
+            "reference_ns": 16666667,
+            "samples": 240
+          },
+          "max_cache_entries": 2,
+          "max_cached_items": 6,
+          "operations": {
+            "build_observe": {
+              "above_reference": 0,
+              "count": 2000,
+              "max_ns": 49570,
+              "median_ns": 5469.0,
+              "p95_ns": 5781,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2000,
+              "total_ns": 11333765
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 11641,
+              "median_ns": 8438.0,
+              "p95_ns": 9101,
+              "reference_ns": 1000000,
+              "runtime_share": 0.07205761707610042,
+              "samples": 240,
+              "total_ns": 2042218
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 21562,
+              "median_ns": 21269.0,
+              "p95_ns": 21562,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 42538
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 5280,
+              "max_ns": 4297,
+              "median_ns": 586.0,
+              "p95_ns": 704,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09619585921811577,
+              "samples": 5280,
+              "total_ns": 2726331
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 51485,
+              "median_ns": 11094.0,
+              "p95_ns": 11797,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09947885886891003,
+              "samples": 240,
+              "total_ns": 2819376
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 16133,
+              "median_ns": 10430.0,
+              "p95_ns": 10898,
+              "reference_ns": 1000000,
+              "runtime_share": 0.08887030127842042,
+              "samples": 240,
+              "total_ns": 2518714
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 35899,
+              "median_ns": 13086.0,
+              "p95_ns": 13789,
+              "reference_ns": 1000000,
+              "runtime_share": 0.11429817356968108,
+              "samples": 240,
+              "total_ns": 3239377
+            },
+            "restore": {
+              "above_reference": 6,
+              "count": 6,
+              "max_ns": 34549102,
+              "median_ns": 27130351.0,
+              "p95_ns": 34549102,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 6,
+              "total_ns": 165278867
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 16445,
+              "median_ns": 13242.0,
+              "p95_ns": 13672,
+              "reference_ns": 1000000,
+              "runtime_share": 0.11222502694727184,
+              "samples": 240,
+              "total_ns": 3180621
+            },
+            "snapshot": {
+              "above_reference": 12,
+              "count": 12,
+              "max_ns": 12706171,
+              "median_ns": 10732285.0,
+              "p95_ns": 12706171,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 12,
+              "total_ns": 127722306
+            },
+            "view_build": {
+              "above_reference": 0,
+              "count": 2880,
+              "max_ns": 39297,
+              "median_ns": 3203.0,
+              "p95_ns": 9141,
+              "reference_ns": 1000000,
+              "runtime_share": 0.41687416304150043,
+              "samples": 2880,
+              "total_ns": 11814822
+            }
+          },
+          "runtime_attributed_ns": 28341459,
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 16736289,
+            "median_ns": 13839570.5,
+            "p95_ns": 16736289,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 294018,
+            "median_ns": 168339.0,
+            "p95_ns": 199532,
+            "reference_ns": 16666667,
+            "samples": 240
+          }
+        },
+        "v5_direct": {
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 38098320,
+            "median_ns": 29575547.0,
+            "p95_ns": 38098320,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 0,
+            "max_ns": 219724,
+            "median_ns": 148246.0,
+            "p95_ns": 175861,
+            "reference_ns": 1000000,
+            "samples": 240
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 379140,
+            "median_ns": 230996.0,
+            "p95_ns": 275391,
+            "reference_ns": 16666667,
+            "samples": 240
+          },
+          "max_cache_entries": 0,
+          "max_cached_items": 0,
+          "operations": {
+            "build_observe": {
+              "above_reference": 0,
+              "count": 2000,
+              "max_ns": 46602,
+              "median_ns": 5391.0,
+              "p95_ns": 5703,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2000,
+              "total_ns": 11054808
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 49609,
+              "median_ns": 8359.0,
+              "p95_ns": 9141,
+              "reference_ns": 1000000,
+              "runtime_share": 0.0737391487838596,
+              "samples": 240,
+              "total_ns": 2060362
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 21485,
+              "median_ns": 20527.5,
+              "p95_ns": 21485,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 41055
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 5280,
+              "max_ns": 3243,
+              "median_ns": 547.0,
+              "p95_ns": 703,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09429293771428689,
+              "samples": 5280,
+              "total_ns": 2634660
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 42031,
+              "median_ns": 10860.0,
+              "p95_ns": 11875,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09804359673161049,
+              "samples": 240,
+              "total_ns": 2739458
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 48360,
+              "median_ns": 10235.0,
+              "p95_ns": 10977,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09159710009830278,
+              "samples": 240,
+              "total_ns": 2559335
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 53086,
+              "median_ns": 12813.0,
+              "p95_ns": 14414,
+              "reference_ns": 1000000,
+              "runtime_share": 0.11610075192485311,
+              "samples": 240,
+              "total_ns": 3243997
+            },
+            "restore": {
+              "above_reference": 6,
+              "count": 6,
+              "max_ns": 34972969,
+              "median_ns": 26957227.0,
+              "p95_ns": 34972969,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 6,
+              "total_ns": 165084649
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 240,
+              "max_ns": 17071,
+              "median_ns": 12930.0,
+              "p95_ns": 14023,
+              "reference_ns": 1000000,
+              "runtime_share": 0.11224612465961135,
+              "samples": 240,
+              "total_ns": 3136294
+            },
+            "snapshot": {
+              "above_reference": 12,
+              "count": 12,
+              "max_ns": 12653438,
+              "median_ns": 10663339.5,
+              "p95_ns": 12653438,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 12,
+              "total_ns": 125426170
+            },
+            "view_build": {
+              "above_reference": 0,
+              "count": 2880,
+              "max_ns": 27343,
+              "median_ns": 3164.0,
+              "p95_ns": 9023,
+              "reference_ns": 1000000,
+              "runtime_share": 0.41398034008747575,
+              "samples": 2880,
+              "total_ns": 11567117
+            }
+          },
+          "runtime_attributed_ns": 27941223,
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 16706015,
+            "median_ns": 13501855.5,
+            "p95_ns": 16706015,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 219724,
+            "median_ns": 148246.0,
+            "p95_ns": 175861,
+            "reference_ns": 16666667,
+            "samples": 240
+          }
+        }
+      }
+    },
+    {
+      "expected_cache_hits_each_repeat": 0,
+      "memory": [
+        {
+          "max_cache_entries": 0,
+          "max_cached_items": 0,
+          "memory": [
+            {
+              "frame": 0,
+              "stage": "before_restart",
+              "traced_live_bytes": 8754872,
+              "traced_peak_bytes": 8754917
+            },
+            {
+              "frame": 0,
+              "stage": "after_restart",
+              "traced_live_bytes": 10860080,
+              "traced_peak_bytes": 47738376
+            },
+            {
+              "frame": 30,
+              "stage": "before_restart",
+              "traced_live_bytes": 12751502,
+              "traced_peak_bytes": 47738376
+            },
+            {
+              "frame": 30,
+              "stage": "after_restart",
+              "traced_live_bytes": 13245230,
+              "traced_peak_bytes": 57082448
+            },
+            {
+              "frame": 60,
+              "stage": "before_restart",
+              "traced_live_bytes": 14939030,
+              "traced_peak_bytes": 57082448
+            },
+            {
+              "frame": 60,
+              "stage": "after_restart",
+              "traced_live_bytes": 15459947,
+              "traced_peak_bytes": 64240097
+            }
+          ],
+          "semantic": {
+            "checkpoints": [
+              {
+                "facts": 1,
+                "frame": 0,
+                "max_actor_records": 1,
+                "observations": 10000,
+                "records": 10000,
+                "reports": 0,
+                "retries": 0,
+                "state_sha256": "a6cdb8d2fee0c78980a57bb772c7a7468fd40add4b6e18163e636e8b56884ef9"
+              },
+              {
+                "facts": 1,
+                "frame": 30,
+                "max_actor_records": 3,
+                "observations": 10600,
+                "records": 11200,
+                "reports": 600,
+                "retries": 300,
+                "state_sha256": "2214cc763972cd070ca9b9b9c0ed81d52f59d02a00a830ef7c9ec694256d1bb2"
+              },
+              {
+                "facts": 1,
+                "frame": 60,
+                "max_actor_records": 3,
+                "observations": 11200,
+                "records": 12400,
+                "reports": 1200,
+                "retries": 600,
+                "state_sha256": "8a2e7f32ac1732baadeb2451e62bfb2b04c855cd0941a007d0d3935e3f577b65"
+              }
+            ],
+            "extra_gameplay_views": 1200,
+            "frame_trace_sha256": "1529b245f3815de1c9d1b7fc0e4bcef2e3feaeeb518c64564dfd15e6e76ad99b",
+            "incidents": 600,
+            "queries": 6000,
+            "retry_calls": 600,
+            "runtime_write_calls": 3000
+          },
+          "variant": "v5_direct"
+        },
+        {
+          "max_cache_entries": 2,
+          "max_cached_items": 5,
+          "memory": [
+            {
+              "frame": 0,
+              "stage": "before_restart",
+              "traced_live_bytes": 8754872,
+              "traced_peak_bytes": 8754917
+            },
+            {
+              "frame": 0,
+              "stage": "after_restart",
+              "traced_live_bytes": 10860088,
+              "traced_peak_bytes": 47738380
+            },
+            {
+              "frame": 30,
+              "stage": "before_restart",
+              "traced_live_bytes": 12752228,
+              "traced_peak_bytes": 47738380
+            },
+            {
+              "frame": 30,
+              "stage": "after_restart",
+              "traced_live_bytes": 13245282,
+              "traced_peak_bytes": 57083406
+            },
+            {
+              "frame": 60,
+              "stage": "before_restart",
+              "traced_live_bytes": 14939752,
+              "traced_peak_bytes": 57083406
+            },
+            {
+              "frame": 60,
+              "stage": "after_restart",
+              "traced_live_bytes": 15460003,
+              "traced_peak_bytes": 64241059
+            }
+          ],
+          "semantic": {
+            "checkpoints": [
+              {
+                "facts": 1,
+                "frame": 0,
+                "max_actor_records": 1,
+                "observations": 10000,
+                "records": 10000,
+                "reports": 0,
+                "retries": 0,
+                "state_sha256": "a6cdb8d2fee0c78980a57bb772c7a7468fd40add4b6e18163e636e8b56884ef9"
+              },
+              {
+                "facts": 1,
+                "frame": 30,
+                "max_actor_records": 3,
+                "observations": 10600,
+                "records": 11200,
+                "reports": 600,
+                "retries": 300,
+                "state_sha256": "2214cc763972cd070ca9b9b9c0ed81d52f59d02a00a830ef7c9ec694256d1bb2"
+              },
+              {
+                "facts": 1,
+                "frame": 60,
+                "max_actor_records": 3,
+                "observations": 11200,
+                "records": 12400,
+                "reports": 1200,
+                "retries": 600,
+                "state_sha256": "8a2e7f32ac1732baadeb2451e62bfb2b04c855cd0941a007d0d3935e3f577b65"
+              }
+            ],
+            "extra_gameplay_views": 1200,
+            "frame_trace_sha256": "1529b245f3815de1c9d1b7fc0e4bcef2e3feaeeb518c64564dfd15e6e76ad99b",
+            "incidents": 600,
+            "queries": 6000,
+            "retry_calls": 600,
+            "runtime_write_calls": 3000
+          },
+          "variant": "v5_coalesced"
+        }
+      ],
+      "plain_telemetry": {
+        "above_reference": 60,
+        "max_ns": 1449266,
+        "median_ns": 1136435.5,
+        "p95_ns": 1253468,
+        "reference_ns": 1000000,
+        "samples": 60
+      },
+      "profile": {
+        "checkpoint_every": 30,
+        "frames": 60,
+        "hotspot": false,
+        "incidents": 10,
+        "name": "distributed_10000",
+        "population": 10000,
+        "queries": 100
+      },
+      "ratios": {
+        "coalesced_frame_p95_over_direct": 1.107458601825501,
+        "coalesced_wall_p95_over_direct": 1.0668282590865132,
+        "core_view_builds_avoided": 0,
+        "direct_over_plain_p95": 1.352587381568576
+      },
+      "semantic": {
+        "checkpoints": [
+          {
+            "facts": 1,
+            "frame": 0,
+            "max_actor_records": 1,
+            "observations": 10000,
+            "records": 10000,
+            "reports": 0,
+            "retries": 0,
+            "state_sha256": "a6cdb8d2fee0c78980a57bb772c7a7468fd40add4b6e18163e636e8b56884ef9"
+          },
+          {
+            "facts": 1,
+            "frame": 30,
+            "max_actor_records": 3,
+            "observations": 10600,
+            "records": 11200,
+            "reports": 600,
+            "retries": 300,
+            "state_sha256": "2214cc763972cd070ca9b9b9c0ed81d52f59d02a00a830ef7c9ec694256d1bb2"
+          },
+          {
+            "facts": 1,
+            "frame": 60,
+            "max_actor_records": 3,
+            "observations": 11200,
+            "records": 12400,
+            "reports": 1200,
+            "retries": 600,
+            "state_sha256": "8a2e7f32ac1732baadeb2451e62bfb2b04c855cd0941a007d0d3935e3f577b65"
+          }
+        ],
+        "extra_gameplay_views": 1200,
+        "frame_trace_sha256": "1529b245f3815de1c9d1b7fc0e4bcef2e3feaeeb518c64564dfd15e6e76ad99b",
+        "incidents": 600,
+        "queries": 6000,
+        "retry_calls": 600,
+        "runtime_write_calls": 3000
+      },
+      "semantic_sha256": "e7c404e0b74cb69230141d00a61d359e042e8bdab738dda6d00bed3b58b5a4eb",
+      "summary": {
+        "protected_direct": {
+          "decode_restore": {
+            "above_reference": 6,
+            "max_ns": 235423554,
+            "median_ns": 202624707.0,
+            "p95_ns": 235423554,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 120,
+            "max_ns": 1964850,
+            "median_ns": 1452988.0,
+            "p95_ns": 1634453,
+            "reference_ns": 1000000,
+            "samples": 120
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 2827695,
+            "median_ns": 2287129.0,
+            "p95_ns": 2552071,
+            "reference_ns": 16666667,
+            "samples": 120
+          },
+          "max_cache_entries": 0,
+          "max_cached_items": 0,
+          "operations": {
+            "build_observe": {
+              "above_reference": 1,
+              "count": 20000,
+              "max_ns": 1026562,
+              "median_ns": 5664.0,
+              "p95_ns": 6328,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 20000,
+              "total_ns": 121111037
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 89140,
+              "median_ns": 8555.0,
+              "p95_ns": 9687,
+              "reference_ns": 1000000,
+              "runtime_share": 0.08147416975089668,
+              "samples": 1200,
+              "total_ns": 10735768
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 26875,
+              "median_ns": 25781.0,
+              "p95_ns": 26875,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 51562
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 26400,
+              "max_ns": 24414,
+              "median_ns": 391.0,
+              "p95_ns": 508,
+              "reference_ns": 1000000,
+              "runtime_share": 0.08146168578056123,
+              "samples": 26400,
+              "total_ns": 10734123
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 286992,
+              "median_ns": 11211.0,
+              "p95_ns": 12695,
+              "reference_ns": 1000000,
+              "runtime_share": 0.10989670201355513,
+              "samples": 1200,
+              "total_ns": 14480976
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 258868,
+              "median_ns": 10235.0,
+              "p95_ns": 11563,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09955845676786274,
+              "samples": 1200,
+              "total_ns": 13118716
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 39297,
+              "median_ns": 11446.0,
+              "p95_ns": 13086,
+              "reference_ns": 1000000,
+              "runtime_share": 0.10743865758326408,
+              "samples": 1200,
+              "total_ns": 14157082
+            },
+            "restore": {
+              "above_reference": 6,
+              "count": 6,
+              "max_ns": 205738516,
+              "median_ns": 177593535.5,
+              "p95_ns": 205738516,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 6,
+              "total_ns": 1056807854
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 98320,
+              "median_ns": 8984.0,
+              "p95_ns": 10000,
+              "reference_ns": 1000000,
+              "runtime_share": 0.08586534750133182,
+              "samples": 1200,
+              "total_ns": 11314389
+            },
+            "snapshot": {
+              "above_reference": 12,
+              "count": 12,
+              "max_ns": 144402149,
+              "median_ns": 107224687.5,
+              "p95_ns": 144402149,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 12,
+              "total_ns": 1299802422
+            },
+            "view_build": {
+              "above_reference": 0,
+              "count": 14400,
+              "max_ns": 87071,
+              "median_ns": 3320.0,
+              "p95_ns": 9102,
+              "reference_ns": 1000000,
+              "runtime_share": 0.4343049806025283,
+              "samples": 14400,
+              "total_ns": 57227923
+            }
+          },
+          "runtime_attributed_ns": 131768977,
+          "save_encode": {
+            "above_reference": 6,
+            "max_ns": 155601094,
+            "median_ns": 146397754.0,
+            "p95_ns": 155601094,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 1964850,
+            "median_ns": 1452988.0,
+            "p95_ns": 1634453,
+            "reference_ns": 16666667,
+            "samples": 120
+          }
+        },
+        "v5_coalesced": {
+          "decode_restore": {
+            "above_reference": 6,
+            "max_ns": 332542070,
+            "median_ns": 291716699.0,
+            "p95_ns": 332542070,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 120,
+            "max_ns": 2032817,
+            "median_ns": 1741728.5,
+            "p95_ns": 1877613,
+            "reference_ns": 1000000,
+            "samples": 120
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 2955000,
+            "median_ns": 2578534.5,
+            "p95_ns": 2788672,
+            "reference_ns": 16666667,
+            "samples": 120
+          },
+          "max_cache_entries": 2,
+          "max_cached_items": 5,
+          "operations": {
+            "build_observe": {
+              "above_reference": 0,
+              "count": 20000,
+              "max_ns": 883477,
+              "median_ns": 5704.0,
+              "p95_ns": 6406,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 20000,
+              "total_ns": 121996307
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 34648,
+              "median_ns": 8711.0,
+              "p95_ns": 9609,
+              "reference_ns": 1000000,
+              "runtime_share": 0.07392289238890305,
+              "samples": 1200,
+              "total_ns": 10596210
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 29648,
+              "median_ns": 27597.5,
+              "p95_ns": 29648,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 55195
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 26400,
+              "max_ns": 52735,
+              "median_ns": 586.0,
+              "p95_ns": 742,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09703899337154458,
+              "samples": 26400,
+              "total_ns": 13909704
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 57071,
+              "median_ns": 11329.0,
+              "p95_ns": 12344,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09811815830888983,
+              "samples": 1200,
+              "total_ns": 14064393
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 253632,
+              "median_ns": 10859.0,
+              "p95_ns": 11758,
+              "reference_ns": 1000000,
+              "runtime_share": 0.0952510101269565,
+              "samples": 1200,
+              "total_ns": 13653412
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 143047,
+              "median_ns": 13593.0,
+              "p95_ns": 14766,
+              "reference_ns": 1000000,
+              "runtime_share": 0.12001804391624839,
+              "samples": 1200,
+              "total_ns": 17203553
+            },
+            "restore": {
+              "above_reference": 6,
+              "count": 6,
+              "max_ns": 303579844,
+              "median_ns": 266934394.5,
+              "p95_ns": 303579844,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 6,
+              "total_ns": 1589625391
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 135352,
+              "median_ns": 13360.0,
+              "p95_ns": 14375,
+              "reference_ns": 1000000,
+              "runtime_share": 0.11707486744861156,
+              "samples": 1200,
+              "total_ns": 16781674
+            },
+            "snapshot": {
+              "above_reference": 12,
+              "count": 12,
+              "max_ns": 127698242,
+              "median_ns": 102286777.5,
+              "p95_ns": 127698242,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 12,
+              "total_ns": 1242305390
+            },
+            "view_build": {
+              "above_reference": 0,
+              "count": 14400,
+              "max_ns": 134922,
+              "median_ns": 3321.0,
+              "p95_ns": 9101,
+              "reference_ns": 1000000,
+              "runtime_share": 0.3985760344388461,
+              "samples": 14400,
+              "total_ns": 57132442
+            }
+          },
+          "runtime_attributed_ns": 143341388,
+          "save_encode": {
+            "above_reference": 6,
+            "max_ns": 164102304,
+            "median_ns": 141106093.5,
+            "p95_ns": 164102304,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 2032817,
+            "median_ns": 1741728.5,
+            "p95_ns": 1877613,
+            "reference_ns": 16666667,
+            "samples": 120
+          }
+        },
+        "v5_direct": {
+          "decode_restore": {
+            "above_reference": 6,
+            "max_ns": 340127578,
+            "median_ns": 292397207.0,
+            "p95_ns": 340127578,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 120,
+            "max_ns": 1870694,
+            "median_ns": 1567949.0,
+            "p95_ns": 1695425,
+            "reference_ns": 1000000,
+            "samples": 120
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 2684023,
+            "median_ns": 2420078.0,
+            "p95_ns": 2613984,
+            "reference_ns": 16666667,
+            "samples": 120
+          },
+          "max_cache_entries": 0,
+          "max_cached_items": 0,
+          "operations": {
+            "build_observe": {
+              "above_reference": 0,
+              "count": 20000,
+              "max_ns": 834570,
+              "median_ns": 5742.0,
+              "p95_ns": 6133,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 20000,
+              "total_ns": 121151925
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 51172,
+              "median_ns": 8789.0,
+              "p95_ns": 9648,
+              "reference_ns": 1000000,
+              "runtime_share": 0.0753322098810893,
+              "samples": 1200,
+              "total_ns": 10828496
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 26680,
+              "median_ns": 26504.0,
+              "p95_ns": 26680,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 53008
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 26400,
+              "max_ns": 31132,
+              "median_ns": 586.0,
+              "p95_ns": 704,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09455933305413644,
+              "samples": 26400,
+              "total_ns": 13592265
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 57227,
+              "median_ns": 11407.0,
+              "p95_ns": 12383,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09736143350211507,
+              "samples": 1200,
+              "total_ns": 13995048
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 285156,
+              "median_ns": 10938.0,
+              "p95_ns": 11758,
+              "reference_ns": 1000000,
+              "runtime_share": 0.0969228528804356,
+              "samples": 1200,
+              "total_ns": 13932005
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 168945,
+              "median_ns": 13711.0,
+              "p95_ns": 14844,
+              "reference_ns": 1000000,
+              "runtime_share": 0.11975086188574251,
+              "samples": 1200,
+              "total_ns": 17213377
+            },
+            "restore": {
+              "above_reference": 6,
+              "count": 6,
+              "max_ns": 310485391,
+              "median_ns": 267374296.5,
+              "p95_ns": 310485391,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 6,
+              "total_ns": 1601591719
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 1200,
+              "max_ns": 143243,
+              "median_ns": 13476.0,
+              "p95_ns": 14453,
+              "reference_ns": 1000000,
+              "runtime_share": 0.11747858113203388,
+              "samples": 1200,
+              "total_ns": 16886752
+            },
+            "snapshot": {
+              "above_reference": 12,
+              "count": 12,
+              "max_ns": 129446094,
+              "median_ns": 104860390.5,
+              "p95_ns": 129446094,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 12,
+              "total_ns": 1257192147
+            },
+            "view_build": {
+              "above_reference": 0,
+              "count": 14400,
+              "max_ns": 73945,
+              "median_ns": 3359.0,
+              "p95_ns": 9180,
+              "reference_ns": 1000000,
+              "runtime_share": 0.3985947276644472,
+              "samples": 14400,
+              "total_ns": 57295298
+            }
+          },
+          "runtime_attributed_ns": 143743241,
+          "save_encode": {
+            "above_reference": 6,
+            "max_ns": 167392890,
+            "median_ns": 142852968.5,
+            "p95_ns": 167392890,
+            "reference_ns": 100000000,
+            "samples": 6
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 1870694,
+            "median_ns": 1567949.0,
+            "p95_ns": 1695425,
+            "reference_ns": 16666667,
+            "samples": 120
+          }
+        }
+      }
+    },
+    {
+      "expected_cache_hits_each_repeat": 2,
+      "memory": [],
+      "plain_telemetry": {
+        "above_reference": 10,
+        "max_ns": 1653083,
+        "median_ns": 648632.0,
+        "p95_ns": 948164,
+        "reference_ns": 1000000,
+        "samples": 600
+      },
+      "profile": {
+        "checkpoint_every": 150,
+        "frames": 600,
+        "hotspot": false,
+        "incidents": 4,
+        "name": "long_session_1000",
+        "population": 1000,
+        "queries": 10
+      },
+      "ratios": {
+        "coalesced_frame_p95_over_direct": 1.0346225563909774,
+        "coalesced_wall_p95_over_direct": 1.0194110912835412,
+        "core_view_builds_avoided": 4,
+        "direct_over_plain_p95": 1.0520331925700617
+      },
+      "semantic": {
+        "checkpoints": [
+          {
+            "facts": 1,
+            "frame": 0,
+            "max_actor_records": 1,
+            "observations": 1000,
+            "records": 1000,
+            "reports": 0,
+            "retries": 0,
+            "state_sha256": "094f077c49b9fad648504dcbe279d970409a8ea691cfac5cac8632316479c5b5"
+          },
+          {
+            "facts": 1,
+            "frame": 150,
+            "max_actor_records": 5,
+            "observations": 2200,
+            "records": 3400,
+            "reports": 1200,
+            "retries": 600,
+            "state_sha256": "a264214b7d6e1ebacf29d570d4b206095d00a1af8b489eed454c341f325263e3"
+          },
+          {
+            "facts": 1,
+            "frame": 300,
+            "max_actor_records": 8,
+            "observations": 3400,
+            "records": 5800,
+            "reports": 2400,
+            "retries": 1200,
+            "state_sha256": "49f5cd8134099116b06260e8e4a78fcb4f3f642492f77a9b0400d98e202d9d4c"
+          },
+          {
+            "facts": 1,
+            "frame": 450,
+            "max_actor_records": 9,
+            "observations": 4600,
+            "records": 8200,
+            "reports": 3600,
+            "retries": 1800,
+            "state_sha256": "05ec8a5d3bef6d67107116fa729287be72f3ea65582ae0248a61d7ca38335b48"
+          },
+          {
+            "facts": 1,
+            "frame": 600,
+            "max_actor_records": 13,
+            "observations": 5800,
+            "records": 10600,
+            "reports": 4800,
+            "retries": 2400,
+            "state_sha256": "7d1cb90a3d62def892fe882b98798615ba56d21b32e938b7ecada0a91ff7e99d"
+          }
+        ],
+        "extra_gameplay_views": 4800,
+        "frame_trace_sha256": "be45ff3a9f23050f63d7fd3c48fe794fb615aacbd9b9cd01326f11bfa818479c",
+        "incidents": 2400,
+        "queries": 6000,
+        "retry_calls": 2400,
+        "runtime_write_calls": 12000
+      },
+      "semantic_sha256": "73ef7f1d65990bc84554c4a0dcb3fd78fdc1d7efcb4aec9435bcd72bde7d9045",
+      "summary": {
+        "protected_direct": {
+          "decode_restore": {
+            "above_reference": 6,
+            "max_ns": 231895273,
+            "median_ns": 120834199.0,
+            "p95_ns": 231895273,
+            "reference_ns": 100000000,
+            "samples": 10
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 38,
+            "max_ns": 1193823,
+            "median_ns": 684883.0,
+            "p95_ns": 979614,
+            "reference_ns": 1000000,
+            "samples": 1200
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 1554024,
+            "median_ns": 934179.5,
+            "p95_ns": 1320273,
+            "reference_ns": 16666667,
+            "samples": 1200
+          },
+          "max_cache_entries": 0,
+          "max_cached_items": 0,
+          "operations": {
+            "build_observe": {
+              "above_reference": 0,
+              "count": 2000,
+              "max_ns": 53086,
+              "median_ns": 5703.0,
+              "p95_ns": 6172,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2000,
+              "total_ns": 11791465
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 241524,
+              "median_ns": 10312.0,
+              "p95_ns": 13047,
+              "reference_ns": 1000000,
+              "runtime_share": 0.07132711103999918,
+              "samples": 4800,
+              "total_ns": 51117768
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 30625,
+              "median_ns": 29160.0,
+              "p95_ns": 30625,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 58320
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 33600,
+              "max_ns": 103203,
+              "median_ns": 586.0,
+              "p95_ns": 1133,
+              "reference_ns": 1000000,
+              "runtime_share": 0.031427895011363005,
+              "samples": 33600,
+              "total_ns": 22523327
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 68984,
+              "median_ns": 11563.0,
+              "p95_ns": 12617,
+              "reference_ns": 1000000,
+              "runtime_share": 0.07959054742680133,
+              "samples": 4800,
+              "total_ns": 57039898
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 156211,
+              "median_ns": 11406.0,
+              "p95_ns": 13828,
+              "reference_ns": 1000000,
+              "runtime_share": 0.07861352705893265,
+              "samples": 4800,
+              "total_ns": 56339700
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 91758,
+              "median_ns": 12617.0,
+              "p95_ns": 15391,
+              "reference_ns": 1000000,
+              "runtime_share": 0.08774000894122702,
+              "samples": 4800,
+              "total_ns": 62880346
+            },
+            "restore": {
+              "above_reference": 10,
+              "count": 10,
+              "max_ns": 204176914,
+              "median_ns": 106804667.5,
+              "p95_ns": 204176914,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 10,
+              "total_ns": 1122444454
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 129141,
+              "median_ns": 9922.0,
+              "p95_ns": 11015,
+              "reference_ns": 1000000,
+              "runtime_share": 0.06829929924834882,
+              "samples": 4800,
+              "total_ns": 48947836
+            },
+            "snapshot": {
+              "above_reference": 20,
+              "count": 20,
+              "max_ns": 110609765,
+              "median_ns": 58004727.0,
+              "p95_ns": 110024023,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 20,
+              "total_ns": 1165606406
+            },
+            "view_build": {
+              "above_reference": 0,
+              "count": 21600,
+              "max_ns": 253204,
+              "median_ns": 17305.0,
+              "p95_ns": 35196,
+              "reference_ns": 1000000,
+              "runtime_share": 0.583001611273328,
+              "samples": 21600,
+              "total_ns": 417817863
+            }
+          },
+          "runtime_attributed_ns": 716666738,
+          "save_encode": {
+            "above_reference": 4,
+            "max_ns": 147454766,
+            "median_ns": 78204472.5,
+            "p95_ns": 147454766,
+            "reference_ns": 100000000,
+            "samples": 10
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 1193823,
+            "median_ns": 684883.0,
+            "p95_ns": 979614,
+            "reference_ns": 16666667,
+            "samples": 1200
+          }
+        },
+        "v5_coalesced": {
+          "decode_restore": {
+            "above_reference": 6,
+            "max_ns": 364565547,
+            "median_ns": 173294316.5,
+            "p95_ns": 364565547,
+            "reference_ns": 100000000,
+            "samples": 10
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 142,
+            "max_ns": 1542263,
+            "median_ns": 753824.5,
+            "p95_ns": 1032036,
+            "reference_ns": 1000000,
+            "samples": 1200
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 1876094,
+            "median_ns": 1001406.5,
+            "p95_ns": 1364180,
+            "reference_ns": 16666667,
+            "samples": 1200
+          },
+          "max_cache_entries": 2,
+          "max_cached_items": 24,
+          "operations": {
+            "build_observe": {
+              "above_reference": 0,
+              "count": 2000,
+              "max_ns": 86172,
+              "median_ns": 5820.0,
+              "p95_ns": 6328,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2000,
+              "total_ns": 12096025
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 52500,
+              "median_ns": 10391.0,
+              "p95_ns": 12890,
+              "reference_ns": 1000000,
+              "runtime_share": 0.06689552075696721,
+              "samples": 4800,
+              "total_ns": 50839843
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 28828,
+              "median_ns": 28320.5,
+              "p95_ns": 28828,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 56641
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 33600,
+              "max_ns": 98164,
+              "median_ns": 703.0,
+              "p95_ns": 1836,
+              "reference_ns": 1000000,
+              "runtime_share": 0.04008504089074361,
+              "samples": 33600,
+              "total_ns": 30464180
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 174141,
+              "median_ns": 11719.0,
+              "p95_ns": 12774,
+              "reference_ns": 1000000,
+              "runtime_share": 0.07622946159227802,
+              "samples": 4800,
+              "total_ns": 57933533
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 53477,
+              "median_ns": 11953.0,
+              "p95_ns": 14102,
+              "reference_ns": 1000000,
+              "runtime_share": 0.07775536708045494,
+              "samples": 4800,
+              "total_ns": 59093204
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 135547,
+              "median_ns": 14766.0,
+              "p95_ns": 17109,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09752047815518511,
+              "samples": 4800,
+              "total_ns": 74114466
+            },
+            "restore": {
+              "above_reference": 10,
+              "count": 10,
+              "max_ns": 337745742,
+              "median_ns": 159383867.0,
+              "p95_ns": 337745742,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 10,
+              "total_ns": 1676562694
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 419102,
+              "median_ns": 14415.0,
+              "p95_ns": 15703,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09451659552006499,
+              "samples": 4800,
+              "total_ns": 71831549
+            },
+            "snapshot": {
+              "above_reference": 20,
+              "count": 20,
+              "max_ns": 109028438,
+              "median_ns": 57749707.0,
+              "p95_ns": 108884375,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 20,
+              "total_ns": 1179112110
+            },
+            "view_build": {
+              "above_reference": 0,
+              "count": 21596,
+              "max_ns": 542774,
+              "median_ns": 17305.0,
+              "p95_ns": 34844,
+              "reference_ns": 1000000,
+              "runtime_share": 0.5469880279687878,
+              "samples": 21596,
+              "total_ns": 415704746
+            },
+            "view_reuse": {
+              "above_reference": 0,
+              "count": 4,
+              "max_ns": 3398,
+              "median_ns": 1679.5,
+              "p95_ns": 3398,
+              "reference_ns": 1000000,
+              "runtime_share": 9.508035518320642e-06,
+              "samples": 4,
+              "total_ns": 7226
+            }
+          },
+          "runtime_attributed_ns": 759988747,
+          "save_encode": {
+            "above_reference": 4,
+            "max_ns": 145252891,
+            "median_ns": 77794062.0,
+            "p95_ns": 145252891,
+            "reference_ns": 100000000,
+            "samples": 10
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 1542263,
+            "median_ns": 753824.5,
+            "p95_ns": 1032036,
+            "reference_ns": 16666667,
+            "samples": 1200
+          }
+        },
+        "v5_direct": {
+          "decode_restore": {
+            "above_reference": 6,
+            "max_ns": 365077930,
+            "median_ns": 174013007.5,
+            "p95_ns": 365077930,
+            "reference_ns": 100000000,
+            "samples": 10
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 59,
+            "max_ns": 1631561,
+            "median_ns": 718629.5,
+            "p95_ns": 997500,
+            "reference_ns": 1000000,
+            "samples": 1200
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 1991953,
+            "median_ns": 968300.5,
+            "p95_ns": 1338204,
+            "reference_ns": 16666667,
+            "samples": 1200
+          },
+          "max_cache_entries": 0,
+          "max_cached_items": 0,
+          "operations": {
+            "build_observe": {
+              "above_reference": 0,
+              "count": 2000,
+              "max_ns": 53164,
+              "median_ns": 5664.0,
+              "p95_ns": 6133,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2000,
+              "total_ns": 11664333
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 54609,
+              "median_ns": 10391.0,
+              "p95_ns": 12969,
+              "reference_ns": 1000000,
+              "runtime_share": 0.06725034793775032,
+              "samples": 4800,
+              "total_ns": 51008416
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 27304,
+              "median_ns": 26601.0,
+              "p95_ns": 27304,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 53202
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 33600,
+              "max_ns": 61836,
+              "median_ns": 703.0,
+              "p95_ns": 1797,
+              "reference_ns": 1000000,
+              "runtime_share": 0.039683194590344285,
+              "samples": 33600,
+              "total_ns": 30099129
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 109766,
+              "median_ns": 11680.0,
+              "p95_ns": 12617,
+              "reference_ns": 1000000,
+              "runtime_share": 0.07616493853416714,
+              "samples": 4800,
+              "total_ns": 57770004
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 113477,
+              "median_ns": 11914.5,
+              "p95_ns": 14062,
+              "reference_ns": 1000000,
+              "runtime_share": 0.07785442362550637,
+              "samples": 4800,
+              "total_ns": 59051454
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 141641,
+              "median_ns": 14687.0,
+              "p95_ns": 16993,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09634254026042181,
+              "samples": 4800,
+              "total_ns": 73074423
+            },
+            "restore": {
+              "above_reference": 10,
+              "count": 10,
+              "max_ns": 338269531,
+              "median_ns": 160167500.0,
+              "p95_ns": 338269531,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 10,
+              "total_ns": 1676855702
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 4800,
+              "max_ns": 596055,
+              "median_ns": 14414.0,
+              "p95_ns": 15703,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09539792105698607,
+              "samples": 4800,
+              "total_ns": 72357943
+            },
+            "snapshot": {
+              "above_reference": 20,
+              "count": 20,
+              "max_ns": 109853047,
+              "median_ns": 57366347.5,
+              "p95_ns": 109118828,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 20,
+              "total_ns": 1181628397
+            },
+            "view_build": {
+              "above_reference": 0,
+              "count": 21600,
+              "max_ns": 449062,
+              "median_ns": 17265.0,
+              "p95_ns": 35000,
+              "reference_ns": 1000000,
+              "runtime_share": 0.547306633994824,
+              "samples": 21600,
+              "total_ns": 415124164
+            }
+          },
+          "runtime_attributed_ns": 758485533,
+          "save_encode": {
+            "above_reference": 4,
+            "max_ns": 145970859,
+            "median_ns": 77438887.0,
+            "p95_ns": 145970859,
+            "reference_ns": 100000000,
+            "samples": 10
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 1631561,
+            "median_ns": 718629.5,
+            "p95_ns": 997500,
+            "reference_ns": 16666667,
+            "samples": 1200
+          }
+        }
+      }
+    },
+    {
+      "expected_cache_hits_each_repeat": 540,
+      "memory": [
+        {
+          "max_cache_entries": 0,
+          "max_cached_items": 0,
+          "memory": [
+            {
+              "frame": 0,
+              "stage": "before_restart",
+              "traced_live_bytes": 890384,
+              "traced_peak_bytes": 890429
+            },
+            {
+              "frame": 0,
+              "stage": "after_restart",
+              "traced_live_bytes": 1158532,
+              "traced_peak_bytes": 4828583
+            },
+            {
+              "frame": 60,
+              "stage": "before_restart",
+              "traced_live_bytes": 1893570,
+              "traced_peak_bytes": 4828583
+            },
+            {
+              "frame": 60,
+              "stage": "after_restart",
+              "traced_live_bytes": 2132512,
+              "traced_peak_bytes": 7922075
+            },
+            {
+              "frame": 120,
+              "stage": "before_restart",
+              "traced_live_bytes": 2809294,
+              "traced_peak_bytes": 7922075
+            },
+            {
+              "frame": 120,
+              "stage": "after_restart",
+              "traced_live_bytes": 3056654,
+              "traced_peak_bytes": 10772111
+            },
+            {
+              "frame": 180,
+              "stage": "before_restart",
+              "traced_live_bytes": 3674967,
+              "traced_peak_bytes": 10772111
+            },
+            {
+              "frame": 180,
+              "stage": "after_restart",
+              "traced_live_bytes": 3990775,
+              "traced_peak_bytes": 13633808
+            }
+          ],
+          "semantic": {
+            "checkpoints": [
+              {
+                "facts": 1,
+                "frame": 0,
+                "max_actor_records": 1,
+                "observations": 1000,
+                "records": 1000,
+                "reports": 0,
+                "retries": 0,
+                "state_sha256": "094f077c49b9fad648504dcbe279d970409a8ea691cfac5cac8632316479c5b5"
+              },
+              {
+                "facts": 1,
+                "frame": 60,
+                "max_actor_records": 241,
+                "observations": 1240,
+                "records": 1480,
+                "reports": 240,
+                "retries": 120,
+                "state_sha256": "f1f585221c5c97854174b5404af18fbd15a7ed6945b0b7ee3bcac3d8faa3d9dd"
+              },
+              {
+                "facts": 1,
+                "frame": 120,
+                "max_actor_records": 481,
+                "observations": 1480,
+                "records": 1960,
+                "reports": 480,
+                "retries": 240,
+                "state_sha256": "8ebca39afa210347ac4e818fae7dfb5ced8001fc40ca11d26bc911fdbfa5f64c"
+              },
+              {
+                "facts": 1,
+                "frame": 180,
+                "max_actor_records": 721,
+                "observations": 1720,
+                "records": 2440,
+                "reports": 720,
+                "retries": 360,
+                "state_sha256": "8d16644cd2aa21f9f9c0f7960f27662f78e8b1f3a874af3caf60ec8c06a85ec5"
+              }
+            ],
+            "extra_gameplay_views": 720,
+            "frame_trace_sha256": "d8a9d14ccaab765f4ed8e8d3d67d298a97adccc135683614179f1e400f288206",
+            "incidents": 360,
+            "queries": 540,
+            "retry_calls": 360,
+            "runtime_write_calls": 1800
+          },
+          "variant": "v5_direct"
+        },
+        {
+          "max_cache_entries": 2,
+          "max_cached_items": 902,
+          "memory": [
+            {
+              "frame": 0,
+              "stage": "before_restart",
+              "traced_live_bytes": 890384,
+              "traced_peak_bytes": 890429
+            },
+            {
+              "frame": 0,
+              "stage": "after_restart",
+              "traced_live_bytes": 1158532,
+              "traced_peak_bytes": 4828583
+            },
+            {
+              "frame": 60,
+              "stage": "before_restart",
+              "traced_live_bytes": 1845968,
+              "traced_peak_bytes": 4828583
+            },
+            {
+              "frame": 60,
+              "stage": "after_restart",
+              "traced_live_bytes": 2081772,
+              "traced_peak_bytes": 7871785
+            },
+            {
+              "frame": 120,
+              "stage": "before_restart",
+              "traced_live_bytes": 2714100,
+              "traced_peak_bytes": 7871785
+            },
+            {
+              "frame": 120,
+              "stage": "after_restart",
+              "traced_live_bytes": 2956986,
+              "traced_peak_bytes": 10672893
+            },
+            {
+              "frame": 180,
+              "stage": "before_restart",
+              "traced_live_bytes": 3529549,
+              "traced_peak_bytes": 10672893
+            },
+            {
+              "frame": 180,
+              "stage": "after_restart",
+              "traced_live_bytes": 3840755,
+              "traced_peak_bytes": 13484238
+            }
+          ],
+          "semantic": {
+            "checkpoints": [
+              {
+                "facts": 1,
+                "frame": 0,
+                "max_actor_records": 1,
+                "observations": 1000,
+                "records": 1000,
+                "reports": 0,
+                "retries": 0,
+                "state_sha256": "094f077c49b9fad648504dcbe279d970409a8ea691cfac5cac8632316479c5b5"
+              },
+              {
+                "facts": 1,
+                "frame": 60,
+                "max_actor_records": 241,
+                "observations": 1240,
+                "records": 1480,
+                "reports": 240,
+                "retries": 120,
+                "state_sha256": "f1f585221c5c97854174b5404af18fbd15a7ed6945b0b7ee3bcac3d8faa3d9dd"
+              },
+              {
+                "facts": 1,
+                "frame": 120,
+                "max_actor_records": 481,
+                "observations": 1480,
+                "records": 1960,
+                "reports": 480,
+                "retries": 240,
+                "state_sha256": "8ebca39afa210347ac4e818fae7dfb5ced8001fc40ca11d26bc911fdbfa5f64c"
+              },
+              {
+                "facts": 1,
+                "frame": 180,
+                "max_actor_records": 721,
+                "observations": 1720,
+                "records": 2440,
+                "reports": 720,
+                "retries": 360,
+                "state_sha256": "8d16644cd2aa21f9f9c0f7960f27662f78e8b1f3a874af3caf60ec8c06a85ec5"
+              }
+            ],
+            "extra_gameplay_views": 720,
+            "frame_trace_sha256": "d8a9d14ccaab765f4ed8e8d3d67d298a97adccc135683614179f1e400f288206",
+            "incidents": 360,
+            "queries": 540,
+            "retry_calls": 360,
+            "runtime_write_calls": 1800
+          },
+          "variant": "v5_coalesced"
+        }
+      ],
+      "plain_telemetry": {
+        "above_reference": 167,
+        "max_ns": 12194486,
+        "median_ns": 6131897.5,
+        "p95_ns": 11565781,
+        "reference_ns": 1000000,
+        "samples": 180
+      },
+      "profile": {
+        "checkpoint_every": 60,
+        "frames": 180,
+        "hotspot": true,
+        "incidents": 2,
+        "name": "dispatch_hotspot_1000",
+        "population": 1000,
+        "queries": 3
+      },
+      "ratios": {
+        "coalesced_frame_p95_over_direct": 0.5864756944400158,
+        "coalesced_wall_p95_over_direct": 0.6605396289031376,
+        "core_view_builds_avoided": 1080,
+        "direct_over_plain_p95": 1.016849878101617
+      },
+      "semantic": {
+        "checkpoints": [
+          {
+            "facts": 1,
+            "frame": 0,
+            "max_actor_records": 1,
+            "observations": 1000,
+            "records": 1000,
+            "reports": 0,
+            "retries": 0,
+            "state_sha256": "094f077c49b9fad648504dcbe279d970409a8ea691cfac5cac8632316479c5b5"
+          },
+          {
+            "facts": 1,
+            "frame": 60,
+            "max_actor_records": 241,
+            "observations": 1240,
+            "records": 1480,
+            "reports": 240,
+            "retries": 120,
+            "state_sha256": "f1f585221c5c97854174b5404af18fbd15a7ed6945b0b7ee3bcac3d8faa3d9dd"
+          },
+          {
+            "facts": 1,
+            "frame": 120,
+            "max_actor_records": 481,
+            "observations": 1480,
+            "records": 1960,
+            "reports": 480,
+            "retries": 240,
+            "state_sha256": "8ebca39afa210347ac4e818fae7dfb5ced8001fc40ca11d26bc911fdbfa5f64c"
+          },
+          {
+            "facts": 1,
+            "frame": 180,
+            "max_actor_records": 721,
+            "observations": 1720,
+            "records": 2440,
+            "reports": 720,
+            "retries": 360,
+            "state_sha256": "8d16644cd2aa21f9f9c0f7960f27662f78e8b1f3a874af3caf60ec8c06a85ec5"
+          }
+        ],
+        "extra_gameplay_views": 720,
+        "frame_trace_sha256": "d8a9d14ccaab765f4ed8e8d3d67d298a97adccc135683614179f1e400f288206",
+        "incidents": 360,
+        "queries": 540,
+        "retry_calls": 360,
+        "runtime_write_calls": 1800
+      },
+      "semantic_sha256": "9522ec260d3fb580367f2b3866c94577570b22da0cab87a743cd794070580477",
+      "summary": {
+        "protected_direct": {
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 47391132,
+            "median_ns": 32706289.5,
+            "p95_ns": 47391132,
+            "reference_ns": 100000000,
+            "samples": 8
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 334,
+            "max_ns": 12293750,
+            "median_ns": 5984630.0,
+            "p95_ns": 11601407,
+            "reference_ns": 1000000,
+            "samples": 360
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 15618477,
+            "median_ns": 7662363.0,
+            "p95_ns": 14806250,
+            "reference_ns": 16666667,
+            "samples": 360
+          },
+          "max_cache_entries": 0,
+          "max_cached_items": 0,
+          "operations": {
+            "build_observe": {
+              "above_reference": 0,
+              "count": 2000,
+              "max_ns": 106328,
+              "median_ns": 5625.0,
+              "p95_ns": 6094,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2000,
+              "total_ns": 11740458
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 365234,
+              "median_ns": 160781.0,
+              "p95_ns": 310235,
+              "reference_ns": 1000000,
+              "runtime_share": 0.05423395339987093,
+              "samples": 720,
+              "total_ns": 117593568
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 25977,
+              "median_ns": 25938.0,
+              "p95_ns": 25977,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 51876
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 3600,
+              "max_ns": 85273,
+              "median_ns": 938.0,
+              "p95_ns": 39610,
+              "reference_ns": 1000000,
+              "runtime_share": 0.018186199574033193,
+              "samples": 3600,
+              "total_ns": 39432495
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 38477,
+              "median_ns": 13125.0,
+              "p95_ns": 15430,
+              "reference_ns": 1000000,
+              "runtime_share": 0.004456491355988136,
+              "samples": 720,
+              "total_ns": 9662853
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 109024,
+              "median_ns": 38906.0,
+              "p95_ns": 69922,
+              "reference_ns": 1000000,
+              "runtime_share": 0.013419252122648101,
+              "samples": 720,
+              "total_ns": 29096491
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 135586,
+              "median_ns": 49140.5,
+              "p95_ns": 94805,
+              "reference_ns": 1000000,
+              "runtime_share": 0.017286742520467257,
+              "samples": 720,
+              "total_ns": 37482234
+            },
+            "restore": {
+              "above_reference": 8,
+              "count": 8,
+              "max_ns": 41448047,
+              "median_ns": 28725547.0,
+              "p95_ns": 41448047,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 8,
+              "total_ns": 227218281
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 122031,
+              "median_ns": 44492.0,
+              "p95_ns": 79844,
+              "reference_ns": 1000000,
+              "runtime_share": 0.01505488819639165,
+              "samples": 720,
+              "total_ns": 32642983
+            },
+            "snapshot": {
+              "above_reference": 16,
+              "count": 16,
+              "max_ns": 24254101,
+              "median_ns": 16327246.5,
+              "p95_ns": 24254101,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 16,
+              "total_ns": 259154453
+            },
+            "view_build": {
+              "above_reference": 781,
+              "count": 2520,
+              "max_ns": 2363399,
+              "median_ns": 503671.5,
+              "p95_ns": 2054219,
+              "reference_ns": 1000000,
+              "runtime_share": 0.8773624728306008,
+              "samples": 2520,
+              "total_ns": 1902354100
+            }
+          },
+          "runtime_attributed_ns": 2168264724,
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 30797149,
+            "median_ns": 21152715.0,
+            "p95_ns": 30797149,
+            "reference_ns": 100000000,
+            "samples": 8
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 12293750,
+            "median_ns": 5984630.0,
+            "p95_ns": 11601407,
+            "reference_ns": 16666667,
+            "samples": 360
+          }
+        },
+        "v5_coalesced": {
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 69588125,
+            "median_ns": 47308965.0,
+            "p95_ns": 69588125,
+            "reference_ns": 100000000,
+            "samples": 8
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 318,
+            "max_ns": 7332189,
+            "median_ns": 3667577.0,
+            "p95_ns": 6897343,
+            "reference_ns": 1000000,
+            "samples": 360
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 10416563,
+            "median_ns": 5245566.5,
+            "p95_ns": 9836054,
+            "reference_ns": 16666667,
+            "samples": 360
+          },
+          "max_cache_entries": 2,
+          "max_cached_items": 902,
+          "operations": {
+            "build_observe": {
+              "above_reference": 0,
+              "count": 2000,
+              "max_ns": 52539,
+              "median_ns": 5977.0,
+              "p95_ns": 6445,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2000,
+              "total_ns": 12222601
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 367305,
+              "median_ns": 164883.0,
+              "p95_ns": 317305,
+              "reference_ns": 1000000,
+              "runtime_share": 0.09200914855777066,
+              "samples": 720,
+              "total_ns": 119913961
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 28086,
+              "median_ns": 27773.5,
+              "p95_ns": 28086,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 55547
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 3600,
+              "max_ns": 147110,
+              "median_ns": 1172.0,
+              "p95_ns": 80273,
+              "reference_ns": 1000000,
+              "runtime_share": 0.047731894028666164,
+              "samples": 3600,
+              "total_ns": 62208167
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 45273,
+              "median_ns": 13125.0,
+              "p95_ns": 15937,
+              "reference_ns": 1000000,
+              "runtime_share": 0.007546680842968398,
+              "samples": 720,
+              "total_ns": 9835461
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 108594,
+              "median_ns": 39258.0,
+              "p95_ns": 69883,
+              "reference_ns": 1000000,
+              "runtime_share": 0.02247433715510235,
+              "samples": 720,
+              "total_ns": 29290422
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 171914,
+              "median_ns": 52441.5,
+              "p95_ns": 99101,
+              "reference_ns": 1000000,
+              "runtime_share": 0.03044119380915436,
+              "samples": 720,
+              "total_ns": 39673491
+            },
+            "restore": {
+              "above_reference": 8,
+              "count": 8,
+              "max_ns": 62645508,
+              "median_ns": 43012890.5,
+              "p95_ns": 62645508,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 8,
+              "total_ns": 341393750
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 113789,
+              "median_ns": 49550.5,
+              "p95_ns": 85390,
+              "reference_ns": 1000000,
+              "runtime_share": 0.027872994923236243,
+              "samples": 720,
+              "total_ns": 36326401
+            },
+            "snapshot": {
+              "above_reference": 16,
+              "count": 16,
+              "max_ns": 23271993,
+              "median_ns": 16056855.5,
+              "p95_ns": 23271993,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 16,
+              "total_ns": 256439727
+            },
+            "view_build": {
+              "above_reference": 394,
+              "count": 1440,
+              "max_ns": 2290547,
+              "median_ns": 461230.5,
+              "p95_ns": 1982148,
+              "reference_ns": 1000000,
+              "runtime_share": 0.7715215088124143,
+              "samples": 1440,
+              "total_ns": 1005510882
+            },
+            "view_reuse": {
+              "above_reference": 0,
+              "count": 1080,
+              "max_ns": 898,
+              "median_ns": 469.0,
+              "p95_ns": 586,
+              "reference_ns": 1000000,
+              "runtime_share": 0.0004022418706874582,
+              "samples": 1080,
+              "total_ns": 524235
+            }
+          },
+          "runtime_attributed_ns": 1303283020,
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 30683984,
+            "median_ns": 21225214.5,
+            "p95_ns": 30683984,
+            "reference_ns": 100000000,
+            "samples": 8
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 7332189,
+            "median_ns": 3667577.0,
+            "p95_ns": 6897343,
+            "reference_ns": 16666667,
+            "samples": 360
+          }
+        },
+        "v5_direct": {
+          "decode_restore": {
+            "above_reference": 0,
+            "max_ns": 69468438,
+            "median_ns": 47269160.0,
+            "p95_ns": 69468438,
+            "reference_ns": 100000000,
+            "samples": 8
+          },
+          "engine_wrapper_frame": {
+            "above_reference": 336,
+            "max_ns": 12433121,
+            "median_ns": 6079785.0,
+            "p95_ns": 11760663,
+            "reference_ns": 1000000,
+            "samples": 360
+          },
+          "harness_wall_frame": {
+            "above_reference": 0,
+            "max_ns": 15801836,
+            "median_ns": 7761660.0,
+            "p95_ns": 14890937,
+            "reference_ns": 16666667,
+            "samples": 360
+          },
+          "max_cache_entries": 0,
+          "max_cached_items": 0,
+          "operations": {
+            "build_observe": {
+              "above_reference": 0,
+              "count": 2000,
+              "max_ns": 56407,
+              "median_ns": 5996.0,
+              "p95_ns": 6484,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2000,
+              "total_ns": 12317510
+            },
+            "correction": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 381680,
+              "median_ns": 160195.5,
+              "p95_ns": 316289,
+              "reference_ns": 1000000,
+              "runtime_share": 0.0538976674003255,
+              "samples": 720,
+              "total_ns": 119506779
+            },
+            "fact": {
+              "above_reference": 0,
+              "count": 2,
+              "max_ns": 30039,
+              "median_ns": 29336.0,
+              "p95_ns": 30039,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 2,
+              "total_ns": 58672
+            },
+            "has": {
+              "above_reference": 0,
+              "count": 3600,
+              "max_ns": 147305,
+              "median_ns": 1211.0,
+              "p95_ns": 80977,
+              "reference_ns": 1000000,
+              "runtime_share": 0.028506764291312225,
+              "samples": 3600,
+              "total_ns": 63207774
+            },
+            "observe": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 55195,
+              "median_ns": 13398.0,
+              "p95_ns": 15742,
+              "reference_ns": 1000000,
+              "runtime_share": 0.004497499346919096,
+              "samples": 720,
+              "total_ns": 9972262
+            },
+            "relay": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 112188,
+              "median_ns": 40097.5,
+              "p95_ns": 71055,
+              "reference_ns": 1000000,
+              "runtime_share": 0.01345078135756231,
+              "samples": 720,
+              "total_ns": 29824288
+            },
+            "report": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 142930,
+              "median_ns": 51093.5,
+              "p95_ns": 98515,
+              "reference_ns": 1000000,
+              "runtime_share": 0.01783191976084583,
+              "samples": 720,
+              "total_ns": 39538544
+            },
+            "restore": {
+              "above_reference": 8,
+              "count": 8,
+              "max_ns": 62616250,
+              "median_ns": 43256191.0,
+              "p95_ns": 62616250,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 8,
+              "total_ns": 342569295
+            },
+            "retry": {
+              "above_reference": 0,
+              "count": 720,
+              "max_ns": 112578,
+              "median_ns": 49277.5,
+              "p95_ns": 86484,
+              "reference_ns": 1000000,
+              "runtime_share": 0.016529390765784645,
+              "samples": 720,
+              "total_ns": 36650459
+            },
+            "snapshot": {
+              "above_reference": 16,
+              "count": 16,
+              "max_ns": 23285078,
+              "median_ns": 16400058.0,
+              "p95_ns": 23285078,
+              "reference_ns": 1000000,
+              "runtime_share": null,
+              "samples": 16,
+              "total_ns": 258717225
+            },
+            "view_build": {
+              "above_reference": 790,
+              "count": 2520,
+              "max_ns": 2380352,
+              "median_ns": 507148.5,
+              "p95_ns": 2053399,
+              "reference_ns": 1000000,
+              "runtime_share": 0.8652859770772504,
+              "samples": 2520,
+              "total_ns": 1918590266
+            }
+          },
+          "runtime_attributed_ns": 2217290372,
+          "save_encode": {
+            "above_reference": 0,
+            "max_ns": 30748633,
+            "median_ns": 21561309.0,
+            "p95_ns": 30748633,
+            "reference_ns": 100000000,
+            "samples": 8
+          },
+          "whole_frame_reference": {
+            "above_reference": 0,
+            "max_ns": 12433121,
+            "median_ns": 6079785.0,
+            "p95_ns": 11760663,
+            "reference_ns": 16666667,
+            "samples": 360
+          }
+        }
+      }
+    }
+  ],
+  "raw_sha256": "567dbe906786ddda52930518c39a603eff2966d58d55290a81cb183d595a981b",
+  "semantic_gate": true,
+  "source_sha256": {
+    "ghost_knowledge/core.py": "66b3587ed9f4b09ed10897ba66b95b662f84119286e1f6c2faefc34a044c11ae",
+    "research/operational_bottleneck.py": "73946206af4c0d6e8255cb7d571371e2d54f4d3c35ac265549da554c8672a0ad",
+    "research/operational_bottleneck_experiment.py": "3a5281a9f9179613e86c01589882bd33692594fe759e568b65c888408f149f45",
+    "research/operational_gameplay.py": "c91ab00dd0c6af7d9a79db4ccbca72b3e7f849bd29c4862cdd403aa80f493765",
+    "research/operational_gameplay_experiment.py": "9147b08e2e36bb3b3860d7b2d864b537a5ee8af3cdb255d6e7be79733b208f0c",
+    "research/release_candidate_v5.py": "e116cda53e6c13d7a7e4b0edbd081e881fcfd1dfd5e58fec9ddd74fedeb7a9c7"
+  },
+  "timing_gate": "none",
+  "unit_regression": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 2
+  },
+  "winner": null
+}
