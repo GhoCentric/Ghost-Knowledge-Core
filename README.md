@@ -2,6 +2,12 @@
 
 **[Try the live interactive demo](https://ghocentric.github.io/Ghost-Knowledge-Core/)**
 
+**[Play GhoCore - Signal Run II](https://ghocentric.github.io/Ghost-Knowledge-Core/signal-run/)**
+
+A playable tactical stealth demonstrator: recover two seals, evade patrols, and use decoys or radio jamming to influence what NPCs know.
+It runs Ghost and a conventional knowledge ledger side by side in the browser, with developer diagnostics for comparing their behavior and timing.
+This is a bounded evaluation demonstrator, not a production SDK or evidence of a universal performance advantage.
+
 Ghost Knowledge Core is a small deterministic knowledge layer for game NPCs.
 
 - **Stop NPCs from magically knowing everything.**
