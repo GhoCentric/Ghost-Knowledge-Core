@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "demo/browser/**"
+      - "docs/signal-run/**"
       - ".github/workflows/pages-demo.yml"
   workflow_dispatch:
 
@@ -31,6 +32,9 @@ jobs:
         run: |
           mkdir -p _site
           cp demo/browser/index.html _site/index.html
+          cp -R docs/signal-run _site/signal-run
+          cmp demo/browser/index.html _site/index.html
+          diff -r docs/signal-run _site/signal-run
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
