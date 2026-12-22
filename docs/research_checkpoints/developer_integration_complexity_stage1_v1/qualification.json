@@ -1,0 +1,47 @@
+{
+  "clean_worktree": true,
+  "commit": false,
+  "coverage": {
+    "conventional_extended.py": {
+      "covered_branches": 36,
+      "covered_lines": 84,
+      "missing_branches": [],
+      "missing_lines": [],
+      "num_branches": 36,
+      "num_statements": 84
+    },
+    "ghost_extended.py": {
+      "covered_branches": 2,
+      "covered_lines": 22,
+      "missing_branches": [],
+      "missing_lines": [],
+      "num_branches": 2,
+      "num_statements": 22
+    },
+    "host_policy.py": {
+      "covered_branches": 8,
+      "covered_lines": 11,
+      "missing_branches": [],
+      "missing_lines": [],
+      "num_branches": 8,
+      "num_statements": 11
+    }
+  },
+  "coverage_gate": "PASS",
+  "distribution_authorized": false,
+  "game_unchanged": true,
+  "head": "28fa02bf6fed78af32d2c932d520a2f1a4a4bf62",
+  "isolated_corrected_baseline": 402,
+  "native_commands": 193,
+  "native_traces": 6,
+  "original_baseline_failed": 1,
+  "original_baseline_passed": 401,
+  "production_promotion": false,
+  "production_unchanged": true,
+  "push": false,
+  "remote_verified": true,
+  "repository_doc_test_repair_pending": true,
+  "status": "STAGE1_BOUNDED_EVIDENCE_VERIFIED",
+  "study_tests": 8,
+  "winner": null
+}

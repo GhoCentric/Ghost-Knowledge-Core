@@ -1,0 +1,10 @@
+{
+  "corrected_sha256": "5479ed02119d43c8860800dca10ddc906ece1f2c8bafbcf8a16c9337772642dc",
+  "original_failed": 1,
+  "original_passed": 401,
+  "original_sha256": "825e16d5b72890cdf6605ac5979bfc43d06ad913ebaa1821f1b1decc02695ae2",
+  "path": "tests/test_product_entrypoint_docs.py",
+  "readme_sha256": "efe0ab8ba46ec79597c6449881cb3860c7e42efb78fc623862491b58368b4318",
+  "repository_repair_pending": true,
+  "scope": "isolated_git_archive_only"
+}

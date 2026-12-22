@@ -10,8 +10,18 @@ def test_readme_puts_live_demo_near_top():
     lines = text.splitlines()
 
     assert lines[0] == "# Ghost Knowledge Core"
-    assert "https://ghocentric.github.io/Ghost-Knowledge-Core/" in "\n".join(lines[:8])
-    assert "Try the live interactive demo" in "\n".join(lines[:8])
+    top = lines[:14]
+    game = "### [GhoCore - Signal Run II (playable game)](https://ghocentric.github.io/Ghost-Knowledge-Core/signal-run/)"
+    visualizer = "### [Ghost Knowledge Core - Causal Information Demo (interactive visualizer)](https://ghocentric.github.io/Ghost-Knowledge-Core/)"
+    assert top.count("## Live browser demonstrations") == 1
+    assert top.count(game) == top.count(visualizer) == 1
+    assert top.index("## Live browser demonstrations") < top.index(game) < top.index(visualizer)
+    game_description = "\n".join(top[top.index(game)+1:top.index(visualizer)])
+    visualizer_description = "\n".join(top[top.index(visualizer)+1:])
+    assert "tactical stealth game" in game_description
+    assert "conventional knowledge ledger" in game_description
+    assert "not a playable stealth game" in visualizer_description
+    assert "not a production SDK" in visualizer_description
 
 
 def test_readme_has_three_point_product_pitch():
