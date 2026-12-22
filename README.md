@@ -1,12 +1,16 @@
 # Ghost Knowledge Core
 
-**[Try the live interactive demo](https://ghocentric.github.io/Ghost-Knowledge-Core/)**
+## Live browser demonstrations
 
-**[Play GhoCore - Signal Run II](https://ghocentric.github.io/Ghost-Knowledge-Core/signal-run/)**
+### [GhoCore - Signal Run II (playable game)](https://ghocentric.github.io/Ghost-Knowledge-Core/signal-run/)
 
-A playable tactical stealth demonstrator: recover two seals, evade patrols, and use decoys or radio jamming to influence what NPCs know.
-It runs Ghost and a conventional knowledge ledger side by side in the browser, with developer diagnostics for comparing their behavior and timing.
-This is a bounded evaluation demonstrator, not a production SDK or evidence of a universal performance advantage.
+Recover two seals, evade patrols, and use decoys or radio jamming to influence what NPCs know. A turn-based tactical stealth game powered by actual Python implementations of Ghost and a conventional knowledge ledger, running side by side in the browser. Developer diagnostics let you compare behavior and timing.
+
+### [Ghost Knowledge Core - Causal Information Demo (interactive visualizer)](https://ghocentric.github.io/Ghost-Knowledge-Core/)
+
+Explore a step-by-step witness and police reporting scenario. Inspect which NPCs know each detail, watch reports and corrections travel, and try a causal what-if choice. This visualizer uses exported scenario data verified against the Python core; it is not a playable stealth game or a live Python engine benchmark.
+
+Both are evaluation demonstrations, not a production SDK or evidence of a universal performance advantage.
 
 Ghost Knowledge Core is a small deterministic knowledge layer for game NPCs.
 
