@@ -1,0 +1,43 @@
+"""JSON-only browser boundary. The game and both engines are unchanged."""
+import json,sys,hashlib
+from session import Session
+from ui_model import decorate
+from game import DIRECTIONS,GOALS
+
+ACTIONS=set(DIRECTIONS)|{'wait','jam','save','load','reset','ghost','conventional','export'}|{'decoy_'+x for x in GOALS}
+
+def dispatch(session,action):
+    if type(action) is not str or action not in ACTIONS:raise ValueError('Unknown action')
+    try:
+        if action=='export':
+            return {'state':decorate(session.state()),'evidence':session.export()}
+        return {'state':decorate(session.command(action))}
+    except Exception as exc:
+        session.fault='Stopped on '+type(exc).__name__+': '+str(exc)
+        raise
+
+def trace(actions):
+    s=Session();rows=[]
+    for a in actions:
+        v=dispatch(s,a)['state']
+        rows.append([a,v.get('accepted'),v['turn'],v['status'],v['digest'],v['active'],v['parity']])
+        if not v['parity']:raise RuntimeError('parity failed')
+    return rows
+
+def qualify(contract):
+    if contract['schema']!=1:raise ValueError('contract schema')
+    actual={}
+    for name,row in contract['traces'].items():
+        v=trace(row['actions'])
+        if v!=row['expected']:raise RuntimeError('Native/WASM trace mismatch: '+name)
+        actual[name]={'commands':len(v),'final_digest':v[-1][4],'status':v[-1][3],
+                      'trace_sha256':hashlib.sha256(json.dumps(v,separators=(',',':'),ensure_ascii=True).encode()).hexdigest()}
+    return actual
+
+_session=Session()
+def initial_json():
+    return json.dumps({'state':decorate(_session.state())},ensure_ascii=True,allow_nan=False)
+def command_json(action):
+    return json.dumps(dispatch(_session,action),ensure_ascii=True,allow_nan=False)
+def selftest_json(contract_json):
+    return json.dumps(qualify(json.loads(contract_json)),sort_keys=True,ensure_ascii=True)

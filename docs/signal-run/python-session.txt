@@ -1,0 +1,68 @@
+"""Both actual backends execute the same commands; disagreement stops the demonstration."""
+import json,time,tracemalloc,gc
+from pathlib import Path
+from game import Game,digest,encode
+
+class Session:
+    def __init__(self,evidence=None):
+        self.evidence=evidence;self.generation=0;self.history=[];self.active='ghost'
+        self.reset()
+    def reset(self):
+        if self.history:self.export()
+        self.generation+=1;self.games={n:Game(n) for n in ('ghost','conventional')}
+        self.history=[];self.memory=None;self.fault=None;self.compare()
+    def compare(self):
+        values={n:g.snapshot() for n,g in self.games.items()}
+        if encode(values['ghost'])!=encode(values['conventional']):
+            self.fault='Backend disagreement. Session stopped; export evidence for review.'
+            if self.evidence:
+                p=self.evidence/f'disagreement_{self.generation}.json'
+                p.write_text(json.dumps(values,sort_keys=True,indent=2))
+            raise RuntimeError(self.fault)
+        return digest(values['ghost'])
+    def command(self,action):
+        if action=='reset':self.reset();return self.state()
+        if action in ('ghost','conventional'):self.active=action;return self.state()
+        if action=='export':self.export();return self.state()
+        if self.fault:raise RuntimeError(self.fault)
+        if action=='memory':
+            self.memory={}
+            for n,g in self.games.items():
+                gc.collect();tracemalloc.start()
+                try:
+                    trial=Game(n)
+                    for a in g.actions:assert trial.step(a)
+                    _,peak=tracemalloc.get_traced_memory()
+                finally:tracemalloc.stop()
+                assert encode(trial.snapshot())==encode(g.snapshot())
+                self.memory[n]=peak
+            return self.state()
+        order=('ghost','conventional') if len(self.history)%2==0 else ('conventional','ghost')
+        accepted=[]
+        for n in order:
+            g=self.games[n]
+            if action=='save':g.save();accepted.append(True)
+            elif action=='load':accepted.append(g.load())
+            else:accepted.append(g.step(action))
+        assert len(set(accepted))==1
+        sha=self.compare()
+        self.history.append(dict(action=action,accepted=accepted[0],digest=sha,
+          metrics={n:dict(step_ms=getattr(g,'last_step_ns',0)/1e6,knowledge_ms=getattr(g,'last_op_ns',0)/1e6,save=g.save_metrics) for n,g in self.games.items()}))
+        result=self.state();result['accepted']=accepted[0];return result
+    def state(self):
+        v=self.games[self.active].presentation()
+        v['comparison']={n:dict(step_ms=getattr(g,'last_step_ns',0)/1e6,knowledge_ms=getattr(g,'last_op_ns',0)/1e6,
+                               operations=len(g.timings),save=g.save_metrics) for n,g in self.games.items()}
+        v['parity']=not self.fault;v['memory']=self.memory;v['active']=self.active;v['fault']=self.fault
+        if self.evidence:v['evidence']=str(self.evidence)
+        return v
+    def export(self):
+        s=self.games['ghost'].snapshot()
+        data=dict(generation=self.generation,steps=self.history,normalized_final=s,sha256=digest(s),
+                  memory_peak_bytes=self.memory,parity=not self.fault,winner=None,
+                  production_promotion=False,distribution_authorized=False)
+        if self.evidence:
+            name=f'session_{self.generation}_{time.monotonic_ns()}.json'
+            p=self.evidence/name
+            with p.open('x') as f:json.dump(data,f,indent=2,sort_keys=True)
+        return data

@@ -1,0 +1,254 @@
+"""Original bounded, deterministic top-down knowledge game. Host owns movement and decisions."""
+from collections import deque
+from time import perf_counter_ns
+from copy import deepcopy
+import hashlib,json
+from ghost_knowledge_preview import KnowledgeWorld, KnowledgeError
+from conventional import Conventional
+
+MAP=(
+"#########E#########",
+"#.................#",
+"#..##...#...##....#",
+"#.......#.........#",
+"#..#...........#..#",
+"#..#..###.###..#..#",
+"#.................E",
+"#....#.....#......#",
+"#....#.....#......#",
+"#.................#",
+"###################",
+)
+START=(2,9)
+EXITS={'north':(9,0),'east':(18,6)}
+GOALS={'west':(3,6),'north':(9,3),'east':(15,6),'south':(9,9)}
+OBJECTIVES={'A':(3,1),'B':(15,8)}
+RELAYS=((4,6),(14,6));DECOYS=((3,8),(13,3))
+DIRECTIONS={'up':(0,-1),'down':(0,1),'left':(-1,0),'right':(1,0)}
+MAX_TURNS=100
+PATROLS={
+ 'red_guard':((5,6),(5,3),(2,3),(2,6)),
+ 'red_rover':((10,4),(10,1),(6,1),(6,4)),
+ 'amber_guard':((15,6),(15,3),(17,3),(17,6)),
+ 'amber_rover':((13,9),(8,9),(8,6),(13,6)),
+ 'red_witness':((4,4),(5,4),(5,3),(4,3)),
+ 'amber_scout':((13,1),(14,1),(14,3),(13,3)),
+}
+DISPATCHERS={'red_dispatch':(7,2),'amber_dispatch':(16,8)}
+GUARDS=tuple(a for a in PATROLS if 'guard' in a or 'rover' in a)
+SENSORS=('red_witness','amber_scout')
+ACTORS=tuple(PATROLS)+tuple(DISPATCHERS)
+# Distinct factions do not share information. Each sensor has two local recipients.
+CHANNELS=tuple((sensor,guard,2 if sensor.startswith('red') else 3) for sensor in SENSORS for guard in GUARDS if sensor.split('_')[0]==guard.split('_')[0])
+def encode(x):return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode('ascii')
+def digest(x):return hashlib.sha256(encode(x)).hexdigest()
+def open_tile(p):
+    x,y=p
+    return 0<=y<len(MAP) and 0<=x<len(MAP[y]) and MAP[y][x]!='#'
+def adjacent(p,q):return abs(p[0]-q[0])+abs(p[1]-q[1])<=1
+def sector(p):
+    x,y=p
+    return 'west' if x<6 else 'east' if x>12 else 'north' if y<6 else 'south'
+def sees(a,b):
+    x,y=a;u,v=b
+    if abs(x-u)+abs(y-v)>4 or (x!=u and y!=v):return False
+    if x==u:return all(open_tile((x,k)) for k in range(min(y,v),max(y,v)+1))
+    return all(open_tile((k,y)) for k in range(min(x,u),max(x,u)+1))
+def next_step(start,goal):
+    if start==goal:return start
+    queue=deque([(start,start)]);seen={start}
+    while queue:
+        p,first=queue.popleft()
+        for dx,dy in DIRECTIONS.values():
+            q=(p[0]+dx,p[1]+dy)
+            if q in seen or not open_tile(q) or q in EXITS.values():continue
+            step=q if p==start else first
+            if q==goal:return step
+            seen.add(q);queue.append((q,step))
+    return start
+
+class Ghost:
+    def __init__(self):
+        self.world=KnowledgeWorld()
+        self.world.fact('route',subject='courier',predicate='sector',value='east')
+    def observe(self,actor,details,replace=None):
+        return self.world.observe(actor,'route',details=details,supersedes_fields={replace:['direction']} if replace else None)
+    def report(self,speaker,listener,source,details,replace=None):
+        return self.world.report(speaker,listener,source,details=details,supersedes_fields={replace:['direction']} if replace else None)
+    def view(self,actor):return self.world.view(actor,current_only=True).items
+    def history(self,actor):return self.world.view(actor,include_status=True).items
+    def dump(self):return self.world.to_bytes()
+    def restore(self,raw):self.world=KnowledgeWorld.from_bytes(raw)
+BACKENDS={'ghost':Ghost,'conventional':Conventional}
+
+class Game:
+    def __init__(self,backend='ghost'):
+        self.backend_name=backend;self.backend=BACKENDS[backend]()
+        self.player=START;self.positions={a:p[0] for a,p in PATROLS.items()}|DISPATCHERS
+        self.turn=0;self.jam=0;self.jams_left=2;self.decoys_left=2;self.status='playing'
+        self.collected=[];self.observations={};self.deliveries={};self.scheduled={};self.pending=[]
+        self.labels={};self.origin_turn={};self.events=[];self.timings=[];self.save_metrics=None;self.saved=None;self.actions=[]
+        self.last_queries={};self.record_count=0;self.patrol_index=dict.fromkeys(PATROLS,0);self.policies={}
+        self._observe('red_witness','west','initial witness report')
+        self._refresh()
+    def _event(self,kind,actor,text):
+        self.events.append(dict(turn=self.turn,kind=kind,actor=actor,text=text))
+    def _call(self,method,*args):
+        t=perf_counter_ns()
+        try:return getattr(self.backend,method)(*args)
+        finally:self.timings.append((method,perf_counter_ns()-t))
+    def _label(self,rid,label,origin):
+        assert rid not in self.labels
+        self.record_count+=1;self.labels[rid]=label+':'+str(self.record_count);self.origin_turn[rid]=origin
+    def _observe(self,actor,direction,reason):
+        prior=self.observations.get(actor)
+        # A repeated observation renews freshness only every four turns.
+        if prior and prior[1]==direction and self.turn-self.origin_turn[prior[0]]<4:return
+        rid=self._call('observe',actor,{'direction':direction},prior[0] if prior else None)
+        self._label(rid,'obs:'+actor+':'+str(self.turn),self.turn)
+        self.observations[actor]=(rid,direction)
+        self._event('observe',actor,reason+' → '+direction)
+    def _enqueue(self,channel,speaker,listener,source,direction,delay):
+        if self.scheduled.get(channel)==source:return
+        self.scheduled[channel]=source
+        self.pending.append((self.turn+delay,channel,speaker,listener,source,direction))
+        self._event('queue',speaker,speaker+' → '+listener+': queued '+direction+' (T'+str(self.turn+delay)+')')
+    def _deliver(self):
+        if self.jam:
+            self._event('jam','relay','Radio traffic paused; messages retained')
+            self.jam-=1;return
+        remaining=[]
+        for due,channel,speaker,listener,source,direction in self.pending:
+            if due>self.turn:
+                remaining.append((due,channel,speaker,listener,source,direction));continue
+            old=self.deliveries.get(channel)
+            rid=self._call('report',speaker,listener,source,{'direction':direction},old[1] if old else None)
+            self._label(rid,'report:'+channel+':'+str(self.turn),self.origin_turn[source])
+            self.deliveries[channel]=(source,rid,direction)
+            self._event('report',speaker,speaker+' → '+listener+': '+direction)
+        self.pending=remaining
+    def _schedule(self):
+        for sensor,guard,delay in CHANNELS:
+            if sensor in self.observations:
+                rid,d=self.observations[sensor];self._enqueue(sensor+'>'+guard,sensor,guard,rid,d,delay)
+            entry=self.deliveries.get(sensor+'>'+guard)
+            # Sensor reports use one forwarding guard per faction to avoid duplicating a single source.
+            if entry and guard.endswith('_guard'):
+                dispatch=guard.split('_')[0]+'_dispatch'
+                self._enqueue(sensor+'>'+dispatch,guard,dispatch,entry[1],entry[2],2)
+        for guard in GUARDS:
+            if guard in self.observations:
+                rid,d=self.observations[guard];dispatch=guard.split('_')[0]+'_dispatch'
+                self._enqueue(guard+'>'+dispatch,guard,dispatch,rid,d,2)
+    def _directions(self,actor):
+        return sorted({r['details']['direction'] for r in self._call('view',actor)
+                       if 'direction' in r['details'] and self.turn-self.origin_turn[r['id']]<=9})
+    def _refresh(self):
+        self.last_queries={a:self._directions(a) for a in ACTORS}
+    def gate_locked(self,name):
+        # Conflicting claims no longer open a gate automatically. Independent faction dispatches.
+        d='red_dispatch' if name=='north' else 'amber_dispatch'
+        return name in self.last_queries[d]
+    def _patrol(self,a):
+        path=PATROLS[a];i=self.patrol_index[a]
+        if self.positions[a]==path[i]:i=(i+1)%len(path);self.patrol_index[a]=i
+        self.positions[a]=next_step(self.positions[a],path[i])
+    def _advance(self,action):
+        if self.status!='playing':return False
+        if action in DIRECTIONS:
+            dx,dy=DIRECTIONS[action];q=(self.player[0]+dx,self.player[1]+dy)
+            if not open_tile(q):return False
+            for name,p in EXITS.items():
+                if q==p and (len(self.collected)!=len(OBJECTIVES) or self.gate_locked(name)):return False
+            self.player=q
+        elif action=='jam':
+            if not any(adjacent(self.player,p) for p in RELAYS) or not self.jams_left or self.jam:return False
+            self.jam=5;self.jams_left-=1
+        elif action.startswith('decoy_'):
+            d=action[6:]
+            if d not in GOALS or not any(adjacent(self.player,p) for p in DECOYS) or not self.decoys_left:return False
+            self.decoys_left-=1
+        elif action!='wait':return False
+        self.turn+=1
+        if self.player in (self.positions[a] for a in GUARDS):
+            self.status='caught';self._event('end','player','Courier encountered a guard');return True
+        if self.player in EXITS.values():
+            self.status='escaped';self._event('end','player','Both seals extracted');return True
+        for name,p in OBJECTIVES.items():
+            if self.player==p and name not in self.collected:
+                self.collected.append(name);self._event('objective','player','Recovered seal '+name)
+        if action.startswith('decoy_'):
+            near=min(range(len(DECOYS)),key=lambda i:abs(self.player[0]-DECOYS[i][0])+abs(self.player[1]-DECOYS[i][1]))
+            self._observe(SENSORS[near],action[6:],'decoy creates false clue')
+        # Sensors patrol on alternating turns. Sight is sampled at actual positions.
+        if self.turn%2==0:
+            for a in SENSORS:self._patrol(a)
+        visible={a:sees(self.positions[a],self.player) for a in (*SENSORS,*GUARDS)}
+        for a,yes in visible.items():
+            if yes:self._observe(a,sector(self.player),a+' direct sight')
+        self._deliver();self._schedule();self._refresh()
+        for a in GUARDS:
+            dirs=self.last_queries[a]
+            if visible[a]:
+                self.policies[a]='pursue visible courier'
+                self.positions[a]=next_step(self.positions[a],self.player)
+            elif dirs:
+                # Rotate through conflicting claims rather than freezing in one place.
+                chosen=dirs[(self.turn//3+GUARDS.index(a))%len(dirs)]
+                self.policies[a]=('investigate ' if len(dirs)>1 else 'search ')+chosen
+                self.positions[a]=next_step(self.positions[a],GOALS[chosen])
+                if self.positions[a]==GOALS[chosen] and self.turn%2==0:self._patrol(a)
+            else:
+                self.policies[a]='patrol';self._patrol(a)
+        if self.player in (self.positions[a] for a in GUARDS):
+            self.status='caught';self._event('end','player','Guard intercepted courier')
+        elif self.turn>=MAX_TURNS:
+            self.status='timeout';self._event('end','player','Extraction window closed')
+        return True
+    def step(self,action):
+        before=len(self.timings);t=perf_counter_ns()
+        accepted=self._advance(action)
+        if accepted:self.actions.append(action)
+        self.last_step_ns=perf_counter_ns()-t;self.last_op_ns=sum(x[1] for x in self.timings[before:])
+        return accepted
+    def _host(self):
+        return {k:v for k,v in self.__dict__.items() if k not in ('backend','backend_name','saved','timings','save_metrics','last_step_ns','last_op_ns')}
+    def save(self):
+        t=perf_counter_ns();raw=self.backend.dump();elapsed=perf_counter_ns()-t
+        self.saved=(deepcopy(self._host()),raw)
+        self.save_metrics={'save_ms':elapsed/1e6,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+    def load(self):
+        if self.saved is None:return False
+        h,raw=self.saved;t=perf_counter_ns();fresh=BACKENDS[self.backend_name]();fresh.restore(raw)
+        elapsed=perf_counter_ns()-t;assert fresh.dump()==raw;self.backend=fresh
+        for k,v in deepcopy(h).items():setattr(self,k,v)
+        self.save_metrics=dict(self.save_metrics,restore_ms=elapsed/1e6)
+        return True
+    def snapshot(self):
+        histories={}
+        for a in ACTORS:
+            rows=[]
+            for rec in self.backend.history(a):
+                rid=rec['id']
+                rows.append(dict(label=self.labels[rid],details=rec['details'],current=rec['current_details'],
+                                 fresh=self.turn-self.origin_turn[rid]<=9,speaker=rec['source_actor'],
+                                 source=self.labels[rec['source_record']] if rec['source_record'] else None))
+            histories[a]=dict(directions=self.last_queries[a],action=self.policies.get(a,'relay' if a in SENSORS else 'monitor' if a in DISPATCHERS else 'patrol'),history=rows)
+        return dict(player=self.player,positions=self.positions.copy(),turn=self.turn,jam=self.jam,jams_left=self.jams_left,
+                    decoys_left=self.decoys_left,status=self.status,gates={n:self.gate_locked(n) for n in EXITS},collected=self.collected[:],
+                    actors=histories,events=deepcopy(self.events),records=self.record_count,
+                    pending=[(due,channel,speaker,listener,self.labels[rid],d) for due,channel,speaker,listener,rid,d in self.pending],
+                    observations={a:(self.labels[rid],d) for a,(rid,d) in self.observations.items()},
+                    deliveries={k:(self.labels[src],self.labels[rid],d) for k,(src,rid,d) in self.deliveries.items()},
+                    origin_turn={self.labels[rid]:t for rid,t in self.origin_turn.items()},actions=self.actions[:],
+                    scheduled={k:self.labels[v] for k,v in self.scheduled.items()},
+                    patrol_index=self.patrol_index.copy())
+    def presentation(self):
+        s=self.snapshot()
+        s.update(backend=self.backend_name,map=MAP,points=dict(relays=RELAYS,decoys=DECOYS,exits=EXITS,objectives=OBJECTIVES),max_turns=MAX_TURNS,
+                 digest=digest(s),can_jam=any(adjacent(self.player,p) for p in RELAYS) and self.jams_left>0 and not self.jam,
+                 can_decoy=any(adjacent(self.player,p) for p in DECOYS) and self.decoys_left>0,
+                 can_load=self.saved is not None,last_step_ms=getattr(self,'last_step_ns',0)/1e6,
+                 last_knowledge_ms=getattr(self,'last_op_ns',0)/1e6,
+                 operations=len(self.timings),save_metrics=self.save_metrics)
+        return s

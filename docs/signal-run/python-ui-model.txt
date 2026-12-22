@@ -1,0 +1,49 @@
+"""Read-only gameplay explanations. No changes to state, parity digest or host rules."""
+from game import GUARDS, SENSORS, EXITS, RELAYS, DECOYS, OBJECTIVES, DIRECTIONS, adjacent, open_tile, sees
+
+def decorate(s):
+    player=tuple(s['player']);playing=s['status']=='playing'
+    # Current geometry, not the previous turn's sight sample.
+    sight={}
+    for actor in (*GUARDS,*SENSORS):
+        pos=tuple(s['positions'][actor])
+        cells=[]
+        for dx,dy in DIRECTIONS.values():
+            for i in range(1,5):
+                q=(pos[0]+dx*i,pos[1]+dy*i)
+                if not open_tile(q):break
+                assert sees(pos,q)
+                cells.append(q)
+        sight[actor]=cells
+    seeing=[a for a in sight if sees(tuple(s['positions'][a]),player)]
+    gates={}
+    for name in EXITS:
+        dispatcher='red_dispatch' if name=='north' else 'amber_dispatch'
+        reasons=[]
+        missing=[n for n in OBJECTIVES if n not in s['collected']]
+        if missing:reasons.append('Need seal '+', '.join(missing))
+        if s['gates'][name]:reasons.append(dispatcher.replace('_',' ').title()+' has fresh '+name+' reports')
+        gates[name]={'open':not reasons,'reasons':reasons,'dispatcher':dispatcher}
+    tools={}
+    for key,points,charges,available in [('jam',RELAYS,s['jams_left'],s['can_jam']),('decoy',DECOYS,s['decoys_left'],s['can_decoy'])]:
+        near=[i for i,p in enumerate(points) if adjacent(player,p)]
+        if not playing:reason='Run ended'
+        elif not charges:reason='No charges remaining'
+        elif key=='jam' and s['jam']:reason='Radio jam active'
+        elif not near:reason='Move onto or beside '+('J' if key=='jam' else 'D')
+        else:reason='Ready'
+        tools[key]={'enabled':playing and available,'reason':reason,'near':near,'charges':charges}
+    moves={}
+    for name,(dx,dy) in DIRECTIONS.items():
+        q=(player[0]+dx,player[1]+dy);gate=next((n for n,p in EXITS.items() if p==q),None)
+        reason='Run ended' if not playing else 'Wall' if not open_tile(q) else '; '.join(gates[gate]['reasons']) if gate and not gates[gate]['open'] else ''
+        moves[name]={'enabled':not reason,'reason':reason}
+    messages=[]
+    for due,channel,speaker,listener,label,direction in s['pending']:
+        origin=s['origin_turn'][label]
+        # Link schedule is two turns except Amber scout -> guard/rover (three).
+        delay=3 if speaker=='amber_scout' else 2
+        messages.append(dict(due=due,speaker=speaker,listener=listener,direction=direction,
+                             age=s['turn']-origin,remaining=max(0,due-s['turn']),
+                             progress=min(1,max(0,1-(due-s['turn'])/delay)),paused=bool(s['jam'])))
+    return {**s,'ui':dict(sight=sight,seeing=seeing,gates=gates,tools=tools,moves=moves,messages=messages)}
