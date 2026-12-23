@@ -1,0 +1,127 @@
+{
+  "baseline": 402,
+  "clean_worktree": true,
+  "closure_tests": 1,
+  "commands_each": 193,
+  "commit": false,
+  "coverage": {
+    "adapters2b.py:module": {
+      "branches": [
+        2,
+        2
+      ],
+      "lines": [
+        23,
+        23
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_knowledge_combined/_core.py:_copy_map": {
+      "branches": [
+        6,
+        6
+      ],
+      "lines": [
+        10,
+        10
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_knowledge_combined/_core.py:report": {
+      "branches": [
+        18,
+        18
+      ],
+      "lines": [
+        37,
+        37
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_knowledge_combined/_core.py:view": {
+      "branches": [
+        14,
+        14
+      ],
+      "lines": [
+        30,
+        30
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_knowledge_combined/api.py:_bounded": {
+      "branches": [
+        14,
+        14
+      ],
+      "lines": [
+        18,
+        18
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_knowledge_combined/api.py:_corrections": {
+      "branches": [
+        2,
+        2
+      ],
+      "lines": [
+        4,
+        4
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_knowledge_combined/api.py:_identifier": {
+      "branches": [
+        4,
+        4
+      ],
+      "lines": [
+        5,
+        5
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_knowledge_combined/api.py:_string_bytes": {
+      "branches": [
+        2,
+        2
+      ],
+      "lines": [
+        4,
+        4
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    }
+  },
+  "distribution_authorized": false,
+  "game_unchanged": true,
+  "head": "423c096b07f993f2d03b73b361a0834cb1480bf6",
+  "measurements_rerun": false,
+  "memory_passes": 20,
+  "native_replays": 4,
+  "native_selected": true,
+  "new_tests": 6,
+  "original_tests": 5,
+  "previous_status": "STAGE2B_EVIDENCE_RETAINED_COVERAGE_PENDING",
+  "prior_evidence_manifest_sha256": "ecbee0e6ddf872f7ef267ad6287f45939a7e54f23cabc048c4dd21f274526d27",
+  "prior_manifest": 23,
+  "production_promotion": false,
+  "production_unchanged": true,
+  "profile_runs": 4,
+  "push": false,
+  "remote_verified": true,
+  "retained_telemetry_sha256": "7c7e6387ac86d18b6e49661cd5ac328189ced494c08cc54fff38eb330f6d9715",
+  "scale_runs": 100,
+  "stage_runs": 50,
+  "status": "STAGE2B_BOUNDED_EVIDENCE_VERIFIED",
+  "winner": null
+}

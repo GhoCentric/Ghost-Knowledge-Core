@@ -1,0 +1,38 @@
+{
+  "delay_jam_decoy": {
+    "commands": 28,
+    "final_digest": "e3f0e8c886fa5fb4b056dcd05a9cb53d8278060fe37d8a4d797f017e21c4bd6f",
+    "status": "caught",
+    "trace_sha256": "e1926403e19c029a7df6a30d515f112558baed77afcb088ba831e65d499efd76"
+  },
+  "east_extraction": {
+    "commands": 36,
+    "final_digest": "00a3f5cbd03cc8a9eb787dedd9446f0f2d86f1e3298d46b2bd894599bd996549",
+    "status": "escaped",
+    "trace_sha256": "2484589aa091850a56a38f7323d1eee06cceedd35b635760b6acd809dca5f535"
+  },
+  "invalid_and_idle": {
+    "commands": 43,
+    "final_digest": "db1e6e5f32bf844631aed633276c9b087d7a83e4c6a9457743b448406872cb2e",
+    "status": "caught",
+    "trace_sha256": "eff45f44be9f6ec51bd5b849a18eb90175e9e5408a9993f9d0d3bae20850ea28"
+  },
+  "naive_path": {
+    "commands": 33,
+    "final_digest": "903c31c59edf54b740f1a339f51aacfd4b7836bc00c498fc6f33fa2a47a16d58",
+    "status": "caught",
+    "trace_sha256": "57e48b48901415611ccb71e0e7d8f73c44acc4cf52aae4854fae16d684a0db24"
+  },
+  "north_extraction": {
+    "commands": 42,
+    "final_digest": "2479d566161c46bba0e7357ebbaabfd6d04521048629bce2313eccbb7300871b",
+    "status": "escaped",
+    "trace_sha256": "fa110efec294d7a5340d47ddf14ed72ac9800bccb161bdd00576a88de435d732"
+  },
+  "pending_restore": {
+    "commands": 11,
+    "final_digest": "3e00101cfd08ec95f8b97e72999575bcf838ef5c08658b1e8f9a5907d5af36ef",
+    "status": "playing",
+    "trace_sha256": "daca703456a2d7eb873c5c1c4226d019fc83295985194e2486f0a89098f0905a"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "attribution_runs": 16,
+  "baseline": 402,
+  "candidate_native_traces": 6,
+  "clean_worktree": true,
+  "commands_each": 193,
+  "commit": false,
+  "coverage": {
+    "ghost_knowledge_native/_core.py": {
+      "branches": [
+        14,
+        14
+      ],
+      "lines": [
+        30,
+        30
+      ],
+      "missing_branches": [],
+      "missing_lines": [],
+      "scope": "view"
+    },
+    "ghost_knowledge_native/api.py": {
+      "branches": [
+        2,
+        2
+      ],
+      "lines": [
+        5,
+        5
+      ],
+      "missing_branches": [],
+      "missing_lines": [],
+      "scope": "view"
+    },
+    "indexed.py": {
+      "branches": [
+        0,
+        0
+      ],
+      "lines": [
+        20,
+        20
+      ],
+      "missing_branches": [],
+      "missing_lines": [],
+      "scope": "module"
+    },
+    "native_adapter.py": {
+      "branches": [
+        2,
+        2
+      ],
+      "lines": [
+        12,
+        12
+      ],
+      "missing_branches": [],
+      "missing_lines": [],
+      "scope": "module"
+    }
+  },
+  "distribution_authorized": false,
+  "game_unchanged": true,
+  "head": "423c096b07f993f2d03b73b361a0834cb1480bf6",
+  "memory_passes": 16,
+  "original_native_traces": 6,
+  "prior_manifest_verified": 21,
+  "production_promotion": false,
+  "production_unchanged": true,
+  "push": false,
+  "remote_verified": true,
+  "scale_runs": 64,
+  "stage2a_tests": 6,
+  "stage_runs": 64,
+  "status": "STAGE2A_BOUNDED_EVIDENCE_VERIFIED",
+  "winner": null
+}

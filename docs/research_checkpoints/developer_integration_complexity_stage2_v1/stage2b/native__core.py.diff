@@ -1,0 +1,20 @@
+--- original/_core.py
++++ candidate/_core.py
+@@ -661,12 +661,17 @@
+         include_provenance: bool = True,
+         current_only: bool = False,
+         include_status: bool = False,
++        fact_id: Optional[str] = None,
+     ) -> ActorView:
+         self._require_id(actor, "actor")
++        if fact_id is not None:
++            self._require_id(fact_id, "fact_id")
+         superseded_by, field_superseded_by = self._actor_supersession_indexes(actor)
+         items: list[dict[str, Any]] = []
+         for record_id in self._actor_records.get(actor, []):
+             record = self._records[record_id]
++            if fact_id is not None and record["fact_ref"] != fact_id:
++                continue
+             replacement_id = superseded_by.get(record_id)
+             field_replacements = field_superseded_by.get(record_id, {})
+             equivalent_to = record.get("equivalent_to")

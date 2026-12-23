@@ -1,0 +1,48 @@
+--- native/api.py
++++ combined/api.py
+@@ -21,7 +21,7 @@
+ 
+ def _string_bytes(value):
+     # ASCII printable except JSON escape characters has exactly two quote bytes.
+-    if value.isascii() and value.isprintable() and chr(34) not in value and chr(92) not in value:
++    if value.isascii() and value.isprintable() and '"' not in value and "\\" not in value:
+         return len(value)+2
+     return len(_encode(value))
+ 
+@@ -52,6 +52,22 @@
+         raise KnowledgeError('only plain JSON values are supported')
+ 
+ def _bounded(value, limit):
++    # Exact compact JSON bytes for flat plain string maps. All other shapes
++    # retain the original depth, node, type and encoder checks.
++    if type(value) is dict and len(value) <= 255 and all(type(k) is str and type(v) is str for k,v in value.items()):
++        size = 2
++        for k,v in value.items():
++            if len(k) > limit or len(v) > limit:
++                raise KnowledgeError('JSON string budget exceeded')
++            kb, vb = _string_bytes(k), _string_bytes(v)
++            if kb > limit or vb > limit:
++                raise KnowledgeError('JSON string budget exceeded')
++            size += kb + vb + 2
++        if value:
++            size -= 1
++        if size > limit:
++            raise KnowledgeError('JSON byte budget exceeded')
++        return
+     _check(value, MAX_DEPTH, [0], 512, limit)
+     if type(value) is not str and len(_encode(value)) > limit:
+         raise KnowledgeError('JSON byte budget exceeded')
+@@ -59,9 +75,12 @@
+ def _identifier(value):
+     if type(value) is not str or not value.strip():
+         raise KnowledgeError('identifier must be a nonempty plain string')
+-    _bounded(value, MAX_ID_BYTES)
++    if len(value) > MAX_ID_BYTES or _string_bytes(value) > MAX_ID_BYTES:
++        raise KnowledgeError('JSON string budget exceeded')
+ 
+ def _corrections(whole, fields):
++    if whole is None and (fields is None or (type(fields) is dict and not fields)):
++        return
+     _bounded([whole, fields], MAX_CORRECTION_BYTES)
+ 
+ def _unique(pairs):

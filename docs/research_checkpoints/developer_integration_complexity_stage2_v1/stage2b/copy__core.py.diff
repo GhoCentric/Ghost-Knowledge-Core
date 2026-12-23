@@ -1,0 +1,41 @@
+--- native/_core.py
++++ copy/_core.py
+@@ -249,6 +249,8 @@
+         return {}
+     if not isinstance(value, Mapping):
+         raise KnowledgeError("details must be a mapping")
++    if type(value) is dict and all(type(k) is str and type(v) is str for k,v in value.items()):
++        return value.copy()
+     copied = deepcopy(dict(value))
+     _require_json_value(copied, "details")
+     return copied
+@@ -601,7 +603,8 @@
+ 
+         source = self._records[source_id]
+         source_details = source["details"]
+-        payload = deepcopy(source_details) if details is None else _copy_map(details)
++        payload = (source_details.copy() if all(type(v) is str for v in source_details.values())
++                   else deepcopy(source_details)) if details is None else _copy_map(details)
+         if not payload:
+             raise KnowledgeError("report details cannot be empty")
+         if not _is_subset(payload, source_details):
+@@ -678,7 +681,7 @@
+             if current_only and (replacement_id is not None or equivalent_to is not None):
+                 continue
+             current_details = {
+-                key: deepcopy(value)
++                key: value if type(value) is str else deepcopy(value)
+                 for key, value in record["details"].items()
+                 if key not in field_replacements
+             } if current_only or include_status else {}
+@@ -687,7 +690,9 @@
+             item: dict[str, Any] = {
+                 "id": record_id,
+                 "kind": record["kind"],
+-                "details": current_details if current_only else deepcopy(record["details"]),
++                "details": current_details if current_only else (
++                    record["details"].copy() if all(type(v) is str for v in record["details"].values())
++                    else deepcopy(record["details"])),
+             }
+             if include_status:
+                 item["current"] = replacement_id is None and equivalent_to is None and bool(current_details)

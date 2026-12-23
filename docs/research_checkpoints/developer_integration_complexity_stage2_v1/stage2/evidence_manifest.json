@@ -1,0 +1,23 @@
+{
+  "baseline.xml": "88e8519172eff132a32a226e6b706f7b52a40ab58e082d5ad23055edec4e8798",
+  "baseline_original.xml": "582b34f59c5e1537e5419750bff77acd7f9ad6d3b6400a0814b301fc1d0a2eb1",
+  "doc_contract_repair.json": "e631a13c6f6bb1cb695dcb320c4ca40df2bfcfba27400b97a584005b3234b2f6",
+  "isolated_doc_contract.patch": "e2944f954e4dc38f6d2b781fc32d3143adb14615716dc2f67060b687c47d11c6",
+  "native_replay.json": "809703bdf6d02727a38d71ecdee2e6f806be6836528fb6d75b62c02ffa9986a2",
+  "pre_stage2.tar.gz": "465de6b3c38a5ad907cf170b2b090f249f0bab7f34978dadc5d76aa6de7b9988",
+  "run.log": "bf93e48607abd54af7fe55549b305232d0abe8a2c6187885cf1cfb0134e6d0c6",
+  "sources/PROTOCOL_STAGE2.md": "626c98541ebacf38ca09de3885678e731c93ab5bcc409ec784ad33e2cc42edae",
+  "sources/checkpoint.py": "cab539ed3bfb6635bc02eec609544841dec4b2236c144b7d3dda51828cd46088",
+  "sources/conventional_stage2.py": "daecf5539764bce0e34544dbe8fde9a1a504d91f3874eebb82b974c87f699c26",
+  "sources/finalize_stage2.py": "8bc424c5bc1b34bbecb8d208ad49f95021431b70ae78e70d043f60387edbb8bf",
+  "sources/ghost_stage2.py": "c775aa83e20a42cf48880be93b4fd968a2e995d96217406f13c7c5ae39d7787f",
+  "sources/policy_stage2.py": "e633494a72fb319e7b44ef9cd423f8e54aa16a27630be539ba76593a20734dc2",
+  "sources/scope_commit.py": "a200c2a38daff2c75eb5a1fea05305c1f5f3daf207e55cd4c0ae2e67c7361013",
+  "sources/stage2_corpus.py": "d7cf55c15db289ec215ee8d6be6dadb19d52dcd79104f8ecef9ff3e32b51aa04",
+  "sources/stage2_run.py": "fba27ed3f8519c7df5e113b4a2f95350a997f193c827fa083364838f76859cfe",
+  "sources/test_stage2.py": "016bbc63bc2c422efb0d39bb2da70b1993dc84e8569d276194573eac5e262277",
+  "stage2_coverage.json": "32561a6d40344ec9f93a40ce040f966b205695e1cfce264049ff9ba0fc4a389e",
+  "stage2_qualification.json": "997f2882d75d2a61cb6795d01fc76c57c76270a46e5dfee772fb395de8163c1a",
+  "stage2_result.json": "0202c50ade5153f0adbc413e6bf3e97c110bea59c23eb10e51616115c5fcdc5c",
+  "tracked_before.json": "b349bc43228ae8df603c7612705a3caee4162e9555ff71dfa429f2e7d1067063"
+}

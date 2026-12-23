@@ -1,0 +1,970 @@
+{
+  "distributed_512": [
+    {
+      "calls": 72717,
+      "cumulative_seconds": 0.139087334,
+      "file": "api.py",
+      "function": "_check",
+      "line": 28,
+      "self_seconds": 0.056561279000000006
+    },
+    {
+      "calls": 48518,
+      "cumulative_seconds": 0.07458173,
+      "file": "api.py",
+      "function": "_string_bytes",
+      "line": 22,
+      "self_seconds": 0.044186823
+    },
+    {
+      "calls": 44743,
+      "cumulative_seconds": 0.08894280900000001,
+      "file": "copy.py",
+      "function": "deepcopy",
+      "line": 119,
+      "self_seconds": 0.041644921
+    },
+    {
+      "calls": 6196,
+      "cumulative_seconds": 0.022038582,
+      "file": "encoder.py",
+      "function": "iterencode",
+      "line": 207,
+      "self_seconds": 0.022038582
+    },
+    {
+      "calls": 117921,
+      "cumulative_seconds": 0.019272421,
+      "file": "~",
+      "function": "<method 'get' of 'dict' objects>",
+      "line": 0,
+      "self_seconds": 0.019272421
+    },
+    {
+      "calls": 6179,
+      "cumulative_seconds": 0.084511449,
+      "file": "copy.py",
+      "function": "_deepcopy_dict",
+      "line": 218,
+      "self_seconds": 0.014240537000000001
+    },
+    {
+      "calls": 120680,
+      "cumulative_seconds": 0.013581211000000001,
+      "file": "~",
+      "function": "<built-in method builtins.len>",
+      "line": 0,
+      "self_seconds": 0.013581211000000001
+    },
+    {
+      "calls": 67579,
+      "cumulative_seconds": 0.027658874000000003,
+      "file": "~",
+      "function": "<built-in method builtins.isinstance>",
+      "line": 0,
+      "self_seconds": 0.011574636000000001
+    },
+    {
+      "calls": 97036,
+      "cumulative_seconds": 0.010074202,
+      "file": "~",
+      "function": "<built-in method builtins.chr>",
+      "line": 0,
+      "self_seconds": 0.010074202
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.033448281,
+      "file": "_core.py",
+      "function": "_validate_restored_state",
+      "line": 783,
+      "self_seconds": 0.009795844000000001
+    },
+    {
+      "calls": 16128,
+      "cumulative_seconds": 0.10804540000000001,
+      "file": "api.py",
+      "function": "_bounded",
+      "line": 54,
+      "self_seconds": 0.009346012
+    },
+    {
+      "calls": 6196,
+      "cumulative_seconds": 0.042145427,
+      "file": "__init__.py",
+      "function": "dumps",
+      "line": 185,
+      "self_seconds": 0.008103577
+    },
+    {
+      "calls": 48518,
+      "cumulative_seconds": 0.00804433,
+      "file": "~",
+      "function": "<method 'isprintable' of 'str' objects>",
+      "line": 0,
+      "self_seconds": 0.00804433
+    },
+    {
+      "calls": 63760,
+      "cumulative_seconds": 0.007771874000000001,
+      "file": "~",
+      "function": "<built-in method builtins.id>",
+      "line": 0,
+      "self_seconds": 0.007771874000000001
+    },
+    {
+      "calls": 48518,
+      "cumulative_seconds": 0.007340346,
+      "file": "~",
+      "function": "<method 'isascii' of 'str' objects>",
+      "line": 0,
+      "self_seconds": 0.007340346
+    },
+    {
+      "calls": 6196,
+      "cumulative_seconds": 0.032414622000000004,
+      "file": "encoder.py",
+      "function": "encode",
+      "line": 185,
+      "self_seconds": 0.006943268000000001
+    },
+    {
+      "calls": 30913,
+      "cumulative_seconds": 0.006034253000000001,
+      "file": "~",
+      "function": "<method 'items' of 'dict' objects>",
+      "line": 0,
+      "self_seconds": 0.006034253000000001
+    },
+    {
+      "calls": 9936,
+      "cumulative_seconds": 0.035851263,
+      "file": "api.py",
+      "function": "_identifier",
+      "line": 59,
+      "self_seconds": 0.005742374000000001
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.14837144500000002,
+      "file": "api.py",
+      "function": "_state_bounds",
+      "line": 92,
+      "self_seconds": 0.00524364
+    },
+    {
+      "calls": 9252,
+      "cumulative_seconds": 0.015379650000000002,
+      "file": "typing.py",
+      "function": "__subclasscheck__",
+      "line": 1680,
+      "self_seconds": 0.0048855420000000005
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.006894102,
+      "file": "decoder.py",
+      "function": "raw_decode",
+      "line": 351,
+      "self_seconds": 0.004773285
+    },
+    {
+      "calls": 8739,
+      "cumulative_seconds": 0.006827222000000001,
+      "file": "copy.py",
+      "function": "_keep_alive",
+      "line": 232,
+      "self_seconds": 0.004518441000000001
+    },
+    {
+      "calls": 6195,
+      "cumulative_seconds": 0.048346203000000004,
+      "file": "api.py",
+      "function": "_encode",
+      "line": 19,
+      "self_seconds": 0.004448257000000001
+    },
+    {
+      "calls": 7232,
+      "cumulative_seconds": 0.005065002000000001,
+      "file": "_core.py",
+      "function": "_require_json_value",
+      "line": 226,
+      "self_seconds": 0.004426991
+    },
+    {
+      "calls": 25040,
+      "cumulative_seconds": 0.004249255,
+      "file": "~",
+      "function": "<method 'strip' of 'str' objects>",
+      "line": 0,
+      "self_seconds": 0.004249255
+    },
+    {
+      "calls": 8752,
+      "cumulative_seconds": 0.006065664,
+      "file": "_core.py",
+      "function": "identifier",
+      "line": 48,
+      "self_seconds": 0.00392683
+    },
+    {
+      "calls": 1536,
+      "cumulative_seconds": 0.010577217,
+      "file": "_core.py",
+      "function": "record_shape",
+      "line": 56,
+      "self_seconds": 0.0037990980000000003
+    },
+    {
+      "calls": 9252,
+      "cumulative_seconds": 0.007940282,
+      "file": "~",
+      "function": "<built-in method builtins.issubclass>",
+      "line": 0,
+      "self_seconds": 0.0036347500000000004
+    },
+    {
+      "calls": 21089,
+      "cumulative_seconds": 0.0033487530000000003,
+      "file": "~",
+      "function": "<method 'append' of 'list' objects>",
+      "line": 0,
+      "self_seconds": 0.0033487530000000003
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.007993672,
+      "file": "_core.py",
+      "function": "edges",
+      "line": 108,
+      "self_seconds": 0.003318647
+    }
+  ],
+  "hub_512": [
+    {
+      "calls": 72720,
+      "cumulative_seconds": 0.139801221,
+      "file": "api.py",
+      "function": "_check",
+      "line": 28,
+      "self_seconds": 0.056921464000000005
+    },
+    {
+      "calls": 48520,
+      "cumulative_seconds": 0.074909921,
+      "file": "api.py",
+      "function": "_string_bytes",
+      "line": 22,
+      "self_seconds": 0.044446490000000005
+    },
+    {
+      "calls": 44967,
+      "cumulative_seconds": 0.088567114,
+      "file": "copy.py",
+      "function": "deepcopy",
+      "line": 119,
+      "self_seconds": 0.041183170000000005
+    },
+    {
+      "calls": 6196,
+      "cumulative_seconds": 0.021733496,
+      "file": "encoder.py",
+      "function": "iterencode",
+      "line": 207,
+      "self_seconds": 0.021733496
+    },
+    {
+      "calls": 124879,
+      "cumulative_seconds": 0.020285008,
+      "file": "~",
+      "function": "<method 'get' of 'dict' objects>",
+      "line": 0,
+      "self_seconds": 0.020285008
+    },
+    {
+      "calls": 6179,
+      "cumulative_seconds": 0.084078491,
+      "file": "copy.py",
+      "function": "_deepcopy_dict",
+      "line": 218,
+      "self_seconds": 0.014092701000000001
+    },
+    {
+      "calls": 120175,
+      "cumulative_seconds": 0.013566934000000001,
+      "file": "~",
+      "function": "<built-in method builtins.len>",
+      "line": 0,
+      "self_seconds": 0.013566934000000001
+    },
+    {
+      "calls": 512,
+      "cumulative_seconds": 0.011763965000000001,
+      "file": "_core.py",
+      "function": "_find_exact_delivery",
+      "line": 386,
+      "self_seconds": 0.011668304000000001
+    },
+    {
+      "calls": 67583,
+      "cumulative_seconds": 0.027184091,
+      "file": "~",
+      "function": "<built-in method builtins.isinstance>",
+      "line": 0,
+      "self_seconds": 0.011399073000000001
+    },
+    {
+      "calls": 97040,
+      "cumulative_seconds": 0.010160190000000001,
+      "file": "~",
+      "function": "<built-in method builtins.chr>",
+      "line": 0,
+      "self_seconds": 0.010160190000000001
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.033601836,
+      "file": "_core.py",
+      "function": "_validate_restored_state",
+      "line": 783,
+      "self_seconds": 0.00985895
+    },
+    {
+      "calls": 16129,
+      "cumulative_seconds": 0.10628638,
+      "file": "api.py",
+      "function": "_bounded",
+      "line": 54,
+      "self_seconds": 0.009278218000000001
+    },
+    {
+      "calls": 48520,
+      "cumulative_seconds": 0.008123319,
+      "file": "~",
+      "function": "<method 'isprintable' of 'str' objects>",
+      "line": 0,
+      "self_seconds": 0.008123319
+    },
+    {
+      "calls": 63986,
+      "cumulative_seconds": 0.007975774,
+      "file": "~",
+      "function": "<built-in method builtins.id>",
+      "line": 0,
+      "self_seconds": 0.007975774
+    },
+    {
+      "calls": 6196,
+      "cumulative_seconds": 0.041284605,
+      "file": "__init__.py",
+      "function": "dumps",
+      "line": 185,
+      "self_seconds": 0.007950494
+    },
+    {
+      "calls": 48520,
+      "cumulative_seconds": 0.007228513000000001,
+      "file": "~",
+      "function": "<method 'isascii' of 'str' objects>",
+      "line": 0,
+      "self_seconds": 0.007228513000000001
+    },
+    {
+      "calls": 6196,
+      "cumulative_seconds": 0.031755102,
+      "file": "encoder.py",
+      "function": "encode",
+      "line": 185,
+      "self_seconds": 0.006681637000000001
+    },
+    {
+      "calls": 34680,
+      "cumulative_seconds": 0.006519186000000001,
+      "file": "~",
+      "function": "<method 'items' of 'dict' objects>",
+      "line": 0,
+      "self_seconds": 0.006519186000000001
+    },
+    {
+      "calls": 9937,
+      "cumulative_seconds": 0.035649768000000005,
+      "file": "api.py",
+      "function": "_identifier",
+      "line": 59,
+      "self_seconds": 0.0057139700000000005
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.149830665,
+      "file": "api.py",
+      "function": "_state_bounds",
+      "line": 92,
+      "self_seconds": 0.005241496
+    },
+    {
+      "calls": 9252,
+      "cumulative_seconds": 0.015135702000000001,
+      "file": "typing.py",
+      "function": "__subclasscheck__",
+      "line": 1680,
+      "self_seconds": 0.004804883
+    },
+    {
+      "calls": 8740,
+      "cumulative_seconds": 0.006705689000000001,
+      "file": "copy.py",
+      "function": "_keep_alive",
+      "line": 232,
+      "self_seconds": 0.004408909
+    },
+    {
+      "calls": 7232,
+      "cumulative_seconds": 0.005018868,
+      "file": "_core.py",
+      "function": "_require_json_value",
+      "line": 226,
+      "self_seconds": 0.004389825
+    },
+    {
+      "calls": 6195,
+      "cumulative_seconds": 0.047265869,
+      "file": "api.py",
+      "function": "_encode",
+      "line": 19,
+      "self_seconds": 0.004385190000000001
+    },
+    {
+      "calls": 25043,
+      "cumulative_seconds": 0.004162804,
+      "file": "~",
+      "function": "<method 'strip' of 'str' objects>",
+      "line": 0,
+      "self_seconds": 0.004162804
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.006055078,
+      "file": "decoder.py",
+      "function": "raw_decode",
+      "line": 351,
+      "self_seconds": 0.0041162080000000005
+    },
+    {
+      "calls": 8753,
+      "cumulative_seconds": 0.0060864180000000006,
+      "file": "_core.py",
+      "function": "identifier",
+      "line": 48,
+      "self_seconds": 0.003923877
+    },
+    {
+      "calls": 544,
+      "cumulative_seconds": 0.006041568000000001,
+      "file": "_core.py",
+      "function": "_actor_supersession_indexes",
+      "line": 408,
+      "self_seconds": 0.0038021390000000004
+    },
+    {
+      "calls": 1536,
+      "cumulative_seconds": 0.010577522,
+      "file": "_core.py",
+      "function": "record_shape",
+      "line": 56,
+      "self_seconds": 0.003761569
+    },
+    {
+      "calls": 9252,
+      "cumulative_seconds": 0.007781556,
+      "file": "~",
+      "function": "<built-in method builtins.issubclass>",
+      "line": 0,
+      "self_seconds": 0.003536402
+    }
+  ],
+  "stage_dynamic": [
+    {
+      "calls": 737,
+      "cumulative_seconds": 0.006494767,
+      "file": "_core.py",
+      "function": "view",
+      "line": 657,
+      "self_seconds": 0.0021093170000000003
+    },
+    {
+      "calls": 1604,
+      "cumulative_seconds": 0.0026693940000000003,
+      "file": "api.py",
+      "function": "_string_bytes",
+      "line": 22,
+      "self_seconds": 0.001575056
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.020361914000000002,
+      "file": "stage2_run.py",
+      "function": "run",
+      "line": 22,
+      "self_seconds": 0.001526725
+    },
+    {
+      "calls": 1377,
+      "cumulative_seconds": 0.0027764350000000003,
+      "file": "copy.py",
+      "function": "deepcopy",
+      "line": 119,
+      "self_seconds": 0.001318373
+    },
+    {
+      "calls": 1807,
+      "cumulative_seconds": 0.004151508,
+      "file": "api.py",
+      "function": "_check",
+      "line": 28,
+      "self_seconds": 0.0012554900000000002
+    },
+    {
+      "calls": 5666,
+      "cumulative_seconds": 0.0009771,
+      "file": "~",
+      "function": "<method 'get' of 'dict' objects>",
+      "line": 0,
+      "self_seconds": 0.0009771
+    },
+    {
+      "calls": 81,
+      "cumulative_seconds": 0.000879497,
+      "file": "encoder.py",
+      "function": "iterencode",
+      "line": 207,
+      "self_seconds": 0.000879497
+    },
+    {
+      "calls": 755,
+      "cumulative_seconds": 0.017111481,
+      "file": "stage2_run.py",
+      "function": "timed",
+      "line": 28,
+      "self_seconds": 0.000820211
+    },
+    {
+      "calls": 1280,
+      "cumulative_seconds": 0.004730324,
+      "file": "api.py",
+      "function": "_identifier",
+      "line": 59,
+      "self_seconds": 0.0007494040000000001
+    },
+    {
+      "calls": 739,
+      "cumulative_seconds": 0.001132262,
+      "file": "_core.py",
+      "function": "_actor_supersession_indexes",
+      "line": 408,
+      "self_seconds": 0.00073488
+    },
+    {
+      "calls": 1329,
+      "cumulative_seconds": 0.004324838,
+      "file": "api.py",
+      "function": "_bounded",
+      "line": 54,
+      "self_seconds": 0.000606847
+    },
+    {
+      "calls": 1240,
+      "cumulative_seconds": 0.000937387,
+      "file": "_core.py",
+      "function": "_require_id",
+      "line": 938,
+      "self_seconds": 0.000572301
+    },
+    {
+      "calls": 737,
+      "cumulative_seconds": 0.011423762,
+      "file": "api.py",
+      "function": "view",
+      "line": 167,
+      "self_seconds": 0.0005715620000000001
+    },
+    {
+      "calls": 2601,
+      "cumulative_seconds": 0.00046786200000000004,
+      "file": "~",
+      "function": "<method 'strip' of 'str' objects>",
+      "line": 0,
+      "self_seconds": 0.00046786200000000004
+    },
+    {
+      "calls": 3415,
+      "cumulative_seconds": 0.00041016500000000004,
+      "file": "~",
+      "function": "<built-in method builtins.len>",
+      "line": 0,
+      "self_seconds": 0.00041016500000000004
+    },
+    {
+      "calls": 737,
+      "cumulative_seconds": 0.000405781,
+      "file": "<string>",
+      "function": "__init__",
+      "line": 2,
+      "self_seconds": 0.000405781
+    },
+    {
+      "calls": 1969,
+      "cumulative_seconds": 0.000402323,
+      "file": "~",
+      "function": "<method 'items' of 'dict' objects>",
+      "line": 0,
+      "self_seconds": 0.000402323
+    },
+    {
+      "calls": 285,
+      "cumulative_seconds": 0.0015885880000000002,
+      "file": "copy.py",
+      "function": "_deepcopy_dict",
+      "line": 218,
+      "self_seconds": 0.000361769
+    },
+    {
+      "calls": 3208,
+      "cumulative_seconds": 0.000357998,
+      "file": "~",
+      "function": "<built-in method builtins.chr>",
+      "line": 0,
+      "self_seconds": 0.000357998
+    },
+    {
+      "calls": 2253,
+      "cumulative_seconds": 0.000297808,
+      "file": "~",
+      "function": "<built-in method builtins.id>",
+      "line": 0,
+      "self_seconds": 0.000297808
+    },
+    {
+      "calls": 1604,
+      "cumulative_seconds": 0.000295438,
+      "file": "~",
+      "function": "<method 'isprintable' of 'str' objects>",
+      "line": 0,
+      "self_seconds": 0.000295438
+    },
+    {
+      "calls": 1847,
+      "cumulative_seconds": 0.00044533800000000004,
+      "file": "~",
+      "function": "<built-in method builtins.isinstance>",
+      "line": 0,
+      "self_seconds": 0.00028564700000000004
+    },
+    {
+      "calls": 1604,
+      "cumulative_seconds": 0.00026520300000000004,
+      "file": "~",
+      "function": "<method 'isascii' of 'str' objects>",
+      "line": 0,
+      "self_seconds": 0.00026520300000000004
+    },
+    {
+      "calls": 1510,
+      "cumulative_seconds": 0.00025293,
+      "file": "~",
+      "function": "<built-in method time.perf_counter_ns>",
+      "line": 0,
+      "self_seconds": 0.00025293
+    },
+    {
+      "calls": 443,
+      "cumulative_seconds": 0.006855508000000001,
+      "file": "native_adapter.py",
+      "function": "scoped_view",
+      "line": 15,
+      "self_seconds": 0.00024843200000000004
+    },
+    {
+      "calls": 310,
+      "cumulative_seconds": 0.000307838,
+      "file": "copy.py",
+      "function": "_keep_alive",
+      "line": 232,
+      "self_seconds": 0.00022502600000000002
+    },
+    {
+      "calls": 1222,
+      "cumulative_seconds": 0.00021968100000000003,
+      "file": "~",
+      "function": "<method 'append' of 'list' objects>",
+      "line": 0,
+      "self_seconds": 0.00021968100000000003
+    },
+    {
+      "calls": 2,
+      "cumulative_seconds": 0.000416719,
+      "file": "_core.py",
+      "function": "_validate_restored_state",
+      "line": 783,
+      "self_seconds": 0.000123325
+    },
+    {
+      "calls": 81,
+      "cumulative_seconds": 0.0011809420000000001,
+      "file": "__init__.py",
+      "function": "dumps",
+      "line": 185,
+      "self_seconds": 0.000113126
+    },
+    {
+      "calls": 81,
+      "cumulative_seconds": 0.001044966,
+      "file": "encoder.py",
+      "function": "encode",
+      "line": 185,
+      "self_seconds": 0.000102193
+    }
+  ],
+  "stage_faction": [
+    {
+      "calls": 676,
+      "cumulative_seconds": 0.009018851000000001,
+      "file": "_core.py",
+      "function": "view",
+      "line": 657,
+      "self_seconds": 0.002688372
+    },
+    {
+      "calls": 1,
+      "cumulative_seconds": 0.027389179000000003,
+      "file": "stage2_run.py",
+      "function": "run",
+      "line": 22,
+      "self_seconds": 0.002077189
+    },
+    {
+      "calls": 1539,
+      "cumulative_seconds": 0.003318847,
+      "file": "api.py",
+      "function": "_string_bytes",
+      "line": 22,
+      "self_seconds": 0.001946503
+    },
+    {
+      "calls": 1710,
+      "cumulative_seconds": 0.004279393,
+      "file": "copy.py",
+      "function": "deepcopy",
+      "line": 119,
+      "self_seconds": 0.001901733
+    },
+    {
+      "calls": 1791,
+      "cumulative_seconds": 0.005163930000000001,
+      "file": "api.py",
+      "function": "_check",
+      "line": 28,
+      "self_seconds": 0.001556569
+    },
+    {
+      "calls": 7106,
+      "cumulative_seconds": 0.0014375500000000001,
+      "file": "~",
+      "function": "<method 'get' of 'dict' objects>",
+      "line": 0,
+      "self_seconds": 0.0014375500000000001
+    },
+    {
+      "calls": 97,
+      "cumulative_seconds": 0.0012939470000000002,
+      "file": "encoder.py",
+      "function": "iterencode",
+      "line": 207,
+      "self_seconds": 0.0012939470000000002
+    },
+    {
+      "calls": 683,
+      "cumulative_seconds": 0.0016495350000000002,
+      "file": "_core.py",
+      "function": "_actor_supersession_indexes",
+      "line": 408,
+      "self_seconds": 0.001054099
+    },
+    {
+      "calls": 707,
+      "cumulative_seconds": 0.022460931,
+      "file": "stage2_run.py",
+      "function": "timed",
+      "line": 28,
+      "self_seconds": 0.0010271030000000001
+    },
+    {
+      "calls": 1143,
+      "cumulative_seconds": 0.005724832,
+      "file": "api.py",
+      "function": "_identifier",
+      "line": 59,
+      "self_seconds": 0.0009001160000000001
+    },
+    {
+      "calls": 1101,
+      "cumulative_seconds": 0.001222135,
+      "file": "_core.py",
+      "function": "_require_id",
+      "line": 938,
+      "self_seconds": 0.000768152
+    },
+    {
+      "calls": 1202,
+      "cumulative_seconds": 0.005447993,
+      "file": "api.py",
+      "function": "_bounded",
+      "line": 54,
+      "self_seconds": 0.000719461
+    },
+    {
+      "calls": 676,
+      "cumulative_seconds": 0.014871286000000001,
+      "file": "api.py",
+      "function": "view",
+      "line": 167,
+      "self_seconds": 0.0007091230000000001
+    },
+    {
+      "calls": 432,
+      "cumulative_seconds": 0.002405898,
+      "file": "copy.py",
+      "function": "_deepcopy_dict",
+      "line": 218,
+      "self_seconds": 0.000592541
+    },
+    {
+      "calls": 2519,
+      "cumulative_seconds": 0.000565588,
+      "file": "~",
+      "function": "<method 'items' of 'dict' objects>",
+      "line": 0,
+      "self_seconds": 0.000565588
+    },
+    {
+      "calls": 2361,
+      "cumulative_seconds": 0.000559699,
+      "file": "~",
+      "function": "<method 'strip' of 'str' objects>",
+      "line": 0,
+      "self_seconds": 0.000559699
+    },
+    {
+      "calls": 3364,
+      "cumulative_seconds": 0.000536618,
+      "file": "~",
+      "function": "<built-in method builtins.len>",
+      "line": 0,
+      "self_seconds": 0.000536618
+    },
+    {
+      "calls": 3049,
+      "cumulative_seconds": 0.000506234,
+      "file": "~",
+      "function": "<built-in method builtins.id>",
+      "line": 0,
+      "self_seconds": 0.000506234
+    },
+    {
+      "calls": 676,
+      "cumulative_seconds": 0.000480627,
+      "file": "<string>",
+      "function": "__init__",
+      "line": 2,
+      "self_seconds": 0.000480627
+    },
+    {
+      "calls": 3078,
+      "cumulative_seconds": 0.00045464,
+      "file": "~",
+      "function": "<built-in method builtins.chr>",
+      "line": 0,
+      "self_seconds": 0.00045464
+    },
+    {
+      "calls": 471,
+      "cumulative_seconds": 0.00054226,
+      "file": "copy.py",
+      "function": "_keep_alive",
+      "line": 232,
+      "self_seconds": 0.000391065
+    },
+    {
+      "calls": 1414,
+      "cumulative_seconds": 0.00039082300000000005,
+      "file": "~",
+      "function": "<built-in method time.perf_counter_ns>",
+      "line": 0,
+      "self_seconds": 0.00039082300000000005
+    },
+    {
+      "calls": 1883,
+      "cumulative_seconds": 0.000599879,
+      "file": "~",
+      "function": "<built-in method builtins.isinstance>",
+      "line": 0,
+      "self_seconds": 0.00036549300000000005
+    },
+    {
+      "calls": 1539,
+      "cumulative_seconds": 0.000361745,
+      "file": "~",
+      "function": "<method 'isprintable' of 'str' objects>",
+      "line": 0,
+      "self_seconds": 0.000361745
+    },
+    {
+      "calls": 1539,
+      "cumulative_seconds": 0.000327143,
+      "file": "~",
+      "function": "<method 'isascii' of 'str' objects>",
+      "line": 0,
+      "self_seconds": 0.000327143
+    },
+    {
+      "calls": 1339,
+      "cumulative_seconds": 0.000304665,
+      "file": "~",
+      "function": "<method 'append' of 'list' objects>",
+      "line": 0,
+      "self_seconds": 0.000304665
+    },
+    {
+      "calls": 340,
+      "cumulative_seconds": 0.007435006,
+      "file": "native_adapter.py",
+      "function": "scoped_view",
+      "line": 15,
+      "self_seconds": 0.000260041
+    },
+    {
+      "calls": 97,
+      "cumulative_seconds": 0.0017381330000000002,
+      "file": "__init__.py",
+      "function": "dumps",
+      "line": 185,
+      "self_seconds": 0.00017591000000000001
+    },
+    {
+      "calls": 97,
+      "cumulative_seconds": 0.001526638,
+      "file": "encoder.py",
+      "function": "encode",
+      "line": 185,
+      "self_seconds": 0.000158433
+    },
+    {
+      "calls": 2,
+      "cumulative_seconds": 0.00048257800000000005,
+      "file": "_core.py",
+      "function": "_validate_restored_state",
+      "line": 783,
+      "self_seconds": 0.000144153
+    }
+  ]
+}

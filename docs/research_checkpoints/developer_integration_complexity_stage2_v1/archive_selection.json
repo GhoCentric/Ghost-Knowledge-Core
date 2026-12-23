@@ -1,0 +1,137 @@
+{
+  "closure": {
+    "included": [
+      "boundary__core.py.diff",
+      "boundary_api.py.diff",
+      "combined__core.py.diff",
+      "combined_api.py.diff",
+      "copy__core.py.diff",
+      "copy_api.py.diff",
+      "coverage2b_original.json",
+      "coverage_closure.json",
+      "native__core.py.diff",
+      "native_api.py.diff",
+      "qualification2b_closure.json",
+      "qualification2b_original.json",
+      "result2b_retained.json",
+      "sources/close2b.py",
+      "sources/test_2b_closure.py"
+    ],
+    "omitted": [
+      "baseline.xml",
+      "pre_closure.tar.gz",
+      "run.log",
+      "tracked_before.json"
+    ],
+    "original_manifest_sha256": "dd0262a09f0f41f3e4231a3aa1d47c7facf04389409cf1150897e9c2538f1851"
+  },
+  "stage2": {
+    "included": [
+      "doc_contract_repair.json",
+      "isolated_doc_contract.patch",
+      "native_replay.json",
+      "sources/PROTOCOL_STAGE2.md",
+      "sources/checkpoint.py",
+      "sources/conventional_stage2.py",
+      "sources/finalize_stage2.py",
+      "sources/ghost_stage2.py",
+      "sources/policy_stage2.py",
+      "sources/scope_commit.py",
+      "sources/stage2_corpus.py",
+      "sources/stage2_run.py",
+      "sources/test_stage2.py",
+      "stage2_coverage.json",
+      "stage2_qualification.json",
+      "stage2_result.json"
+    ],
+    "omitted": [
+      "baseline.xml",
+      "baseline_original.xml",
+      "pre_stage2.tar.gz",
+      "run.log",
+      "tracked_before.json"
+    ],
+    "original_manifest_sha256": "7ef585b977be37b02062a7aaccaabf8f623cf9267f65cece259207a0456b6e20"
+  },
+  "stage2a": {
+    "included": [
+      "coverage2a.json",
+      "native__core.py.diff",
+      "native_api.py.diff",
+      "native_candidate.json",
+      "native_original.json",
+      "qualification2a.json",
+      "result2a.json",
+      "sources/PROTOCOL_2A.md",
+      "sources/finish2a.py",
+      "sources/ghost_knowledge_native/__init__.py",
+      "sources/ghost_knowledge_native/_core.py",
+      "sources/ghost_knowledge_native/api.py",
+      "sources/indexed.py",
+      "sources/native_adapter.py",
+      "sources/prepare_native.py",
+      "sources/study2a.py",
+      "sources/test_2a.py",
+      "sources/verify2a.py"
+    ],
+    "omitted": [
+      "baseline.xml",
+      "pre_stage2a.tar.gz",
+      "run.log",
+      "study_progress.log",
+      "tracked_before.json"
+    ],
+    "original_manifest_sha256": "a6c2cb5592514b35bc9cd951c9c92f11480ac2d322fcbcc7bc466ceb04c4e708"
+  },
+  "stage2b": {
+    "included": [
+      "boundary__core.py.diff",
+      "boundary_api.py.diff",
+      "combined__core.py.diff",
+      "combined_api.py.diff",
+      "copy__core.py.diff",
+      "copy_api.py.diff",
+      "coverage2b.json",
+      "native__core.py.diff",
+      "native_api.py.diff",
+      "native_replay_boundary.json",
+      "native_replay_combined.json",
+      "native_replay_copy.json",
+      "native_replay_native.json",
+      "profile.json",
+      "qualification2b.json",
+      "result2b.json",
+      "sources/PROTOCOL_2B.md",
+      "sources/adapters2b.py",
+      "sources/finish2b.py",
+      "sources/ghost_knowledge_boundary/__init__.py",
+      "sources/ghost_knowledge_boundary/_core.py",
+      "sources/ghost_knowledge_boundary/api.py",
+      "sources/ghost_knowledge_combined/__init__.py",
+      "sources/ghost_knowledge_combined/_core.py",
+      "sources/ghost_knowledge_combined/api.py",
+      "sources/ghost_knowledge_copy/__init__.py",
+      "sources/ghost_knowledge_copy/_core.py",
+      "sources/ghost_knowledge_copy/api.py",
+      "sources/ghost_knowledge_native/__init__.py",
+      "sources/ghost_knowledge_native/_core.py",
+      "sources/ghost_knowledge_native/api.py",
+      "sources/prepare2b.py",
+      "sources/study2b.py",
+      "sources/test_2b.py",
+      "sources/verify2b.py"
+    ],
+    "omitted": [
+      "baseline.xml",
+      "distributed_512.prof",
+      "hub_512.prof",
+      "pre_stage2b.tar.gz",
+      "run.log",
+      "stage_dynamic.prof",
+      "stage_faction.prof",
+      "study_progress.log",
+      "tracked_before.json"
+    ],
+    "original_manifest_sha256": "ecbee0e6ddf872f7ef267ad6287f45939a7e54f23cabc048c4dd21f274526d27"
+  }
+}

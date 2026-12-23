@@ -1,0 +1,157 @@
+{
+  "baseline": 402,
+  "clean_worktree": true,
+  "commands_each": 193,
+  "commit": false,
+  "coverage": {
+    "adapters2b.py:module": {
+      "branches": [
+        2,
+        2
+      ],
+      "lines": [
+        23,
+        23
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_knowledge_combined/_core.py:_copy_map": {
+      "branches": [
+        6,
+        6
+      ],
+      "lines": [
+        10,
+        10
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_knowledge_combined/_core.py:report": {
+      "branches": [
+        18,
+        18
+      ],
+      "lines": [
+        37,
+        37
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_knowledge_combined/_core.py:view": {
+      "branches": [
+        14,
+        14
+      ],
+      "lines": [
+        30,
+        30
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_knowledge_combined/api.py:_bounded": {
+      "branches": [
+        10,
+        14
+      ],
+      "lines": [
+        14,
+        18
+      ],
+      "missing_branches": [
+        [
+          60,
+          61
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          68,
+          69
+        ],
+        [
+          72,
+          73
+        ]
+      ],
+      "missing_lines": [
+        61,
+        64,
+        69,
+        73
+      ]
+    },
+    "ghost_knowledge_combined/api.py:_corrections": {
+      "branches": [
+        2,
+        2
+      ],
+      "lines": [
+        4,
+        4
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_knowledge_combined/api.py:_identifier": {
+      "branches": [
+        3,
+        4
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "missing_branches": [
+        [
+          78,
+          79
+        ]
+      ],
+      "missing_lines": [
+        79
+      ]
+    },
+    "ghost_knowledge_combined/api.py:_string_bytes": {
+      "branches": [
+        1,
+        2
+      ],
+      "lines": [
+        3,
+        4
+      ],
+      "missing_branches": [
+        [
+          24,
+          26
+        ]
+      ],
+      "missing_lines": [
+        26
+      ]
+    }
+  },
+  "distribution_authorized": false,
+  "game_unchanged": true,
+  "head": "423c096b07f993f2d03b73b361a0834cb1480bf6",
+  "memory_passes": 20,
+  "native_replays": 4,
+  "native_selected": true,
+  "new_tests": 5,
+  "prior_manifest": 23,
+  "production_promotion": false,
+  "production_unchanged": true,
+  "profile_runs": 4,
+  "push": false,
+  "remote_verified": true,
+  "scale_runs": 100,
+  "stage_runs": 50,
+  "status": "STAGE2B_EVIDENCE_RETAINED_COVERAGE_PENDING",
+  "winner": null
+}

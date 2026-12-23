@@ -1,0 +1,60 @@
+{
+  "baseline": 402,
+  "candidate_unchanged": true,
+  "coverage": {
+    "conventional_stage2.py": {
+      "branches": [
+        2,
+        2
+      ],
+      "lines": [
+        8,
+        8
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_stage2.py": {
+      "branches": [
+        0,
+        0
+      ],
+      "lines": [
+        7,
+        7
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "policy_stage2.py": {
+      "branches": [
+        2,
+        2
+      ],
+      "lines": [
+        10,
+        10
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    }
+  },
+  "distribution_authorized": false,
+  "game_unchanged": true,
+  "head": "423c096b07f993f2d03b73b361a0834cb1480bf6",
+  "individual_runs": 36,
+  "native_commands": 193,
+  "native_traces": 6,
+  "paired_runs": 18,
+  "production_promotion": false,
+  "production_unchanged": true,
+  "readme_test_repaired": true,
+  "remote_verified": true,
+  "stage1_checkpoint_pushed": true,
+  "stage1_regression_cases": 4,
+  "stage2_profiles": 2,
+  "stage2_pushed": false,
+  "stage2_tests": 4,
+  "status": "STAGE2_BOUNDED_EVIDENCE_VERIFIED",
+  "winner": null
+}
