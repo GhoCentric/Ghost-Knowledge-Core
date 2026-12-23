@@ -10,3 +10,26 @@
 .runtime-compact{color:var(--mint);font-size:12px;margin:0 0 8px;overflow-wrap:anywhere}.telemetry summary{font-weight:700;font-size:15px;cursor:pointer;padding:5px 0;min-height:34px}.telemetry[open] summary{margin-bottom:6px}.telemetry a{color:#a4dfd0}
 
 .compass{display:grid;grid-template-columns:repeat(3,11px);grid-template-rows:repeat(3,10px);place-items:center;flex:none;line-height:1;font-size:9px;letter-spacing:0;color:var(--muted);font-weight:700}.compass .cn{grid-area:1/2;color:var(--mint)}.compass .cw{grid-area:2/1}.compass .cc{grid-area:2/2;color:var(--text);font-size:12px}.compass .ce{grid-area:2/3}.compass .cs{grid-area:3/2}.map-head #counter{flex:none;white-space:nowrap}.overlay-help{font-size:11px;margin:4px 3px 0}.decoy-help{margin-top:8px;font-size:12px;color:#f6bddc}.decoy-help small{margin-top:2px;line-height:1.35}.decoys button{white-space:nowrap}
+
+/* Readability update: high-contrast symbols, non-color distinctions and mission feedback. */
+.legend{font-size:11px;gap:7px 12px;color:#dde9f1;padding:9px 4px}
+.legend i{width:11px;height:11px;vertical-align:-1px;border-radius:50%}
+.legend .glyph-square{border-radius:1px}
+.legend .glyph-diamond{border-radius:0;transform:rotate(45deg) scale(.8)}
+.legend .glyph-triangle{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.legend .glyph-hexagon{border-radius:0;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.legend .seal{background:#ffed91}.legend .dispatcher{background:#e0e9ef}
+.legend .player{background:#50f3cf}.legend .guard{background:#ff797d}.legend .witness{background:#ffd16a}
+.legend .relay{background:#c49aff}.legend .decoy{background:#ff93d9}
+.faction-legend{flex-basis:100%;color:#b9cbd8}.faction-legend i:nth-child(2){margin-left:8px}
+.best-turns{color:#9adacb;font-size:12px}
+.signal-feedback{margin:8px 0 4px;border:1px solid #796da8;border-radius:7px;background:#211c35;padding:6px 9px;overflow-wrap:anywhere}
+.signal-feedback p{font-size:12px;color:#e6d8ff;margin:3px 0}
+.mission-result{border-color:#fe837c;background:#261d2a;text-align:left;padding:15px}
+.mission-result.victory{border-color:#42e2b2;background:#15382f}
+.mission-result h2{letter-spacing:1px;color:#fe837c;margin:0 0 6px;font-size:20px}
+.mission-result.victory h2{color:#50f3cf}
+.mission-result p{color:#e6edf4;font-size:13px}.mission-result button{width:100%;margin-top:9px;min-height:44px}
+[hidden]{display:none!important}
+
+.demo-disclaimer{margin:8px 0 10px;border-left:3px solid var(--mint);padding:5px 10px;background:#142731;color:#bfced8;font-size:12px;line-height:1.45}.demo-disclaimer strong{color:var(--mint)}

@@ -3,16 +3,29 @@
 const $=id=>document.getElementById(id);
 let state=null, selected='red_guard',busy=false, showSight=true, showRadio=true, guideStep=0, guideVisible=true;
 const canvas=$('map'),ctx=canvas.getContext('2d');
-const colors={player:'#42e2b2',guard:'#fe837c',witness:'#edbb62',scout:'#edbb62',dispatcher:'#8eb5f5',relay:'#c9a2ed',decoy:'#ef96c3'};
+const colors={player:'#50f3cf',red:'#ff797d',amber:'#ffd16a',relay:'#c49aff',decoy:'#ff93d9',seal:'#ffed91'};
 const cell=50;
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
 function text(x,y,t,c='#ddeaef',size=13){ctx.fillStyle=c;ctx.font='700 '+size+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y);}
 function center(p){return [p[0]*cell+cell/2,p[1]*cell+cell/2];}
-function square(p,color,label){const [x,y]=center(p);ctx.fillStyle=color+'35';ctx.strokeStyle=color;ctx.lineWidth=2;ctx.fillRect(x-14,y-14,28,28);ctx.strokeRect(x-14,y-14,28,28);text(x,y,label,color,18);}
+function marker(x,y,shape,color,label,{filled=true,r=19,size=20}={}){
+  ctx.beginPath();
+  if(shape==='circle')ctx.arc(x,y,r,0,Math.PI*2);
+  else if(shape==='square'){ctx.moveTo(x-r,y-r);ctx.lineTo(x+r,y-r);ctx.lineTo(x+r,y+r);ctx.lineTo(x-r,y+r);ctx.closePath();}
+  else{
+    const points=shape==='diamond'?[[0,-r],[r,0],[0,r],[-r,0]]:
+      shape==='triangle'?[[0,-r],[r,r],[-r,r]]:
+      [[-r*.55,-r],[r*.55,-r],[r,0],[r*.55,r],[-r*.55,r],[-r,0]];
+    points.forEach(([dx,dy],i)=>i?ctx.lineTo(x+dx,y+dy):ctx.moveTo(x+dx,y+dy));ctx.closePath();
+  }
+  ctx.fillStyle=filled?color:'#101a26';ctx.fill();
+  ctx.strokeStyle=filled?'#07121c':color;ctx.lineWidth=3;ctx.stroke();
+  text(x,y+(shape==='triangle'?5:0),label,filled?'#07121c':color,size);
+}
 const nameOf=n=>n.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
-const faction=a=>a.startsWith('red')?'#fe837c':'#edbb62';
+const faction=a=>a.startsWith('red')?colors.red:colors.amber;
 function line(a,b,color,dashed){
-  ctx.strokeStyle=color;ctx.lineWidth=dashed?2:4;ctx.setLineDash(dashed?[6,6]:[]);
+  ctx.strokeStyle=color;ctx.lineWidth=dashed?3:5;ctx.setLineDash(dashed?[9,6]:[]);
   ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.setLineDash([]);
 }
 function draw(){
@@ -20,37 +33,53 @@ function draw(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
   for(let y=0;y<state.map.length;y++)for(let x=0;x<state.map[y].length;x++){
     const blocked=state.map[y][x]==='#', px=x*cell,py=y*cell;
-    ctx.fillStyle=blocked?'#344657':x<6?'#30282e':x<13?'#1c263d':'#302e24';
-    ctx.fillRect(px,py,cell,cell);ctx.strokeStyle=blocked?'#4b6271':'#253d49';ctx.lineWidth=1;
+    ctx.fillStyle=blocked?'#3d5064':'#162435';
+    ctx.fillRect(px,py,cell,cell);ctx.strokeStyle=blocked?'#62778a':'#2a3b4d';ctx.lineWidth=1;
     ctx.strokeRect(px+.5,py+.5,cell-1,cell-1);
-    if(blocked){ctx.fillStyle='#263847';ctx.fillRect(px+3,py+36,cell-6,10);}
+    if(blocked){ctx.fillStyle='#27394b';ctx.fillRect(px+3,py+36,cell-6,10);}
   }
-  if(showSight)for(const [actor,cells] of Object.entries(state.ui.sight)){
-    ctx.fillStyle=faction(actor)+(actor===selected?'65':'29');
-    for(const [x,y] of cells){ctx.fillRect(x*cell+2,y*cell+2,cell-4,cell-4);}
+  if(showSight){
+    // Merge by tile and faction. Two visible halves preserve overlap instead of
+    // letting the last drawn faction obscure the first.
+    const seen=new Map();
+    for(const [actor,cells] of Object.entries(state.ui.sight)){
+      const side=actor.startsWith('red')?'red':'amber';
+      for(const [x,y] of cells){
+        const key=x+','+y,tile=seen.get(key)||{x,y,red:false,amber:false,selected:false};
+        tile[side]=true;tile.selected||=actor===selected;seen.set(key,tile);
+      }
+    }
+    for(const {x,y,red,amber,selected:focus} of seen.values()){
+      const px=x*cell+2,py=y*cell+2,w=cell-4;
+      for(const [on,side] of [[red,'red'],[amber,'amber']])if(on){
+        const both=red&&amber,offset=both&&side==='amber'?w/2:0,width=both?w/2:w;
+        ctx.fillStyle=colors[side]+(focus?'78':'55');ctx.fillRect(px+offset,py,width,w);
+        ctx.strokeStyle=colors[side]+(focus?'ff':'bd');ctx.lineWidth=focus?2.5:1.5;
+        ctx.strokeRect(px+offset+.5,py+.5,width-1,w-1);
+      }
+    }
   }
   const p=state.points;
   for(const [key,points] of [['jam',p.relays],['decoy',p.decoys]]){
     const t=state.ui.tools[key];
     points.forEach((pos,i)=>{
       const ready=t.enabled&&t.near.includes(i);
-      square(pos,ready?'#42e2b2':key==='jam'?colors.relay:colors.decoy,key==='jam'?(state.jam?'×':'J'):'D');
-      if(ready){const [x,y]=center(pos);ctx.strokeStyle='#42e2b2';ctx.lineWidth=3;ctx.strokeRect(x-22,y-22,44,44);}
+      const [x,y]=center(pos);marker(x,y,key==='jam'?'hexagon':'square',key==='jam'?colors.relay:colors.decoy,key==='jam'?(state.jam?'×':'J'):'D',{filled:false,r:16,size:18});
+      if(ready){const [x,y]=center(pos);ctx.strokeStyle=colors.player;ctx.lineWidth=3;ctx.strokeRect(x-22,y-22,44,44);}
     });
   }
   for(const [name,pos] of Object.entries(p.objectives))if(!state.collected.includes(name)){
-    const [x,y]=center(pos);ctx.strokeStyle='#f4d271';ctx.lineWidth=3;ctx.strokeRect(x-21,y-21,42,42);
-    square(pos,'#f4d271',name);
+    const [x,y]=center(pos);marker(x,y,'diamond',colors.seal,name,{filled:false,r:22,size:20});
   }
   for(const [name,pos] of Object.entries(p.exits)){
-    const [ex,ey]=center(pos),open=state.ui.gates[name].open,gate=open?'#42e2b2':'#fe837c';
+    const [ex,ey]=center(pos),open=state.ui.gates[name].open,gate=open?colors.player:colors.red;
     ctx.fillStyle=gate+'45';ctx.fillRect(ex-22,ey-22,44,44);ctx.strokeStyle=gate;ctx.lineWidth=3;ctx.strokeRect(ex-20,ey-20,40,40);text(ex,ey,open?(name==='north'?'↑':'→'):'×',gate,27);
   }
   const positions={...state.positions,player:state.player};
   if(showRadio){
     for(const m of state.ui.messages){
       const a=center(positions[m.speaker]),b=center(positions[m.listener]);
-      const color=m.paused?'#c9a2ed':faction(m.speaker);line(a,b,color,true);
+      const color=m.paused?colors.relay:faction(m.speaker);line(a,b,color,true);
       const x=a[0]+(b[0]-a[0])*m.progress,y=a[1]+(b[1]-a[1])*m.progress;
       ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
     }
@@ -60,19 +89,19 @@ function draw(){
     }
   }
   for(const [a,pos] of Object.entries(positions)){
-    const [x,y]=center(pos),palette=a==='player'?'#42e2b2':faction(a);
+    const [x,y]=center(pos),palette=a==='player'?colors.player:faction(a);
     const label=a==='player'?'P':a.includes('dispatch')?'R':a.includes('witness')?'W':a.includes('scout')?'S':a.includes('rover')?'2':'1';
     const policy=state.actors[a]?.action||'';
     if(a===selected||policy.startsWith('pursue')||a==='player'&&state.ui.seeing.length){
       ctx.beginPath();ctx.arc(x,y,23,0,Math.PI*2);ctx.strokeStyle=policy.startsWith('pursue')?'#fff0ca':a==='player'?'#fe837c':'#e1f9ff';ctx.lineWidth=3;ctx.stroke();
     }
-    ctx.beginPath();ctx.arc(x,y,17,0,Math.PI*2);ctx.fillStyle=palette;ctx.fill();
-    ctx.strokeStyle='#0b121b';ctx.lineWidth=3;ctx.stroke();text(x,y,label,'#0b121b',20);
+    const shape=a==='player'?'diamond':a.includes('dispatch')?'square':a.includes('witness')||a.includes('scout')?'triangle':'circle';
+    marker(x,y,shape,palette,label,{r:a==='player'?22:18,size:20});
   }
 }
 const chapters=[
-  ['Your mission','Pick up A and B by walking onto them. Only then can you use a clear exit.','The gold squares are your targets. Both red gate squares start closed until you have both seals.'],
-  ['Move and avoid sight','An accepted move or Wait advances one turn. Sight on shows colored tiles within NPC line of sight; walls stop sight. Sight off hides only those tiles, not enemy vision.','North is up, east right, south down and west left. Tap a guard to highlight their current sight; this does not predict the next patrol move. Toggle Sight without spending a turn.'],
+  ['Your mission','Pick up A and B by walking onto them. Only then can you use a clear exit.','The outlined gold diamonds are your targets. Both red gate squares start closed until you have both seals.'],
+  ['Move and avoid sight','An accepted move or Wait advances one turn. Sight on shows outlined red or amber tiles within NPC line of sight; split tiles mean both factions can see them. Walls stop sight. Sight off hides only those tiles, not enemy vision.','North is up, east right, south down and west left. Tap a guard to highlight their current sight; this does not predict the next patrol move. Toggle Sight without spending a turn.'],
   ['Create a false report','Stand on or directly beside a pink D tile. Choose West, North, East or South to feed the nearby faction’s witness or scout a false report about your location. Guards may search the reported sector after receiving it.','You remain in place. Each use costs one turn and one of two charges. A real sighting can immediately correct the false report, so a decoy does not guarantee escape.'],
   ['Watch the radio','Radio on shows queued messages as dashed lines with progress markers. Solid gold links indicate deliveries this turn. Radio off only hides these lines; messages still travel.','Toggle Radio without spending a turn. The traffic list still shows recipients and message age when the overlay is off. Use a relay jam to actually pause deliveries.'],
   ['Jam communications','Stand on or beside a purple J tile. Jam pauses all radio deliveries for five turns, including the activation turn.','Queued reports remain in transit. Guards can still see and pursue you.'],
@@ -94,6 +123,42 @@ function renderGuide(){
   }
   $('guide-live').textContent=live;$('guide-prev').disabled=guideStep===0;
   $('guide-next').textContent=guideStep===chapters.length-1?'Finish':'Next';
+}
+const BEST_KEY='ghocore.signalrun2.crossedsignals.bestTurns.v1';
+function readBest(){
+  try{const raw=localStorage.getItem(BEST_KEY);if(raw===null)return null;
+    const value=Number(raw);return Number.isInteger(value)&&value>0&&value<=100?value:null;
+  }catch{return null;}
+}
+let bestTurns=readBest();
+function renderOutcome(s){
+  const panel=$('mission-result'),escaped=s.status==='escaped';
+  panel.hidden=s.status==='playing';
+  if(escaped&&(bestTurns===null||s.turn<bestTurns)){
+    bestTurns=s.turn;try{localStorage.setItem(BEST_KEY,String(bestTurns));}catch{}
+  }
+  $('best-turns').textContent=bestTurns===null?'No extraction yet':'Best extraction: '+bestTurns+' turns';
+  if(panel.hidden)return;
+  panel.classList.toggle('victory',escaped);
+  $('result-title').textContent=escaped?'MISSION COMPLETE':s.status==='caught'?'COURIER INTERCEPTED':'EXTRACTION WINDOW CLOSED';
+  $('result-summary').textContent=escaped?'Both seals secured. You escaped.':'Try a different route or use a decoy to redirect the patrol.';
+  $('result-stats').textContent=s.collected.length+'/2 seals · '+s.turn+' turns · '+(2-s.decoys_left)+' decoy charges used · '+(2-s.jams_left)+' jam charges used';
+  $('result-best').textContent=escaped&&s.turn===bestTurns?'Matches your best extraction.':escaped?'Best: '+bestTurns+' turns. Can you beat it?':'';
+}
+function renderSignal(s){
+  const current=s.events.filter(e=>e.turn===s.turn);
+  const clue=current.find(e=>e.kind==='observe'&&e.text.startsWith('decoy creates false clue'));
+  const jam=current.some(e=>e.kind==='jam');
+  const deliveries=current.filter(e=>e.kind==='report');
+  const notes=[];
+  if(clue){
+    const corrected=current.some(e=>e.kind==='observe'&&e.actor===clue.actor&&e.text.includes('direct sight'));
+    notes.push('FALSE CLUE · '+nameOf(clue.actor)+' recorded '+clue.text.split(' → ')[1].toUpperCase()+(corrected?' — direct sight also recorded this turn.':'.'));
+  }
+  if(jam||s.jam)notes.push('RADIO JAM · '+(s.jam?s.jam+' turns of pause remaining.':'Pause ended after this turn.')+' Queued reports are retained.');
+  if(deliveries.length)notes.push('RADIO RECEIVED · '+deliveries.map(e=>e.text).join(' | '));
+  const signal=$('signal-feedback');
+  signal.hidden=!notes.length;signal.replaceChildren(...notes.map(t=>el('p',t)));
 }
 function renderTactical(s){
   for(const a of ['A','B']){
@@ -122,7 +187,7 @@ function renderTactical(s){
   renderGuide();
 }
 function render(s){
-  state=s;draw();renderTactical(s);
+  state=s;draw();renderTactical(s);renderSignal(s);renderOutcome(s);
   $('parity').textContent=s.parity?'PARITY PASS':'PARITY FAILED';
   $('status').textContent=({playing:'SEALS '+s.collected.length+'/2 · N '+(s.ui.gates.north.open?'OPEN':'LOCKED')+' · E '+(s.ui.gates.east.open?'OPEN':'LOCKED'),escaped:'EXTRACTED — YOU WIN',caught:'CAUGHT — TRY AGAIN',timeout:'TIME EXPIRED'})[s.status]||s.status;
   $('counter').textContent='TURN '+s.turn+' / '+s.max_turns;
@@ -205,7 +270,7 @@ async function command(action){
   try{
     const result=await callWorker('command',action);const s=result.state;state=s;
     if(result.evidence)downloadJson('signal_run_gameplay.json',result.evidence);
-    $('notice').textContent=s.accepted===false?'That action is unavailable. No turn spent.':action==='export'?'Gameplay evidence downloaded.':action==='save'?'In-memory checkpoint saved on both backends.':action==='load'?'Checkpoint restored and compared.':'';
+    $('notice').textContent=s.accepted===false?'That action is unavailable. No turn spent.':action==='export'?'Gameplay evidence downloaded.':action==='save'?'In-memory checkpoint saved on both backends.':action==='load'?'Checkpoint restored and compared.':action.startsWith('decoy_')?'Decoy charge used. Check the signal feedback and enemy knowledge.':action==='jam'?'Radio jamming activated.':'';
   }catch(e){$('notice').textContent=e.message;}
   finally{busy=false;if(!stopped)render(state);}
 }
@@ -225,6 +290,6 @@ canvas.addEventListener('click',e=>{
   const match=Object.entries(state.positions).filter(([a,p])=>p[0]===x&&p[1]===y).map(([a])=>a);
   if(match.length){selected=match[(match.indexOf(selected)+1)%match.length];render(state);}
 });
-$('receipt').addEventListener('click',()=>{if(receipt)downloadJson('signal_run_browser_receipt_v3.json',receipt);});
+$('receipt').addEventListener('click',()=>{if(receipt)downloadJson('signal_run_browser_receipt_readability_v2.json',receipt);});
 for(const b of document.querySelectorAll('button[data-action]'))b.disabled=true;
 startRuntime();
