@@ -33,3 +33,27 @@
 [hidden]{display:none!important}
 
 .demo-disclaimer{margin:8px 0 10px;border-left:3px solid var(--mint);padding:5px 10px;background:#142731;color:#bfced8;font-size:12px;line-height:1.45}.demo-disclaimer strong{color:var(--mint)}
+
+/* Stable turn-to-turn geometry. Long status messages stay readable by scrolling
+   within their reserved space; the map and controls never resize for them. */
+body{overflow-anchor:none}
+.map-head #status{min-width:0;block-size:4.2em;line-height:1.4;overflow:auto;overflow-wrap:anywhere}
+.objective-row{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);align-items:start}
+.objective-row #threat{grid-column:1/-1;margin-left:0;block-size:calc(4.2em + 10px);line-height:1.4;overflow:auto;overflow-wrap:anywhere}
+#guide-live-state{block-size:4.2em;line-height:1.4;overflow:auto;overflow-wrap:anywhere;margin-top:4px;color:#a8d6cc}
+.controls{align-items:start}
+.tools #jam-reason,.tools #decoy-reason{block-size:3.9em;line-height:1.3;overflow:auto;overflow-wrap:anywhere}
+
+/* Keep the actionable panel directly against the board on all screen sizes. */
+.map-panel>.controls{margin:6px 0 8px;padding:8px;gap:8px;background:#162532}
+.map-panel>.controls .tools #jam{min-height:38px;padding:5px}
+.map-panel>.controls .decoy-help{margin-top:3px}
+.map-panel>.controls .tools #jam-reason,.map-panel>.controls .tools #decoy-reason{block-size:3.9em;line-height:1.3;margin-top:3px}
+.map-panel>.controls .save-controls{margin-top:4px}
+.map-panel>.controls .save-controls button{min-height:36px}
+@media(max-width:730px){
+  .map-panel>.controls .dpad{grid-template-columns:repeat(3, minmax(0, 1fr));grid-template-rows:repeat(3,42px);width:39%;max-width:140px}
+  .map-panel>.controls .tools{min-width:0}
+  .map-panel>.controls .decoys button{white-space:normal}
+  .map-panel>.controls .save-controls button{overflow-wrap:anywhere}
+}

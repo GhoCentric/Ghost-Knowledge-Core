@@ -112,7 +112,7 @@ function renderGuide(){
   $('guide').hidden=!guideVisible;$('guide-open').setAttribute('aria-expanded',String(guideVisible));
   $('guide-count').textContent=(guideStep+1)+' / '+chapters.length;
   const [title,body,tip]=chapters[guideStep];$('guide-title').textContent=title;$('guide-text').textContent=body;
-  let live=tip;
+  let live='';$('guide-tip').textContent=tip;
   if(state){
     if(guideStep===0||guideStep===6)live+=' Seals: '+state.collected.length+'/2.';
     if(guideStep===1)live+=' Sight overlay: '+(showSight?'on':'off')+'. Currently visible to '+state.ui.seeing.length+' sensor(s).';
@@ -121,7 +121,7 @@ function renderGuide(){
     if(guideStep===4)live+=' Jam: '+state.ui.tools.jam.reason+'.';
     if(guideStep===5)live+=' Selected: '+nameOf(selected)+' — '+state.actors[selected].action+'.';
   }
-  $('guide-live').textContent=live;$('guide-prev').disabled=guideStep===0;
+  $('guide-live-state').textContent=live.trim();$('guide-prev').disabled=guideStep===0;
   $('guide-next').textContent=guideStep===chapters.length-1?'Finish':'Next';
 }
 const BEST_KEY='ghocore.signalrun2.crossedsignals.bestTurns.v1';
@@ -290,6 +290,6 @@ canvas.addEventListener('click',e=>{
   const match=Object.entries(state.positions).filter(([a,p])=>p[0]===x&&p[1]===y).map(([a])=>a);
   if(match.length){selected=match[(match.indexOf(selected)+1)%match.length];render(state);}
 });
-$('receipt').addEventListener('click',()=>{if(receipt)downloadJson('signal_run_browser_receipt_readability_v2.json',receipt);});
+$('receipt').addEventListener('click',()=>{if(receipt)downloadJson('signal_run_browser_receipt_controls_close_v1.json',receipt);});
 for(const b of document.querySelectorAll('button[data-action]'))b.disabled=true;
 startRuntime();

@@ -14,3 +14,5 @@ Exact research checkpoint: ee4dadc10efeedf65d74c6a3fae6b81156c217ab
 Readability update: role-based map symbols, higher contrast sight tiles with split faction overlap, current-turn signal feedback from matched events, and extraction summary. The best turn count is stored only in this browser when available; no data is uploaded. Rules, level, Python sources and native acceptance contract are unchanged.
 
 The Field Guide appears before the gameplay board. The introduction clarifies that Signal Run II is a demonstration of the knowledge engine, which informs host-controlled NPC reactions and movement.
+
+Control stability: gameplay buttons sit directly below the map. Layer toggles, instructions, legend, gate details, radio/decoy feedback and mission results follow the controls. Only variable status areas above or within the controls reserve space. Long messages in those areas remain scrollable.
