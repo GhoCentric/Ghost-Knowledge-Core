@@ -1,0 +1,11 @@
+--- baseline/host_stage4_r3.py
++++ M07/host_stage4_r3.py
+@@ -10,3 +10,8 @@
+         if type(faction) is not str or faction not in ('red', 'amber', 'neutral'):
+             raise Denied('unknown faction')
+         self.policy.factions[actor] = faction
++        for rid, (owner, fact, _) in list(self.records.items()):
++            if owner == actor:
++                for row in self.effective(actor, fact):
++                    if row['id'] == rid:
++                        self.withdraw(actor, fact, rid, list(row['details']))

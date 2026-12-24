@@ -1,0 +1,244 @@
+[
+  {
+    "after_sha256": "6c3b25c7969ebc06cb6e01c5c267f6e0a8014548ce40c6ae345c8ce174b852bf",
+    "anchor": "return self.permits(speaker, listener) and (speaker, listener, fact) not in self.denied_facts",
+    "before_sha256": "06a04032ad7aa167f59406d68c78d3046628268bf537d53cf2a892779f73142a",
+    "category": "unauthorized_report",
+    "expected": {
+      "denied": true,
+      "unchanged": true
+    },
+    "file": "host_stage3.py",
+    "id": "M01",
+    "kind": "mutant",
+    "replacement": "return (speaker, listener, fact) not in self.denied_facts",
+    "witness": "unauthorized"
+  },
+  {
+    "after_sha256": "3a05239c615bdb273aba3ff8f65f1beff0b0d19c9a34d0cd7fddc13b29f7224d",
+    "anchor": "return deadline is None or self.tick < deadline",
+    "before_sha256": "4b2731eae42c4034c8678a19aed9295237efc3775bd29cb1bd107c0d1c62b1f7",
+    "category": "expiry_boundary",
+    "expected": {
+      "effective": [],
+      "history": 1
+    },
+    "file": "host_stage4_r1.py",
+    "id": "M02",
+    "kind": "mutant",
+    "replacement": "return deadline is None or self.tick <= deadline",
+    "witness": "boundary"
+  },
+  {
+    "after_sha256": "b9a1db0b14d06ba2b10ce35f28fa5b437100e9edaa172c844cc92e3e952c02d2",
+    "anchor": "self.records[rid] = (listener, fact, deadline)",
+    "before_sha256": "4b2731eae42c4034c8678a19aed9295237efc3775bd29cb1bd107c0d1c62b1f7",
+    "category": "relay_deadline_reset",
+    "expected": {
+      "deadline": 3,
+      "effective": []
+    },
+    "file": "host_stage4_r1.py",
+    "id": "M03",
+    "kind": "mutant",
+    "replacement": "self.records[rid] = (listener, fact, None if deadline is None else deadline + 1)",
+    "witness": "relay"
+  },
+  {
+    "after_sha256": "b00b67f8fcce0e8ce3de9b1779eec2ee434394a1b652cf39d32c2d2316a781a9",
+    "anchor": "owner, lineage, _ = self.records[source]\n        if owner != actor",
+    "before_sha256": "f5f27859d9c339365379f6c3587507e84ee1678e5658df6ff0c8b512f3cb8830",
+    "category": "foreign_withdrawal",
+    "expected": {
+      "denied": true,
+      "unchanged": true
+    },
+    "file": "host_stage4_r2.py",
+    "id": "M04",
+    "kind": "mutant",
+    "replacement": "owner, lineage, _ = self.records[source]\n        actor = owner\n        if owner != actor",
+    "witness": "foreign"
+  },
+  {
+    "after_sha256": "0538c976276babcbab35eb7bb911100b6ecae4c4ff2cab1e42ab307b3f64fcb3",
+    "anchor": "return {key for event in self.withdrawals if event['source'] == source\n                for key in event['keys']}",
+    "before_sha256": "f5f27859d9c339365379f6c3587507e84ee1678e5658df6ff0c8b512f3cb8830",
+    "category": "downstream_mutation",
+    "expected": {
+      "downstream": [
+        {
+          "coat": "blue",
+          "direction": "west"
+        }
+      ],
+      "local": [
+        {
+          "coat": "blue"
+        }
+      ]
+    },
+    "file": "host_stage4_r2.py",
+    "id": "M05",
+    "kind": "mutant",
+    "replacement": "parents = set()\n        if source in self.records:\n            owner, fact, _ = self.records[source]\n            parents = {r['source_record'] for r in self.backend.scoped_history(owner, fact) if r['id'] == source}\n        return {key for event in self.withdrawals if event['source'] == source or event['source'] in parents\n                for key in event['keys']}",
+    "witness": "downstream"
+  },
+  {
+    "after_sha256": "24f6297078c71f6447faa6e10ef345d6b33f4ea917dc51aeb44fc4f78ee9ed4a",
+    "anchor": "if owner != speaker or lineage != fact or not self._active(source):",
+    "before_sha256": "4b2731eae42c4034c8678a19aed9295237efc3775bd29cb1bd107c0d1c62b1f7",
+    "category": "lifetime_leakage",
+    "expected": {
+      "denied": true,
+      "unchanged": true
+    },
+    "file": "host_stage4_r1.py",
+    "id": "M06",
+    "kind": "mutant",
+    "replacement": "if owner != speaker or lineage != fact:",
+    "witness": "expired_delivery"
+  },
+  {
+    "after_sha256": "46cf14ade8404434091588e8824a8eacd36a3272fe0bca8b543ea507f7f9c8fc",
+    "anchor": "self.policy.factions[actor] = faction",
+    "before_sha256": "c8d937f3b37145d1763fa2a6cdfa33e15ae5f014e26b143dbffe3e017f9ca700",
+    "category": "faction_wipe",
+    "expected": {
+      "effective": [
+        {
+          "coat": "blue"
+        }
+      ],
+      "history": 1,
+      "member": "amber",
+      "withdrawals": 0
+    },
+    "file": "host_stage4_r3.py",
+    "id": "M07",
+    "kind": "mutant",
+    "replacement": "self.policy.factions[actor] = faction\n        for rid, (owner, fact, _) in list(self.records.items()):\n            if owner == actor:\n                for row in self.effective(actor, fact):\n                    if row['id'] == rid:\n                        self.withdraw(actor, fact, rid, list(row['details']))",
+    "witness": "faction"
+  },
+  {
+    "after_sha256": "642183b231d3bcd06bbc4600cade7acf412f2f7b0af49817fa860f66d1ef053d",
+    "anchor": "and (speaker, listener, fact) not in self.denied_facts",
+    "before_sha256": "06a04032ad7aa167f59406d68c78d3046628268bf537d53cf2a892779f73142a",
+    "category": "reverse_block",
+    "expected": {
+      "forward_denied": true,
+      "reverse_denied": false
+    },
+    "file": "host_stage3.py",
+    "id": "M08",
+    "kind": "mutant",
+    "replacement": "and (listener, speaker, fact) not in self.denied_facts",
+    "witness": "reverse"
+  },
+  {
+    "after_sha256": "4f6677a6803145a181e6aad27317ce76f418334ee7ee0cb06e51bfa6104ffca9",
+    "anchor": "and (speaker, listener, fact) not in self.denied_facts",
+    "before_sha256": "06a04032ad7aa167f59406d68c78d3046628268bf537d53cf2a892779f73142a",
+    "category": "fact_block_scope",
+    "expected": {
+      "other_denied": false
+    },
+    "file": "host_stage3.py",
+    "id": "M09",
+    "kind": "mutant",
+    "replacement": "and not any(edge[:2] == (speaker, listener) for edge in self.denied_facts)",
+    "witness": "other_fact"
+  },
+  {
+    "after_sha256": "68234444704bc538a9d3426bf916a7278c9e8a027e7a24200e7dfea789255832",
+    "anchor": "    if not policy.permits_fact(speaker, listener, fact):",
+    "before_sha256": "06a04032ad7aa167f59406d68c78d3046628268bf537d53cf2a892779f73142a",
+    "category": "retry_bypass",
+    "expected": {
+      "denied": true,
+      "unchanged": true
+    },
+    "file": "host_stage3.py",
+    "id": "M10",
+    "kind": "mutant",
+    "replacement": "    for row in backend.scoped_history(listener, fact):\n        if row['source_actor'] == speaker and row['source_record'] == source and set(row['details']) == set(keys):\n            return row['id']\n    if not policy.permits_fact(speaker, listener, fact):",
+    "witness": "retry"
+  },
+  {
+    "after_sha256": "8e922266235c3b60d14e0193b54b8ad1b3ea6369aba21373419d04c4b1097549",
+    "anchor": "restored.tick = state['tick']",
+    "before_sha256": "982a287f52efd83876be6d01c13604b3c4e20eee489f0a02b2497ad3211f49d9",
+    "category": "incomplete_restore",
+    "expected": {
+      "restored": true,
+      "same": true,
+      "tick": 2
+    },
+    "file": "host_stage4_r5.py",
+    "id": "M11",
+    "kind": "mutant",
+    "replacement": "restored.tick = 0",
+    "witness": "restore_tick"
+  },
+  {
+    "after_sha256": "e026d85de7cdd5f7ba05d55790e332ab5d800eb84ab50857c51d2d7f2a6e901b",
+    "anchor": "restored.withdrawals = state['withdrawals']",
+    "before_sha256": "982a287f52efd83876be6d01c13604b3c4e20eee489f0a02b2497ad3211f49d9",
+    "category": "incomplete_restore",
+    "expected": {
+      "restored": true,
+      "same": true,
+      "withdrawals": 1
+    },
+    "file": "host_stage4_r5.py",
+    "id": "M12",
+    "kind": "mutant",
+    "replacement": "restored.withdrawals = []",
+    "witness": "restore_withdrawals"
+  },
+  {
+    "after_sha256": "f00753d2c9150a8288184d3e17cfcf8f28c3927fcde1a07ab029ddfa9d06ed70",
+    "anchor": "restored.policy.denied_facts = set(map(tuple, state['blocks']))",
+    "before_sha256": "982a287f52efd83876be6d01c13604b3c4e20eee489f0a02b2497ad3211f49d9",
+    "category": "incomplete_restore",
+    "expected": {
+      "blocks": 1,
+      "restored": true,
+      "same": true
+    },
+    "file": "host_stage4_r5.py",
+    "id": "M13",
+    "kind": "mutant",
+    "replacement": "restored.policy.denied_facts = set()",
+    "witness": "restore_blocks"
+  },
+  {
+    "after_sha256": "6f2b58087b0e9620bcdf95454c428b6ed891409bd913e77858237fb37477bf4c",
+    "anchor": "return deadline is None or self.tick < deadline",
+    "before_sha256": "4b2731eae42c4034c8678a19aed9295237efc3775bd29cb1bd107c0d1c62b1f7",
+    "category": "equivalent_control",
+    "expected": {
+      "effective": [],
+      "history": 1
+    },
+    "file": "host_stage4_r1.py",
+    "id": "C01",
+    "kind": "control",
+    "replacement": "return deadline is None or deadline > self.tick",
+    "witness": "boundary"
+  },
+  {
+    "after_sha256": "be85989f8e98ed3a303a53c8fe4d0e9d6c3683ab5295445dbf1f461b3e2c48e6",
+    "anchor": "return deadline is None or self.tick < deadline",
+    "before_sha256": "4b2731eae42c4034c8678a19aed9295237efc3775bd29cb1bd107c0d1c62b1f7",
+    "category": "invalid_control",
+    "expected": {
+      "effective": [],
+      "history": 1
+    },
+    "file": "host_stage4_r1.py",
+    "id": "C02",
+    "kind": "control",
+    "replacement": "return (",
+    "witness": "boundary"
+  }
+]

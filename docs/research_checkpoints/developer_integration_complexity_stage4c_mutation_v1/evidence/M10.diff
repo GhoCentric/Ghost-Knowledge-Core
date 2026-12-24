@@ -1,0 +1,12 @@
+--- baseline/host_stage3.py
++++ M10/host_stage3.py
+@@ -20,6 +20,9 @@
+         return self.permits(speaker, listener) and (speaker, listener, fact) not in self.denied_facts
+ 
+ def report_current(backend, policy, speaker, listener, fact, source, keys):
++    for row in backend.scoped_history(listener, fact):
++        if row['source_actor'] == speaker and row['source_record'] == source and set(row['details']) == set(keys):
++            return row['id']
+     if not policy.permits_fact(speaker, listener, fact):
+         raise Denied('communication policy')
+     for row in backend.scoped_history(speaker, fact):

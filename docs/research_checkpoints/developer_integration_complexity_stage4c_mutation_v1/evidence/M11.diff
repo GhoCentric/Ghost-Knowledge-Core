@@ -1,0 +1,11 @@
+--- baseline/host_stage4_r5.py
++++ M11/host_stage4_r5.py
+@@ -13,7 +13,7 @@
+             raise ValueError('unsupported session snapshot schema')
+         restored = cls(backend, facts, state['factions'], map(tuple, state['bridges']))
+         restored.backend.restore(base64.b64decode(state['backend'], validate=True))
+-        restored.tick = state['tick']
++        restored.tick = 0
+         restored.records = {rid: tuple(meta) for rid, meta in state['records']}
+         restored.withdrawals = state['withdrawals']
+         restored.policy.denied_facts = set(map(tuple, state['blocks']))

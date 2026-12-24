@@ -1,0 +1,15 @@
+--- baseline/host_stage4_r2.py
++++ M05/host_stage4_r2.py
+@@ -9,7 +9,11 @@
+         self.withdrawals = []
+ 
+     def _removed(self, source):
+-        return {key for event in self.withdrawals if event['source'] == source
++        parents = set()
++        if source in self.records:
++            owner, fact, _ = self.records[source]
++            parents = {r['source_record'] for r in self.backend.scoped_history(owner, fact) if r['id'] == source}
++        return {key for event in self.withdrawals if event['source'] == source or event['source'] in parents
+                 for key in event['keys']}
+ 
+     def effective(self, actor, fact):

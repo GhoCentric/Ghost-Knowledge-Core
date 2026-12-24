@@ -1,0 +1,11 @@
+--- baseline/host_stage4_r1.py
++++ M03/host_stage4_r1.py
+@@ -54,7 +54,7 @@
+         except self.backend.error as exc:
+             raise Denied(str(exc)) from exc
+         if rid not in self.records:
+-            self.records[rid] = (listener, fact, deadline)
++            self.records[rid] = (listener, fact, None if deadline is None else deadline + 1)
+         return rid
+ 
+     def history(self, actor, fact):

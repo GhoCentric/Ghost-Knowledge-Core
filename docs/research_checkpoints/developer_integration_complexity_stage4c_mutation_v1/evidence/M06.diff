@@ -1,0 +1,11 @@
+--- baseline/host_stage4_r1.py
++++ M06/host_stage4_r1.py
+@@ -45,7 +45,7 @@
+         if type(source) is not str or source not in self.records:
+             raise Denied('unknown source')
+         owner, lineage, deadline = self.records[source]
+-        if owner != speaker or lineage != fact or not self._active(source):
++        if owner != speaker or lineage != fact:
+             raise Denied('source not effective')
+         if type(keys) is not list or not keys or any(type(k) is not str or not k for k in keys) or len(set(keys)) != len(keys):
+             raise Denied('invalid field list')

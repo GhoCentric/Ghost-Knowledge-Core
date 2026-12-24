@@ -1,0 +1,11 @@
+--- baseline/host_stage3.py
++++ M08/host_stage3.py
+@@ -17,7 +17,7 @@
+             self.denied_facts.discard(key)
+ 
+     def permits_fact(self, speaker, listener, fact):
+-        return self.permits(speaker, listener) and (speaker, listener, fact) not in self.denied_facts
++        return self.permits(speaker, listener) and (listener, speaker, fact) not in self.denied_facts
+ 
+ def report_current(backend, policy, speaker, listener, fact, source, keys):
+     if not policy.permits_fact(speaker, listener, fact):

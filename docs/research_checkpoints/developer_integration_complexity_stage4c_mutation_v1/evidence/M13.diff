@@ -1,0 +1,11 @@
+--- baseline/host_stage4_r5.py
++++ M13/host_stage4_r5.py
+@@ -16,7 +16,7 @@
+         restored.tick = state['tick']
+         restored.records = {rid: tuple(meta) for rid, meta in state['records']}
+         restored.withdrawals = state['withdrawals']
+-        restored.policy.denied_facts = set(map(tuple, state['blocks']))
++        restored.policy.denied_facts = set()
+         if restored.snapshot() != raw:
+             raise ValueError('session snapshot roundtrip changed')
+         return restored

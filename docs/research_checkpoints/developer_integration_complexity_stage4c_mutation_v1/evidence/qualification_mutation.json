@@ -1,0 +1,46 @@
+{
+  "acceptance_steps_per_backend": 71,
+  "backend_fault_trials": 26,
+  "baseline": 402,
+  "clean_worktree": true,
+  "commands_each": 193,
+  "commit": false,
+  "control_variants": 2,
+  "direct_witnesses_per_backend": 13,
+  "distribution_authorized": false,
+  "engine_changed": false,
+  "fault_variants": 13,
+  "fixture_unchanged": true,
+  "game_changed": false,
+  "head": "fd8d9878495415b6e350afc53356c6934f60a31f",
+  "independent_review": false,
+  "native_replays": 2,
+  "parent": "2bfe7557101fa4608d843eed22b216d0d1488a02",
+  "plan_sha256": "5799e2f70caf2f3f5103fbc10a4a56a4c0bae329c65c66d9d13f50d5a7d3f6e3",
+  "production_promotion": false,
+  "public_manifest_sha256": "f2a53cf706d90b073574b08c12241cdc835f31f1be5400070211904bf3907a52",
+  "push": false,
+  "remote_verified": true,
+  "shared_host_only": true,
+  "status": "STAGE4C_MUTATION_BOUNDED_EVIDENCE_VERIFIED",
+  "summary": {
+    "conventional": {
+      "attempted": 13,
+      "counts": {
+        "killed": 13
+      },
+      "kill_fraction": 1.0,
+      "qualified": 13
+    },
+    "ghost": {
+      "attempted": 13,
+      "counts": {
+        "killed": 13
+      },
+      "kill_fraction": 1.0,
+      "qualified": 13
+    }
+  },
+  "unexpected_scenario_errors": 0,
+  "winner": null
+}

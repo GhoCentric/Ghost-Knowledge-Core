@@ -1,0 +1,11 @@
+--- baseline/host_stage4_r1.py
++++ C01/host_stage4_r1.py
+@@ -37,7 +37,7 @@
+ 
+     def _active(self, rid):
+         deadline = self.records[rid][2]
+-        return deadline is None or self.tick < deadline
++        return deadline is None or deadline > self.tick
+ 
+     def report(self, speaker, listener, fact, source, keys):
+         self._identity(speaker, fact)

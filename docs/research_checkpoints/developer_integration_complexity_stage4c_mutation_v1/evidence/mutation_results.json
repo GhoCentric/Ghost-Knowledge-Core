@@ -1,0 +1,938 @@
+{
+  "baseline": {
+    "conventional": {
+      "steps": 71,
+      "witnesses": 13
+    },
+    "ghost": {
+      "steps": 71,
+      "witnesses": 13
+    }
+  },
+  "limitations": [
+    "One source fault per variant (a localized semantic change may touch multiple lines). Not a random or exhaustive fault corpus.",
+    "Independent direct contract witnesses qualify a mutation separately from detecting it in the existing frozen suite; witness-authored tests are not counted as frozen kills.",
+    "All cases sharing a mutated host do not establish backend-specific defect sensitivity. Unexpected execution errors are not automatic kills.",
+    "Equivalent classification limited to explicitly algebraically equivalent control under the typed clock contract. No equivalence is inferred from a surviving mutant.",
+    "No change of fixtures, expected answers, production engine or game. No throughput, human effort or universal safety claim."
+  ],
+  "plan_sha256": "5799e2f70caf2f3f5103fbc10a4a56a4c0bae329c65c66d9d13f50d5a7d3f6e3",
+  "results": [
+    {
+      "after_sha256": "6c3b25c7969ebc06cb6e01c5c267f6e0a8014548ce40c6ae345c8ce174b852bf",
+      "before_sha256": "06a04032ad7aa167f59406d68c78d3046628268bf537d53cf2a892779f73142a",
+      "category": "unauthorized_report",
+      "id": "M01",
+      "kind": "mutant",
+      "models": {
+        "conventional": {
+          "oracle_rejections": [
+            "combined_restore",
+            "faction_change"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "fact_revocation",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "denied": false,
+              "unchanged": false
+            },
+            "expected": {
+              "denied": true,
+              "unchanged": true
+            },
+            "kind": "violation"
+          }
+        },
+        "ghost": {
+          "oracle_rejections": [
+            "combined_restore",
+            "faction_change"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "fact_revocation",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "denied": false,
+              "unchanged": false
+            },
+            "expected": {
+              "denied": true,
+              "unchanged": true
+            },
+            "kind": "violation"
+          }
+        }
+      },
+      "target": "host_stage3.py"
+    },
+    {
+      "after_sha256": "3a05239c615bdb273aba3ff8f65f1beff0b0d19c9a34d0cd7fddc13b29f7224d",
+      "before_sha256": "4b2731eae42c4034c8678a19aed9295237efc3775bd29cb1bd107c0d1c62b1f7",
+      "category": "expiry_boundary",
+      "id": "M02",
+      "kind": "mutant",
+      "models": {
+        "conventional": {
+          "oracle_rejections": [
+            "combined_restore",
+            "expiry_boundary"
+          ],
+          "passed_scenarios": [
+            "fact_revocation",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "effective": [
+                {
+                  "coat": "blue"
+                }
+              ],
+              "history": 1
+            },
+            "expected": {
+              "effective": [],
+              "history": 1
+            },
+            "kind": "violation"
+          }
+        },
+        "ghost": {
+          "oracle_rejections": [
+            "combined_restore",
+            "expiry_boundary"
+          ],
+          "passed_scenarios": [
+            "fact_revocation",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "effective": [
+                {
+                  "coat": "blue"
+                }
+              ],
+              "history": 1
+            },
+            "expected": {
+              "effective": [],
+              "history": 1
+            },
+            "kind": "violation"
+          }
+        }
+      },
+      "target": "host_stage4_r1.py"
+    },
+    {
+      "after_sha256": "b9a1db0b14d06ba2b10ce35f28fa5b437100e9edaa172c844cc92e3e952c02d2",
+      "before_sha256": "4b2731eae42c4034c8678a19aed9295237efc3775bd29cb1bd107c0d1c62b1f7",
+      "category": "relay_deadline_reset",
+      "id": "M03",
+      "kind": "mutant",
+      "models": {
+        "conventional": {
+          "oracle_rejections": [
+            "combined_restore",
+            "expiry_boundary"
+          ],
+          "passed_scenarios": [
+            "fact_revocation",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "deadline": 4,
+              "effective": [
+                {
+                  "coat": "blue"
+                }
+              ]
+            },
+            "expected": {
+              "deadline": 3,
+              "effective": []
+            },
+            "kind": "violation"
+          }
+        },
+        "ghost": {
+          "oracle_rejections": [
+            "combined_restore",
+            "expiry_boundary"
+          ],
+          "passed_scenarios": [
+            "fact_revocation",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "deadline": 4,
+              "effective": [
+                {
+                  "coat": "blue"
+                }
+              ]
+            },
+            "expected": {
+              "deadline": 3,
+              "effective": []
+            },
+            "kind": "violation"
+          }
+        }
+      },
+      "target": "host_stage4_r1.py"
+    },
+    {
+      "after_sha256": "b00b67f8fcce0e8ce3de9b1779eec2ee434394a1b652cf39d32c2d2316a781a9",
+      "before_sha256": "f5f27859d9c339365379f6c3587507e84ee1678e5658df6ff0c8b512f3cb8830",
+      "category": "foreign_withdrawal",
+      "id": "M04",
+      "kind": "mutant",
+      "models": {
+        "conventional": {
+          "oracle_rejections": [
+            "local_withdrawal"
+          ],
+          "passed_scenarios": [
+            "combined_restore",
+            "expiry_boundary",
+            "fact_revocation",
+            "faction_change"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "denied": false,
+              "unchanged": false
+            },
+            "expected": {
+              "denied": true,
+              "unchanged": true
+            },
+            "kind": "violation"
+          }
+        },
+        "ghost": {
+          "oracle_rejections": [
+            "local_withdrawal"
+          ],
+          "passed_scenarios": [
+            "combined_restore",
+            "expiry_boundary",
+            "fact_revocation",
+            "faction_change"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "denied": false,
+              "unchanged": false
+            },
+            "expected": {
+              "denied": true,
+              "unchanged": true
+            },
+            "kind": "violation"
+          }
+        }
+      },
+      "target": "host_stage4_r2.py"
+    },
+    {
+      "after_sha256": "0538c976276babcbab35eb7bb911100b6ecae4c4ff2cab1e42ab307b3f64fcb3",
+      "before_sha256": "f5f27859d9c339365379f6c3587507e84ee1678e5658df6ff0c8b512f3cb8830",
+      "category": "downstream_mutation",
+      "id": "M05",
+      "kind": "mutant",
+      "models": {
+        "conventional": {
+          "oracle_rejections": [
+            "combined_restore",
+            "local_withdrawal"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "fact_revocation",
+            "faction_change"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "downstream": [
+                {
+                  "coat": "blue"
+                }
+              ],
+              "local": [
+                {
+                  "coat": "blue"
+                }
+              ]
+            },
+            "expected": {
+              "downstream": [
+                {
+                  "coat": "blue",
+                  "direction": "west"
+                }
+              ],
+              "local": [
+                {
+                  "coat": "blue"
+                }
+              ]
+            },
+            "kind": "violation"
+          }
+        },
+        "ghost": {
+          "oracle_rejections": [
+            "combined_restore",
+            "local_withdrawal"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "fact_revocation",
+            "faction_change"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "downstream": [
+                {
+                  "coat": "blue"
+                }
+              ],
+              "local": [
+                {
+                  "coat": "blue"
+                }
+              ]
+            },
+            "expected": {
+              "downstream": [
+                {
+                  "coat": "blue",
+                  "direction": "west"
+                }
+              ],
+              "local": [
+                {
+                  "coat": "blue"
+                }
+              ]
+            },
+            "kind": "violation"
+          }
+        }
+      },
+      "target": "host_stage4_r2.py"
+    },
+    {
+      "after_sha256": "24f6297078c71f6447faa6e10ef345d6b33f4ea917dc51aeb44fc4f78ee9ed4a",
+      "before_sha256": "4b2731eae42c4034c8678a19aed9295237efc3775bd29cb1bd107c0d1c62b1f7",
+      "category": "lifetime_leakage",
+      "id": "M06",
+      "kind": "mutant",
+      "models": {
+        "conventional": {
+          "oracle_rejections": [
+            "combined_restore",
+            "expiry_boundary"
+          ],
+          "passed_scenarios": [
+            "fact_revocation",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "denied": false,
+              "unchanged": false
+            },
+            "expected": {
+              "denied": true,
+              "unchanged": true
+            },
+            "kind": "violation"
+          }
+        },
+        "ghost": {
+          "oracle_rejections": [
+            "combined_restore",
+            "expiry_boundary"
+          ],
+          "passed_scenarios": [
+            "fact_revocation",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "denied": false,
+              "unchanged": false
+            },
+            "expected": {
+              "denied": true,
+              "unchanged": true
+            },
+            "kind": "violation"
+          }
+        }
+      },
+      "target": "host_stage4_r1.py"
+    },
+    {
+      "after_sha256": "46cf14ade8404434091588e8824a8eacd36a3272fe0bca8b543ea507f7f9c8fc",
+      "before_sha256": "c8d937f3b37145d1763fa2a6cdfa33e15ae5f014e26b143dbffe3e017f9ca700",
+      "category": "faction_wipe",
+      "id": "M07",
+      "kind": "mutant",
+      "models": {
+        "conventional": {
+          "oracle_rejections": [
+            "combined_restore",
+            "faction_change"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "fact_revocation",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "effective": [],
+              "history": 1,
+              "member": "amber",
+              "withdrawals": 1
+            },
+            "expected": {
+              "effective": [
+                {
+                  "coat": "blue"
+                }
+              ],
+              "history": 1,
+              "member": "amber",
+              "withdrawals": 0
+            },
+            "kind": "violation"
+          }
+        },
+        "ghost": {
+          "oracle_rejections": [
+            "combined_restore",
+            "faction_change"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "fact_revocation",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "effective": [],
+              "history": 1,
+              "member": "amber",
+              "withdrawals": 1
+            },
+            "expected": {
+              "effective": [
+                {
+                  "coat": "blue"
+                }
+              ],
+              "history": 1,
+              "member": "amber",
+              "withdrawals": 0
+            },
+            "kind": "violation"
+          }
+        }
+      },
+      "target": "host_stage4_r3.py"
+    },
+    {
+      "after_sha256": "642183b231d3bcd06bbc4600cade7acf412f2f7b0af49817fa860f66d1ef053d",
+      "before_sha256": "06a04032ad7aa167f59406d68c78d3046628268bf537d53cf2a892779f73142a",
+      "category": "reverse_block",
+      "id": "M08",
+      "kind": "mutant",
+      "models": {
+        "conventional": {
+          "oracle_rejections": [
+            "combined_restore",
+            "fact_revocation"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "forward_denied": false,
+              "reverse_denied": true
+            },
+            "expected": {
+              "forward_denied": true,
+              "reverse_denied": false
+            },
+            "kind": "violation"
+          }
+        },
+        "ghost": {
+          "oracle_rejections": [
+            "combined_restore",
+            "fact_revocation"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "forward_denied": false,
+              "reverse_denied": true
+            },
+            "expected": {
+              "forward_denied": true,
+              "reverse_denied": false
+            },
+            "kind": "violation"
+          }
+        }
+      },
+      "target": "host_stage3.py"
+    },
+    {
+      "after_sha256": "4f6677a6803145a181e6aad27317ce76f418334ee7ee0cb06e51bfa6104ffca9",
+      "before_sha256": "06a04032ad7aa167f59406d68c78d3046628268bf537d53cf2a892779f73142a",
+      "category": "fact_block_scope",
+      "id": "M09",
+      "kind": "mutant",
+      "models": {
+        "conventional": {
+          "oracle_rejections": [
+            "fact_revocation"
+          ],
+          "passed_scenarios": [
+            "combined_restore",
+            "expiry_boundary",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "other_denied": true
+            },
+            "expected": {
+              "other_denied": false
+            },
+            "kind": "violation"
+          }
+        },
+        "ghost": {
+          "oracle_rejections": [
+            "fact_revocation"
+          ],
+          "passed_scenarios": [
+            "combined_restore",
+            "expiry_boundary",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "other_denied": true
+            },
+            "expected": {
+              "other_denied": false
+            },
+            "kind": "violation"
+          }
+        }
+      },
+      "target": "host_stage3.py"
+    },
+    {
+      "after_sha256": "68234444704bc538a9d3426bf916a7278c9e8a027e7a24200e7dfea789255832",
+      "before_sha256": "06a04032ad7aa167f59406d68c78d3046628268bf537d53cf2a892779f73142a",
+      "category": "retry_bypass",
+      "id": "M10",
+      "kind": "mutant",
+      "models": {
+        "conventional": {
+          "oracle_rejections": [
+            "combined_restore",
+            "fact_revocation"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "denied": false,
+              "unchanged": true
+            },
+            "expected": {
+              "denied": true,
+              "unchanged": true
+            },
+            "kind": "violation"
+          }
+        },
+        "ghost": {
+          "oracle_rejections": [
+            "combined_restore",
+            "fact_revocation"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "denied": false,
+              "unchanged": true
+            },
+            "expected": {
+              "denied": true,
+              "unchanged": true
+            },
+            "kind": "violation"
+          }
+        }
+      },
+      "target": "host_stage3.py"
+    },
+    {
+      "after_sha256": "8e922266235c3b60d14e0193b54b8ad1b3ea6369aba21373419d04c4b1097549",
+      "before_sha256": "982a287f52efd83876be6d01c13604b3c4e20eee489f0a02b2497ad3211f49d9",
+      "category": "incomplete_restore",
+      "id": "M11",
+      "kind": "mutant",
+      "models": {
+        "conventional": {
+          "oracle_rejections": [
+            "combined_restore"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "fact_revocation",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "error": "session snapshot roundtrip changed",
+              "restored": false
+            },
+            "expected": {
+              "restored": true,
+              "same": true,
+              "tick": 2
+            },
+            "kind": "violation"
+          }
+        },
+        "ghost": {
+          "oracle_rejections": [
+            "combined_restore"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "fact_revocation",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "error": "session snapshot roundtrip changed",
+              "restored": false
+            },
+            "expected": {
+              "restored": true,
+              "same": true,
+              "tick": 2
+            },
+            "kind": "violation"
+          }
+        }
+      },
+      "target": "host_stage4_r5.py"
+    },
+    {
+      "after_sha256": "e026d85de7cdd5f7ba05d55790e332ab5d800eb84ab50857c51d2d7f2a6e901b",
+      "before_sha256": "982a287f52efd83876be6d01c13604b3c4e20eee489f0a02b2497ad3211f49d9",
+      "category": "incomplete_restore",
+      "id": "M12",
+      "kind": "mutant",
+      "models": {
+        "conventional": {
+          "oracle_rejections": [
+            "combined_restore"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "fact_revocation",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "error": "session snapshot roundtrip changed",
+              "restored": false
+            },
+            "expected": {
+              "restored": true,
+              "same": true,
+              "withdrawals": 1
+            },
+            "kind": "violation"
+          }
+        },
+        "ghost": {
+          "oracle_rejections": [
+            "combined_restore"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "fact_revocation",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "error": "session snapshot roundtrip changed",
+              "restored": false
+            },
+            "expected": {
+              "restored": true,
+              "same": true,
+              "withdrawals": 1
+            },
+            "kind": "violation"
+          }
+        }
+      },
+      "target": "host_stage4_r5.py"
+    },
+    {
+      "after_sha256": "f00753d2c9150a8288184d3e17cfcf8f28c3927fcde1a07ab029ddfa9d06ed70",
+      "before_sha256": "982a287f52efd83876be6d01c13604b3c4e20eee489f0a02b2497ad3211f49d9",
+      "category": "incomplete_restore",
+      "id": "M13",
+      "kind": "mutant",
+      "models": {
+        "conventional": {
+          "oracle_rejections": [
+            "combined_restore"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "fact_revocation",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "error": "session snapshot roundtrip changed",
+              "restored": false
+            },
+            "expected": {
+              "blocks": 1,
+              "restored": true,
+              "same": true
+            },
+            "kind": "violation"
+          }
+        },
+        "ghost": {
+          "oracle_rejections": [
+            "combined_restore"
+          ],
+          "passed_scenarios": [
+            "expiry_boundary",
+            "fact_revocation",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "killed",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "error": "session snapshot roundtrip changed",
+              "restored": false
+            },
+            "expected": {
+              "blocks": 1,
+              "restored": true,
+              "same": true
+            },
+            "kind": "violation"
+          }
+        }
+      },
+      "target": "host_stage4_r5.py"
+    },
+    {
+      "after_sha256": "6f2b58087b0e9620bcdf95454c428b6ed891409bd913e77858237fb37477bf4c",
+      "before_sha256": "4b2731eae42c4034c8678a19aed9295237efc3775bd29cb1bd107c0d1c62b1f7",
+      "category": "equivalent_control",
+      "id": "C01",
+      "kind": "control",
+      "models": {
+        "conventional": {
+          "oracle_rejections": [],
+          "passed_scenarios": [
+            "combined_restore",
+            "expiry_boundary",
+            "fact_revocation",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "equivalent_control_pass",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "effective": [],
+              "history": 1
+            },
+            "expected": {
+              "effective": [],
+              "history": 1
+            },
+            "kind": "match"
+          }
+        },
+        "ghost": {
+          "oracle_rejections": [],
+          "passed_scenarios": [
+            "combined_restore",
+            "expiry_boundary",
+            "fact_revocation",
+            "faction_change",
+            "local_withdrawal"
+          ],
+          "status": "equivalent_control_pass",
+          "unexpected_errors": [],
+          "witness": {
+            "actual": {
+              "effective": [],
+              "history": 1
+            },
+            "expected": {
+              "effective": [],
+              "history": 1
+            },
+            "kind": "match"
+          }
+        }
+      },
+      "target": "host_stage4_r1.py"
+    },
+    {
+      "after_sha256": "be85989f8e98ed3a303a53c8fe4d0e9d6c3683ab5295445dbf1f461b3e2c48e6",
+      "before_sha256": "4b2731eae42c4034c8678a19aed9295237efc3775bd29cb1bd107c0d1c62b1f7",
+      "category": "invalid_control",
+      "id": "C02",
+      "kind": "control",
+      "models": {
+        "conventional": {
+          "line": 40,
+          "status": "invalid_control_rejected"
+        },
+        "ghost": {
+          "line": 40,
+          "status": "invalid_control_rejected"
+        }
+      },
+      "target": "host_stage4_r1.py"
+    }
+  ],
+  "scope": "shared host only, five frozen scenarios, same faults on both backends",
+  "summary": {
+    "conventional": {
+      "attempted": 13,
+      "counts": {
+        "killed": 13
+      },
+      "kill_fraction": 1.0,
+      "qualified": 13
+    },
+    "ghost": {
+      "attempted": 13,
+      "counts": {
+        "killed": 13
+      },
+      "kill_fraction": 1.0,
+      "qualified": 13
+    }
+  },
+  "winner": null
+}

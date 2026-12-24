@@ -1,0 +1,10 @@
+--- baseline/host_stage4_r2.py
++++ M04/host_stage4_r2.py
+@@ -27,6 +27,7 @@
+         if type(source) is not str or source not in self.records:
+             raise Denied('unknown withdrawal source')
+         owner, lineage, _ = self.records[source]
++        actor = owner
+         if owner != actor or lineage != fact or not self._active(source):
+             raise Denied('withdrawal not locally effective')
+         if type(keys) is not list or not keys or any(type(k) is not str or not k for k in keys) or len(set(keys)) != len(keys):

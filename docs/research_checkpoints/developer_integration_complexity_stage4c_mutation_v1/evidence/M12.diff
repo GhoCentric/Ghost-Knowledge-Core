@@ -1,0 +1,11 @@
+--- baseline/host_stage4_r5.py
++++ M12/host_stage4_r5.py
+@@ -15,7 +15,7 @@
+         restored.backend.restore(base64.b64decode(state['backend'], validate=True))
+         restored.tick = state['tick']
+         restored.records = {rid: tuple(meta) for rid, meta in state['records']}
+-        restored.withdrawals = state['withdrawals']
++        restored.withdrawals = []
+         restored.policy.denied_facts = set(map(tuple, state['blocks']))
+         if restored.snapshot() != raw:
+             raise ValueError('session snapshot roundtrip changed')

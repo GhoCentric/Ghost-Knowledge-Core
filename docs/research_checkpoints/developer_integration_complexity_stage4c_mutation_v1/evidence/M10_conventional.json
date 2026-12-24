@@ -1,0 +1,228 @@
+{
+  "model": "conventional",
+  "scenarios": {
+    "combined_restore": {
+      "actual_outcome": {
+        "label": "d",
+        "outcome": "retry"
+      },
+      "different_projection_fields": [],
+      "exception": "AssertionError",
+      "expected_outcome": "denied",
+      "file": "accept_r1.py",
+      "function": "check",
+      "kind": "oracle_rejection",
+      "line": 88,
+      "operation": "report",
+      "snapshot_changed": false,
+      "step": 12
+    },
+    "expiry_boundary": {
+      "kind": "pass",
+      "steps": 14
+    },
+    "fact_revocation": {
+      "actual_outcome": {
+        "label": "b",
+        "outcome": "retry"
+      },
+      "different_projection_fields": [],
+      "exception": "AssertionError",
+      "expected_outcome": "denied",
+      "file": "accept_r1.py",
+      "function": "check",
+      "kind": "oracle_rejection",
+      "line": 88,
+      "operation": "report",
+      "snapshot_changed": false,
+      "step": 5
+    },
+    "faction_change": {
+      "kind": "pass",
+      "steps": 9
+    },
+    "local_withdrawal": {
+      "kind": "pass",
+      "steps": 12
+    }
+  },
+  "witnesses": {
+    "boundary": {
+      "actual": {
+        "effective": [],
+        "history": 1
+      },
+      "expected": {
+        "effective": [],
+        "history": 1
+      },
+      "kind": "match"
+    },
+    "downstream": {
+      "actual": {
+        "downstream": [
+          {
+            "coat": "blue",
+            "direction": "west"
+          }
+        ],
+        "local": [
+          {
+            "coat": "blue"
+          }
+        ]
+      },
+      "expected": {
+        "downstream": [
+          {
+            "coat": "blue",
+            "direction": "west"
+          }
+        ],
+        "local": [
+          {
+            "coat": "blue"
+          }
+        ]
+      },
+      "kind": "match"
+    },
+    "expired_delivery": {
+      "actual": {
+        "denied": true,
+        "unchanged": true
+      },
+      "expected": {
+        "denied": true,
+        "unchanged": true
+      },
+      "kind": "match"
+    },
+    "faction": {
+      "actual": {
+        "effective": [
+          {
+            "coat": "blue"
+          }
+        ],
+        "history": 1,
+        "member": "amber",
+        "withdrawals": 0
+      },
+      "expected": {
+        "effective": [
+          {
+            "coat": "blue"
+          }
+        ],
+        "history": 1,
+        "member": "amber",
+        "withdrawals": 0
+      },
+      "kind": "match"
+    },
+    "foreign": {
+      "actual": {
+        "denied": true,
+        "unchanged": true
+      },
+      "expected": {
+        "denied": true,
+        "unchanged": true
+      },
+      "kind": "match"
+    },
+    "other_fact": {
+      "actual": {
+        "other_denied": false
+      },
+      "expected": {
+        "other_denied": false
+      },
+      "kind": "match"
+    },
+    "relay": {
+      "actual": {
+        "deadline": 3,
+        "effective": []
+      },
+      "expected": {
+        "deadline": 3,
+        "effective": []
+      },
+      "kind": "match"
+    },
+    "restore_blocks": {
+      "actual": {
+        "blocks": 1,
+        "restored": true,
+        "same": true
+      },
+      "expected": {
+        "blocks": 1,
+        "restored": true,
+        "same": true
+      },
+      "kind": "match"
+    },
+    "restore_tick": {
+      "actual": {
+        "restored": true,
+        "same": true,
+        "tick": 2
+      },
+      "expected": {
+        "restored": true,
+        "same": true,
+        "tick": 2
+      },
+      "kind": "match"
+    },
+    "restore_withdrawals": {
+      "actual": {
+        "restored": true,
+        "same": true,
+        "withdrawals": 1
+      },
+      "expected": {
+        "restored": true,
+        "same": true,
+        "withdrawals": 1
+      },
+      "kind": "match"
+    },
+    "retry": {
+      "actual": {
+        "denied": false,
+        "unchanged": true
+      },
+      "expected": {
+        "denied": true,
+        "unchanged": true
+      },
+      "kind": "violation"
+    },
+    "reverse": {
+      "actual": {
+        "forward_denied": true,
+        "reverse_denied": false
+      },
+      "expected": {
+        "forward_denied": true,
+        "reverse_denied": false
+      },
+      "kind": "match"
+    },
+    "unauthorized": {
+      "actual": {
+        "denied": true,
+        "unchanged": true
+      },
+      "expected": {
+        "denied": true,
+        "unchanged": true
+      },
+      "kind": "match"
+    }
+  }
+}
