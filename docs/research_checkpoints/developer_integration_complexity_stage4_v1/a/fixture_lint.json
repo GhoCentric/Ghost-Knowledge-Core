@@ -1,0 +1,11 @@
+{
+  "behavioral_execution": false,
+  "counts": {
+    "denied": 26,
+    "retry": 3,
+    "roundtrip": 3,
+    "scenarios": 5,
+    "steps": 71
+  },
+  "negative_controls": 3
+}

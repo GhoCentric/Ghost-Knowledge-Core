@@ -1,0 +1,10 @@
+{
+  "accept_r1.py": "39eb42931af1d9504ad201079b3633b85d6cafdaf8a1d38d04a193fc7f7a4a0b",
+  "host_stage4_r1.py": "4b2731eae42c4034c8678a19aed9295237efc3775bd29cb1bd107c0d1c62b1f7",
+  "local_first_draft/accept_r1.py": "39eb42931af1d9504ad201079b3633b85d6cafdaf8a1d38d04a193fc7f7a4a0b",
+  "local_first_draft/host_stage4_r1.py": "b0fb0be6f645a729e54903c30920c73c1175eb723672ab9e561f7cd208ae03dd",
+  "local_first_draft/observed_failure.txt": "e48eab044f2af2a3a0e65f923a5887397271860d0eb4dde3d54e32bc4eb47193",
+  "measure_r1.py": "9f79d480471a79d12dab1276a3240881d395feb3df7a68865d65293e1c4ea713",
+  "test_r1.py": "866e5f4631524ba7e8322ad3dd6817510139efd3b234f3e034a91a20ae7e82d9",
+  "verify4b1.py": "00a2b3cf0b1aa12cfa6e234b2b9ff040b015cb097de269cfdd587e4e90edf4eb"
+}

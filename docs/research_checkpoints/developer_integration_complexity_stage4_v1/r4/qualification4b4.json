@@ -1,0 +1,53 @@
+{
+  "allocation_passes": 8,
+  "baseline": 402,
+  "clean_worktree": true,
+  "commands_each": 193,
+  "commit": false,
+  "completed_steps": 48,
+  "conventional_specific_changes": 0,
+  "coverage": {
+    "branches": [
+      2,
+      2
+    ],
+    "lines": [
+      9,
+      9
+    ],
+    "missing_branches": [],
+    "missing_lines": []
+  },
+  "distribution_authorized": false,
+  "fixture_sha256": "311187a12bae2a9338ed7ec43147aa76a7f82619da0a4f1a4c33bbf8f980f70c",
+  "frozen_steps": 71,
+  "full_session_restore": "deferred_R5",
+  "game_unchanged": true,
+  "ghost_specific_changes": 0,
+  "head": "9125b284e06a8916a9e3801e9a0c4b8affe77070",
+  "human_effort_measured": false,
+  "local_candidate_repairs": 0,
+  "local_repairs": 0,
+  "matched_pairs": 36,
+  "native_replays": 2,
+  "oracle_parity": true,
+  "phone_repairs": 0,
+  "prior_manifest_sha256": "a45e459b72f6ad6544dc511385afb6955b64396ec717e56f482b45255e92769f",
+  "production_promotion": false,
+  "production_unchanged": true,
+  "push": false,
+  "r1_steps": 14,
+  "r2_steps": 12,
+  "r3_steps": 9,
+  "r4_denials": 3,
+  "r4_steps": 13,
+  "remaining_steps": 23,
+  "remote_verified": true,
+  "runner_negative_controls": 6,
+  "runs": 72,
+  "shared_host_files": 1,
+  "spec_sha256": "c06c4345bf5b03027d20151157d9bbdb714482db950f35f02914640f625fc182",
+  "stage4a_manifest_sha256": "29ddb90ca8d6af194c333188f384d2fca5a3f7af79ccb95c0019c8386e71efff",
+  "status": "STAGE4B4_R4_BOUNDED_EVIDENCE_VERIFIED",
+  "winner": null
+}

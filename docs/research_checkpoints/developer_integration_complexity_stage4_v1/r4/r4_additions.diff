@@ -1,0 +1,340 @@
+--- /dev/null
++++ host_stage4_r4.py
+@@ -0,0 +1,12 @@
++"""R4: directed fact-specific host revocation with existing pre-report policy."""
++from host_stage4_r3 import FactionSession
++from host_stage3 import Denied
++
++
++class RevocationSession(FactionSession):
++    def block(self, speaker, listener, fact, enabled):
++        self._identity(speaker, fact)
++        self._identity(listener, fact)
++        if type(enabled) is not bool:
++            raise Denied('invalid block state')
++        self.policy.set_fact_block(speaker, listener, fact, enabled)
+--- /dev/null
++++ accept_r4.py
+@@ -0,0 +1,35 @@
++"""Read the exact frozen R1-R4 scenarios; no expected output changes."""
++import json
++from pathlib import Path
++import accept_r1 as r1
++import accept_r3 as r3
++from host_stage3 import Denied
++from host_stage4_r4 import RevocationSession
++MODELS=r3.MODELS
++projection=r3.projection
++
++def fixture(path):
++    init,scenarios=r3.fixture(path)
++    fourth=json.loads(Path(path).read_bytes())['scenarios'][3]
++    assert fourth['id']=='fact_revocation' and fourth['requirements']==['R1','R2','R3','R4'] and len(fourth['steps'])==13
++    return init,[*scenarios,fourth]
++
++def fresh(model,init):
++    facts={name:('subject','predicate','AUTHORITATIVE_NOT_VISIBLE_'+name) for name in init['facts']}
++    return RevocationSession(MODELS[model],facts,init['members'],init['bridges'])
++
++def apply(session,labels,st):
++    if st['op']!='block':
++        return r3.apply(session,labels,st)
++    try:session.block(**st['args'])
++    except Denied:return dict(outcome='denied',label=None)
++    return dict(outcome='ok',label=None)
++
++def run(model,init,s,*,verify=True):
++    session=fresh(model,init);labels={};traces=[]
++    for st in s['steps']:
++        before=session.snapshot() if verify else None
++        got=apply(session,labels,st);actual=projection(session,labels,init)
++        if verify:r1.check(init,s,st,got,actual,before,session.snapshot())
++        traces.append([got,actual])
++    return traces,session
+--- /dev/null
++++ test_r4.py
+@@ -0,0 +1,66 @@
++import copy
++import unittest
++from pathlib import Path
++import accept_r1 as r1
++import accept_r3 as r3
++from accept_r4 import MODELS,fixture,fresh,run
++from host_stage3 import Denied
++ROOT=Path(__file__).parent
++
++class R4(unittest.TestCase):
++    def test_frozen_cumulative(self):
++        init,scenarios=fixture(ROOT/'stage4_fixtures.json')
++        for i,s in enumerate(scenarios):
++            traces=[run(m,init,s)[0] for m in MODELS]
++            self.assertEqual(traces[0],traces[1],s['id'])
++            if i<3:
++                for m,t in zip(MODELS,traces):self.assertEqual(t,r3.run(m,init,s)[0])
++
++    def test_negative_controls(self):
++        init,scenarios=fixture(ROOT/'stage4_fixtures.json');s=scenarios[3];st=s['steps'][3]
++        expected=r1.expected(init,s,st)
++        for field,change in [('blocks',[]),('blocks',[['B','A','route']]),('blocks',[['A','B','badge']]),('effective',{}),('history',[])]:
++            bad=copy.deepcopy(expected);bad[field]=change
++            with self.assertRaises(AssertionError):r1.check(init,s,st,dict(outcome='ok',label=None),bad)
++        st=s['steps'][4]
++        with self.assertRaises(AssertionError):
++            r1.check(init,s,st,dict(outcome='denied',label=None),r1.expected(init,s,st),b'1',b'2')
++
++    def test_policy_and_lifetime_interactions(self):
++        init,_=fixture(ROOT/'stage4_fixtures.json')
++        for m in MODELS:
++            h=fresh(m,init)
++            def denied(fn,*args):
++                before=h.snapshot()
++                with self.assertRaises(Denied):fn(*args)
++                self.assertEqual(h.snapshot(),before)
++            a=h.observe('C','route',{'x':'one','y':'two'},4)
++            b=h.report('C','D','route',a,['x','y'])
++            c=h.observe('C','badge',{'x':'badge'},None)
++            d=h.observe('D','route',{'x':'independent'},None)
++            for args in [('Z','D','route',True),('C','Z','route',True),('C','D','unknown',True),
++                         ('C','D','route',1),('C','D','route',None)]:
++                denied(h.block,*args)
++            raw=h.backend.dump();view=h.effective('D','route')
++            h.block('C','D','route',True)
++            self.assertEqual(h.backend.dump(),raw)
++            self.assertEqual(h.effective('D','route'),view)
++            before=h.snapshot();h.block('C','D','route',True);self.assertEqual(h.snapshot(),before)
++            denied(h.report,'C','D','route',a,['x','y'])
++            denied(h.report,'C','D','route',a,['y'])
++            self.assertIsNotNone(h.report('C','D','badge',c,['x']))
++            h.faction('C','amber')
++            denied(h.report,'C','D','route',a,['x','y'])
++            self.assertIsNotNone(h.report('D','C','route',d,['x']))
++            denied(h.report,'D','C','route',b,['x'])
++            raw=h.backend.dump()
++            h.block('C','D','route',False)
++            self.assertEqual(h.backend.dump(),raw)
++            before=h.snapshot();self.assertEqual(h.report('C','D','route',a,['x','y']),b);self.assertEqual(h.snapshot(),before)
++            h.withdraw('C','route',a,['x'])
++            denied(h.report,'C','D','route',a,['x','y'])
++            y=h.report('C','D','route',a,['y'])
++            self.assertNotEqual(y,b)
++            h.advance(4)
++            denied(h.report,'C','D','route',a,['y'])
++            self.assertEqual(h.effective('D','route'),[dict(id=d,details={'x':'independent'})])
+--- /dev/null
++++ measure_r4.py
+@@ -0,0 +1,94 @@
++import ast
++import difflib
++import hashlib
++import json
++import platform
++import statistics
++import sys
++import time
++import tracemalloc
++from pathlib import Path
++from accept_r4 import fixture,run,fresh,apply,projection,MODELS
++from accept_r1 import digest
++from run_study import source_stats
++ROOT=Path(__file__).parent
++
++def dump(p,obj): p.write_text(json.dumps(obj,sort_keys=True,indent=2)+'\n')
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++
++def benchmark(model,init,s,reference,memory=False):
++    session=fresh(model,init);labels={};trace=[]
++    if memory:tracemalloc.start()
++    cpu=time.process_time_ns();wall=time.perf_counter_ns()
++    for st in s['steps']:
++        got=apply(session,labels,st)
++        actual=projection(session,labels,init)
++        trace.append([got,actual])
++    elapsed=time.perf_counter_ns()-wall;cpu=time.process_time_ns()-cpu
++    peak=tracemalloc.get_traced_memory()[1] if memory else None
++    if memory:tracemalloc.stop()
++    assert digest(trace)==reference
++    start=time.perf_counter_ns();raw=session.snapshot();session_save=time.perf_counter_ns()-start
++    start=time.perf_counter_ns();backend=session.backend.dump();backend_save=time.perf_counter_ns()-start
++    restored=fresh(model,init)
++    start=time.perf_counter_ns();restored.backend.restore(backend);backend_restore=time.perf_counter_ns()-start
++    assert restored.backend.dump()==backend
++    return dict(wall_ns=elapsed,cpu_ns=cpu,session_snapshot_ns=session_save,session_snapshot_bytes=len(raw),
++                backend_save_ns=backend_save,backend_restore_ns=backend_restore,backend_bytes=len(backend),
++                allocation_peak_bytes=peak,semantic=reference)
++
++def main(out):
++    init,scenarios=fixture(ROOT/'stage4_fixtures.json')
++    result=dict(profiles={},repeats=9,environment=dict(python=sys.version,platform=platform.platform()),limits=[
++        'Each frozen scenario is measured independently; timings include command and query projection, not oracle comparisons.',
++        'Complete session snapshot emission measured; complete session restore remains R5. Backend-only trusted restore measured separately.',
++        'Separate traced-memory passes, not device RSS. No human effort or universal speed inference.'],winner=None)
++    alltraces={}
++    for s in scenarios:
++        traces={m:run(m,init,s)[0] for m in MODELS}
++        assert traces['ghost']==traces['conventional']
++        reference=digest(traces['ghost']);alltraces[s['id']]=traces
++        raw={m:[] for m in MODELS}
++        for i in range(9):
++            for m in (tuple(MODELS) if i%2==0 else tuple(reversed(MODELS))):
++                raw[m].append(benchmark(m,init,s,reference))
++        memory={m:benchmark(m,init,s,reference,True) for m in MODELS}
++        metrics={}
++        keys=('wall_ns','cpu_ns','session_snapshot_ns','session_snapshot_bytes','backend_save_ns','backend_restore_ns','backend_bytes')
++        for m,rows in raw.items():
++            metrics[m]={k:dict(median=statistics.median(x[k] for x in rows),min=min(x[k] for x in rows),max=max(x[k] for x in rows)) for k in keys}
++        ratios=[g['wall_ns']/c['wall_ns'] for g,c in zip(raw['ghost'],raw['conventional'])]
++        result['profiles'][s['id']]=dict(raw=raw,memory=memory,metrics=metrics,paired_wall_ratio=dict(median=statistics.median(ratios),min=min(ratios),max=max(ratios)),semantic=reference)
++        print('PROFILE='+s['id']+' 18_RUNS_PLUS_2_ALLOCATION_PASSES '+reference)
++    dump(out/'r4_oracle_traces.json',alltraces)
++    dump(out/'r4_measurements.json',result)
++
++def score(out):
++    # New files only; compare absent before to exact delivered bytes. The old
++    # baseline is verified independently by the pre/post protection checks.
++    files={}
++    for n,bucket in [('host_stage4_r4.py','shared_host'),('accept_r4.py','tests'),('test_r4.py','tests'),('measure_r4.py','tooling'),('verify4b4.py','tooling')]:
++        p=ROOT/n;tree=ast.parse(p.read_text())
++        names=[]
++        def walk(node,prefix=''):
++            for sub in ast.iter_child_nodes(node):
++                if isinstance(sub,(ast.ClassDef,ast.FunctionDef,ast.AsyncFunctionDef)):
++                    name=prefix+sub.name;names.append(name);walk(sub,name+'.')
++                else:walk(sub,prefix)
++        walk(tree)
++        imports=sorted({ast.unparse(n) for n in ast.walk(tree) if isinstance(n,(ast.Import,ast.ImportFrom))})
++        stats=source_stats(p)
++        files[n]=dict(bucket=bucket,status='added',before_sha256=None,after_sha256=sha(p),inserted_lines=len(p.read_text().splitlines()),deleted_lines=0,
++                      ast_statements_added=stats['ast_statements'],ast_statements_removed=0,decision_proxy_added=stats['decision_proxy'],functions_classes_added=names,static_imports_added=imports)
++    delta=''.join(''.join(difflib.unified_diff([], (ROOT/n).read_text().splitlines(True),fromfile='/dev/null',tofile=n)) for n in files)
++    (out/'r4_additions.diff').write_text(delta)
++    lib={str(p.relative_to(ROOT)):source_stats(p) for p in sorted((ROOT/'ghost_knowledge_combined').glob('*.py'))}
++    conventional={n:source_stats(ROOT/n) for n in ('conventional_base.py','conventional_extended.py','conventional_stage2.py','conventional_stage3.py')}
++    dump(out/'r4_score.json',dict(files=files,shared_host_new_files=1,ghost_specific_changes=0,conventional_specific_changes=0,
++        full_ghost_library=lib,reusable_conventional_source=conventional,phone_repair_attempts=0,
++        local_pre_delivery_repairs=0, local_candidate_repairs=0, prior_local_shared_repair_retained=True,
++        human_effort_measured=False,winner=None))
++
++if __name__=='__main__':
++    if sys.argv[1]=='score':score(Path(sys.argv[2]))
++    else:main(Path(sys.argv[2]))
+--- /dev/null
++++ verify4b4.py
+@@ -0,0 +1,118 @@
++"""Verify previous exact evidence, R4 source and matched telemetry."""
++import hashlib
++import json
++import shutil
++import statistics
++import sys
++from pathlib import Path
++import verify4b3 as prev
++from verify4b1 import HEAD,SPEC,FIXTURE,read,sha,dump,manifest
++def digest(trace):
++    return hashlib.sha256(json.dumps(trace,sort_keys=True,separators=(",",":")).encode()).hexdigest()
++
++R3_PINS={'host_stage4_r3.py': 'c8d937f3b37145d1763fa2a6cdfa33e15ae5f014e26b143dbffe3e017f9ca700', 'accept_r3.py': '56f2ee65a621a4a8eec637a19ee6fc11ce989c8829417909c1f4b8b2be4e4da9', 'test_r3.py': '0e43f662079c4a4614c9332e7673c1e62048c7fa6ca270333336ae01515cd1ab', 'measure_r3.py': 'e7fb205623689e80d1ecbd8290556b9594a70031838815147f9f1530505a0cc7', 'verify4b3.py': 'abf2de243f74cf3b132b0431647564a79962e5399bc68cdf698b64f1f525f1b2', 'verify4b2.py': '98b6da903870af35beffa421663dee2df7bd28fa13aef19921f386399a08b0fb', 'verify4b1.py': '00a2b3cf0b1aa12cfa6e234b2b9ff040b015cb097de269cfdd587e4e90edf4eb'}
++SEMANTICS={**prev.SEMANTICS,'faction_change':'ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5'}
++COUNTS={**prev.COUNTS,'fact_revocation':13}
++
++def check_profiles(m,t,names):
++    assert set(m['profiles'])==set(t)==set(names) and m['repeats']==9 and m['winner'] is None
++    for n in names:
++        p=m['profiles'][n]; pair=t[n]
++        assert set(pair)==set(p['raw'])==set(p['memory'])=={'ghost','conventional'}
++        assert pair['ghost']==pair['conventional'] and len(pair['ghost'])==COUNTS[n]
++        assert p['semantic']==digest(pair['ghost'])
++        for model,rows in p['raw'].items():
++            assert len(rows)==9
++            assert all(x['semantic']==p['semantic'] and x['allocation_peak_bytes'] is None for x in rows)
++            assert p['memory'][model]['semantic']==p['semantic'] and p['memory'][model]['allocation_peak_bytes']>0
++            for k,v in p['metrics'][model].items():
++                values=[x[k] for x in rows]
++                assert v==dict(median=statistics.median(values),min=min(values),max=max(values))
++        ratios=[g['wall_ns']/c['wall_ns'] for g,c in zip(p['raw']['ghost'],p['raw']['conventional'])]
++        assert p['paired_wall_ratio']==dict(median=statistics.median(ratios),min=min(ratios),max=max(ratios))
++
++def check_r3(r,a,r2):
++    manifest(r,25)
++    q=read(r/'qualification4b3.json')
++    want=dict(status='STAGE4B3_R3_BOUNDED_EVIDENCE_VERIFIED',head=HEAD,spec_sha256=SPEC,fixture_sha256=FIXTURE,
++        prior_manifest_sha256=sha(r2/'manifest.json'),stage4a_manifest_sha256=sha(a/'manifest.json'),baseline=402,native_replays=2,commands_each=193,
++        frozen_steps=71,r1_steps=14,r2_steps=12,r3_steps=9,completed_steps=35,remaining_steps=36,r3_denials=4,oracle_parity=True,runner_negative_controls=6,
++        matched_pairs=27,runs=54,allocation_passes=6,shared_host_files=1,ghost_specific_changes=0,conventional_specific_changes=0,
++        local_repairs=2,local_candidate_repairs=0,phone_repairs=0,full_session_restore='deferred_R5',human_effort_measured=False,winner=None,
++        production_unchanged=True,game_unchanged=True,remote_verified=True,clean_worktree=True,commit=False,push=False,distribution_authorized=False,production_promotion=False)
++    for k,v in want.items(): assert type(q[k]) is type(v) and q[k]==v,k
++    assert q['coverage']==prev.coverage(r)==dict(lines=[9,9],branches=[4,4],missing_lines=[],missing_branches=[])
++    assert read(r/'first_submission_pins.json')==R3_PINS
++    for n,h in R3_PINS.items(): assert sha(r/'first_submission'/n)==h,n
++    t=read(r/'r3_oracle_traces.json');m=read(r/'r3_measurements.json')
++    for n,trace in read(r2/'r2_oracle_traces.json').items(): assert t[n]==trace
++    check_profiles(m,t,SEMANTICS)
++    expected={'expiry_boundary':(1466953,2399922,1.6479777979384198),'local_withdrawal':(1224024,2025039,1.6514934617131913),'faction_change':(914961,1536836,1.6712550431179791)}
++    for n,p in m['profiles'].items():
++        assert p['semantic']==SEMANTICS[n]
++        assert (p['metrics']['conventional']['wall_ns']['median'],p['metrics']['ghost']['wall_ns']['median'],p['paired_wall_ratio']['median'])==expected[n]
++    score=read(r/'r3_score.json');s=score['files']['host_stage4_r3.py']
++    assert [s[k] for k in ('inserted_lines','ast_statements_added','decision_proxy_added')]==[12,10,4]
++    assert score['ghost_specific_changes']==score['conventional_specific_changes']==0
++    print('R3_RETAINED_MANIFEST=25 RAW_RUNS=54 FIRST_SUBMISSION=EXACT')
++
++def identity(r):
++    return {n:sha(r/n) for n in ('manifest.json','qualification4b3.json','r3_measurements.json','r3_oracle_traces.json')}
++
++def prior(a,s3,r1,r2,r3,e,work):
++    prev.prior(a,s3,r1,r2,e,work);check_r3(r3,a,r2)
++    for n,h in R3_PINS.items():
++        target=work/n
++        if not target.exists(): shutil.copyfile(r3/'first_submission'/n,target)
++        assert sha(target)==h,n
++    dump(e/'r3_identity.json',identity(r3))
++
++def post(a,s3,r1,r2,r3,e,work):
++    prev.post(a,s3,r1,r2,e,work);check_r3(r3,a,r2)
++    for n,h in R3_PINS.items(): assert sha(work/n)==h,n
++    assert read(e/'r3_identity.json')==identity(r3)
++    print('R3_SOURCE_AND_TIMING_UNCHANGED=PASS')
++
++def coverage(e):
++    report=read(e/'r4_coverage.json');assert report['meta']['branch_coverage']
++    rows=[v for n,v in report['files'].items() if Path(n).name=='host_stage4_r4.py'];assert len(rows)==1
++    x=rows[0];s=x['summary']
++    result=dict(lines=[s['covered_lines'],s['num_statements']],branches=[s['covered_branches'],s['num_branches']],missing_lines=x['missing_lines'],missing_branches=x['missing_branches'])
++    assert result['lines'][0]==result['lines'][1] and result['branches'][0]==result['branches'][1] and not result['missing_lines'] and not result['missing_branches'],result
++    return result
++
++def finish(e,a,r3):
++    c=coverage(e);m=read(e/'r4_measurements.json');t=read(e/'r4_oracle_traces.json');score=read(e/'r4_score.json')
++    check_profiles(m,t,COUNTS)
++    for n,trace in read(r3/'r3_oracle_traces.json').items(): assert t[n]==trace
++    assert score['ghost_specific_changes']==score['conventional_specific_changes']==0
++    s=score['files']['host_stage4_r4.py']
++    assert sum(x['expect']['outcome']=='denied' for x in read(a/'stage4_fixtures.json')['scenarios'][3]['steps'])==3
++    q=dict(status='STAGE4B4_R4_BOUNDED_EVIDENCE_VERIFIED',head=HEAD,spec_sha256=SPEC,fixture_sha256=FIXTURE,
++        prior_manifest_sha256=sha(r3/'manifest.json'),stage4a_manifest_sha256=sha(a/'manifest.json'),baseline=402,native_replays=2,commands_each=193,
++        frozen_steps=71,r1_steps=14,r2_steps=12,r3_steps=9,r4_steps=13,completed_steps=48,remaining_steps=23,r4_denials=3,oracle_parity=True,runner_negative_controls=6,
++        matched_pairs=36,runs=72,allocation_passes=8,coverage=c,shared_host_files=1,ghost_specific_changes=0,conventional_specific_changes=0,
++        local_repairs=0,local_candidate_repairs=0,phone_repairs=0,full_session_restore='deferred_R5',human_effort_measured=False,winner=None,
++        production_unchanged=True,game_unchanged=True,remote_verified=True,clean_worktree=True,commit=False,push=False,distribution_authorized=False,production_promotion=False)
++    dump(e/'qualification4b4.json',q)
++    files={str(p.relative_to(e)):sha(p) for p in sorted(e.rglob('*')) if p.is_file() and p.name!='manifest.json'}
++    dump(e/'manifest.json',files);manifest(e,len(files))
++    print('=== GHO-CENTRIC COMPACT HANDOFF v1 ===')
++    print('STATUS='+q['status']+' HEAD='+HEAD)
++    print('SPEC_SHA256='+SPEC+' FIXTURE_SHA256='+FIXTURE)
++    print('PRIOR_MANIFESTS=95+30+22+22+25 R1_RETAINED_RUNS=18 R2_RETAINED_RUNS=36 R3_RETAINED_RUNS=54 BASELINE=402/402 NATIVE_REPLAYS=2x193 STAGE3_ORACLES=6')
++    print('R1_STEPS=14 R2_STEPS=12 R3_STEPS=9 R4_STEPS=13 R4_DENIALS=3 CUMULATIVE_STEPS=48 REMAINING_STEPS=23 ORACLE_PARITY=PASS R1_R2_R3_TRACES=EXACT NEGATIVE_CONTROLS=6/6')
++    for n,p in m['profiles'].items():
++        for model,x in p['metrics'].items():print('PROFILE='+n+' MODEL='+model+' '+' '.join(k+'='+str(x[k]['median']) for k in x)+' allocation_peak_bytes='+str(p['memory'][model]['allocation_peak_bytes']))
++        print('PROFILE='+n+' PAIRED_WALL_RATIO='+json.dumps(p['paired_wall_ratio'],separators=(',',':')))
++    print('MATCHED_PAIRS=36 RUNS=72 ALLOCATION_PASSES=8')
++    print('SOURCE=shared_host files=1 lines_added='+str(s['inserted_lines'])+' ast_added='+str(s['ast_statements_added'])+' decision_added='+str(s['decision_proxy_added'])+' GHOST_SPECIFIC=0 CONVENTIONAL_SPECIFIC=0')
++    print('LOCAL_REPAIRS=0 LOCAL_CANDIDATE_REPAIRS=0 PHONE_REPAIRS=0 HUMAN_EFFORT=UNMEASURED FULL_SESSION_RESTORE=DEFERRED_R5')
++    print('TARGET_COVERAGE=PASS '+json.dumps(c,separators=(',',':')))
++    print('MANIFEST_VERIFIED='+str(len(files))+' PRODUCTION_UNCHANGED=PASS GAME_UNCHANGED=PASS REMOTE_VERIFIED=PASS CLEAN_WORKTREE=PASS')
++    print('WINNER=NONE COMMIT=NONE PUSH=NONE DISTRIBUTION=NOT_AUTHORIZED PRODUCTION_PROMOTION=NOT_AUTHORIZED')
++    print('NEXT=STAGE4B4_RESULT_ADJUDICATION EVIDENCE='+str(e))
++    print('=== END HANDOFF ===')
++
++if __name__=='__main__':
++    op=sys.argv[1];{'prior':prior,'post':post,'coverage':coverage,'finish':finish}[op](*(Path(x) for x in sys.argv[2:]))

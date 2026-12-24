@@ -1,0 +1,73 @@
+{
+  "baseline": 402,
+  "clean_worktree": true,
+  "commands_each": 193,
+  "commit": false,
+  "distribution_authorized": false,
+  "fixture_lint": {
+    "behavioral_execution": false,
+    "counts": {
+      "denied": 26,
+      "retry": 3,
+      "roundtrip": 3,
+      "scenarios": 5,
+      "steps": 71
+    },
+    "negative_controls": 3
+  },
+  "game_unchanged": true,
+  "head": "9125b284e06a8916a9e3801e9a0c4b8affe77070",
+  "implementation_run": false,
+  "independent_review_complete": false,
+  "mutations_run": false,
+  "native_replays": 2,
+  "prior_stage3_manifest_sha256": "6d005f897be48bd27b828f31ec54ac2c06aa6b4d06329a2e263924d57f84bc80",
+  "prior_stage3_runs": 42,
+  "production_promotion": false,
+  "production_unchanged": true,
+  "push": false,
+  "remote_verified": true,
+  "spec_sha256": "c06c4345bf5b03027d20151157d9bbdb714482db950f35f02914640f625fc182",
+  "stage3_coverage": {
+    "conventional_stage3.py": {
+      "branches": [
+        0,
+        0
+      ],
+      "lines": [
+        4,
+        4
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_stage3.py": {
+      "branches": [
+        0,
+        0
+      ],
+      "lines": [
+        4,
+        4
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "host_stage3.py": {
+      "branches": [
+        12,
+        12
+      ],
+      "lines": [
+        29,
+        29
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    }
+  },
+  "stage3_manifest": 30,
+  "stage3_oracle_replays": 6,
+  "status": "STAGE4A_SPECIFICATION_FROZEN",
+  "winner": null
+}

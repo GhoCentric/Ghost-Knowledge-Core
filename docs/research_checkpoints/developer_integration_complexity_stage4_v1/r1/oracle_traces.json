@@ -1,0 +1,4896 @@
+{
+  "conventional": [
+    [
+      {
+        "label": "a",
+        "outcome": "ok"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "a": {
+            "coat": "blue",
+            "direction": "west"
+          }
+        },
+        "history": [
+          "a"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            []
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            []
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            []
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 0,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": "d",
+        "outcome": "ok"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "a": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            []
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            []
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 0,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": "b",
+        "outcome": "ok"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "a": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "b": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            []
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 0,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "ok"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "a": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "b": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            []
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 2,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": "c",
+        "outcome": "ok"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "a": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "b": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "c": {
+            "coat": "blue"
+          },
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 2,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "ok"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ]
+  ],
+  "ghost": [
+    [
+      {
+        "label": "a",
+        "outcome": "ok"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "a": {
+            "coat": "blue",
+            "direction": "west"
+          }
+        },
+        "history": [
+          "a"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            []
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            []
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            []
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 0,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": "d",
+        "outcome": "ok"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "a": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            []
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            []
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 0,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": "b",
+        "outcome": "ok"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "a": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "b": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            []
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 0,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "ok"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "a": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "b": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            []
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 2,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": "c",
+        "outcome": "ok"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "a": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "b": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "c": {
+            "coat": "blue"
+          },
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 2,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "ok"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ],
+    [
+      {
+        "label": null,
+        "outcome": "denied"
+      },
+      {
+        "blocks": [],
+        "bridges": [
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "effective": {
+          "d": {
+            "color": "gold"
+          }
+        },
+        "history": [
+          "a",
+          "d",
+          "b",
+          "c"
+        ],
+        "members": {
+          "A": "red",
+          "B": "red",
+          "C": "red",
+          "D": "amber",
+          "U": "neutral"
+        },
+        "records": {
+          "a": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          },
+          "b": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "owner": "B",
+            "source_actor": "A",
+            "source_label": "a"
+          },
+          "c": {
+            "deadline": 3,
+            "details": {
+              "coat": "blue"
+            },
+            "fact": "route",
+            "owner": "C",
+            "source_actor": "B",
+            "source_label": "b"
+          },
+          "d": {
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "owner": "A",
+            "source_actor": null,
+            "source_label": null
+          }
+        },
+        "scoped_order": [
+          [
+            "A",
+            "route",
+            [
+              "a"
+            ]
+          ],
+          [
+            "A",
+            "badge",
+            [
+              "d"
+            ]
+          ],
+          [
+            "A",
+            "unknown",
+            []
+          ],
+          [
+            "B",
+            "route",
+            [
+              "b"
+            ]
+          ],
+          [
+            "B",
+            "badge",
+            []
+          ],
+          [
+            "B",
+            "unknown",
+            []
+          ],
+          [
+            "C",
+            "route",
+            [
+              "c"
+            ]
+          ],
+          [
+            "C",
+            "badge",
+            []
+          ],
+          [
+            "C",
+            "unknown",
+            []
+          ],
+          [
+            "D",
+            "route",
+            []
+          ],
+          [
+            "D",
+            "badge",
+            []
+          ],
+          [
+            "D",
+            "unknown",
+            []
+          ],
+          [
+            "U",
+            "route",
+            []
+          ],
+          [
+            "U",
+            "badge",
+            []
+          ],
+          [
+            "U",
+            "unknown",
+            []
+          ],
+          [
+            "unknown",
+            "route",
+            []
+          ],
+          [
+            "unknown",
+            "badge",
+            []
+          ],
+          [
+            "unknown",
+            "unknown",
+            []
+          ]
+        ],
+        "tick": 3,
+        "withdrawals": []
+      }
+    ]
+  ]
+}

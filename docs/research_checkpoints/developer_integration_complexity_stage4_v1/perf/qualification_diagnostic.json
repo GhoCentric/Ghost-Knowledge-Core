@@ -1,0 +1,21 @@
+{
+  "baseline": 402,
+  "candidate": "shared_batched_read_projection",
+  "commands_each": 193,
+  "commit": false,
+  "distribution_authorized": false,
+  "engine_changed": false,
+  "fixture_sha256": "311187a12bae2a9338ed7ec43147aa76a7f82619da0a4f1a4c33bbf8f980f70c",
+  "game_changed": false,
+  "head": "9125b284e06a8916a9e3801e9a0c4b8affe77070",
+  "native_replays": 2,
+  "oracle_parity": true,
+  "prior_r4_manifest_sha256": "4cc50b1a1a9b0cf57482e27afad9f8dd36c883d2c128285013436fb2e2f21e94",
+  "production_promotion": false,
+  "profiles": 4,
+  "push": false,
+  "runs": 144,
+  "spec_sha256": "c06c4345bf5b03027d20151157d9bbdb714482db950f35f02914640f625fc182",
+  "status": "PERFORMANCE_ATTRIBUTION_BOUNDED_EVIDENCE_VERIFIED",
+  "winner": null
+}

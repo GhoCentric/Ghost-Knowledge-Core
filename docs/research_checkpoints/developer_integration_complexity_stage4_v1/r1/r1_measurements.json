@@ -1,0 +1,323 @@
+{
+  "environment": {
+    "platform": "Android-17-aarch64-64bit",
+    "python": "3.13.13 (main, Apr 10 2026, 16:12:19) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f0"
+  },
+  "limits": [
+    "Timing includes commands, projection, label bookkeeping for equal workloads; setup, oracle comparison, digest and save/restore outside.",
+    "Complete session snapshot emission measured; complete session restore is R5 and not implemented. Backend-only trusted restore timed separately.",
+    "Traced allocations are separate passes, not RSS. No human developer effort measurement."
+  ],
+  "memory": {
+    "conventional": {
+      "allocation_peak_bytes": 78521,
+      "backend_bytes": 719,
+      "backend_restore_ns": 67149,
+      "backend_save_ns": 13282,
+      "cpu_ns": 5859374,
+      "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+      "session_snapshot_bytes": 1200,
+      "session_snapshot_ns": 28359,
+      "wall_ns": 5973398
+    },
+    "ghost": {
+      "allocation_peak_bytes": 82180,
+      "backend_bytes": 1206,
+      "backend_restore_ns": 279609,
+      "backend_save_ns": 19101,
+      "cpu_ns": 8599961,
+      "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+      "session_snapshot_bytes": 1884,
+      "session_snapshot_ns": 39258,
+      "wall_ns": 8625430
+    }
+  },
+  "metrics": {
+    "conventional": {
+      "backend_bytes": {
+        "max": 719,
+        "median": 719,
+        "min": 719
+      },
+      "backend_restore_ns": {
+        "max": 75079,
+        "median": 63359,
+        "min": 60859
+      },
+      "backend_save_ns": {
+        "max": 14532,
+        "median": 13203,
+        "min": 12344
+      },
+      "cpu_ns": {
+        "max": 963320,
+        "median": 890508,
+        "min": 864337
+      },
+      "session_snapshot_bytes": {
+        "max": 1200,
+        "median": 1200,
+        "min": 1200
+      },
+      "session_snapshot_ns": {
+        "max": 29453,
+        "median": 26875,
+        "min": 25938
+      },
+      "wall_ns": {
+        "max": 962383,
+        "median": 898399,
+        "min": 865898
+      }
+    },
+    "ghost": {
+      "backend_bytes": {
+        "max": 1206,
+        "median": 1206,
+        "min": 1206
+      },
+      "backend_restore_ns": {
+        "max": 486914,
+        "median": 262539,
+        "min": 251445
+      },
+      "backend_save_ns": {
+        "max": 19140,
+        "median": 17891,
+        "min": 17500
+      },
+      "cpu_ns": {
+        "max": 1689453,
+        "median": 1517227,
+        "min": 1474687
+      },
+      "session_snapshot_bytes": {
+        "max": 1884,
+        "median": 1884,
+        "min": 1884
+      },
+      "session_snapshot_ns": {
+        "max": 83281,
+        "median": 34024,
+        "min": 32812
+      },
+      "wall_ns": {
+        "max": 1717461,
+        "median": 1552032,
+        "min": 1473750
+      }
+    }
+  },
+  "paired_wall_ratio": {
+    "max": 1.955306429375688,
+    "median": 1.711649981492433,
+    "min": 1.6189053630415333
+  },
+  "raw": {
+    "conventional": [
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 719,
+        "backend_restore_ns": 75079,
+        "backend_save_ns": 13203,
+        "cpu_ns": 880000,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1200,
+        "session_snapshot_ns": 28710,
+        "wall_ns": 878359
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 719,
+        "backend_restore_ns": 65508,
+        "backend_save_ns": 12383,
+        "cpu_ns": 864337,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1200,
+        "session_snapshot_ns": 26875,
+        "wall_ns": 898399
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 719,
+        "backend_restore_ns": 69883,
+        "backend_save_ns": 14141,
+        "cpu_ns": 963320,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1200,
+        "session_snapshot_ns": 29453,
+        "wall_ns": 962383
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 719,
+        "backend_restore_ns": 68593,
+        "backend_save_ns": 14532,
+        "cpu_ns": 941016,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1200,
+        "session_snapshot_ns": 29414,
+        "wall_ns": 940156
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 719,
+        "backend_restore_ns": 61953,
+        "backend_save_ns": 12344,
+        "cpu_ns": 868828,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1200,
+        "session_snapshot_ns": 25938,
+        "wall_ns": 868007
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 719,
+        "backend_restore_ns": 61094,
+        "backend_save_ns": 12969,
+        "cpu_ns": 904024,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1200,
+        "session_snapshot_ns": 26289,
+        "wall_ns": 903125
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 719,
+        "backend_restore_ns": 63359,
+        "backend_save_ns": 13203,
+        "cpu_ns": 892266,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1200,
+        "session_snapshot_ns": 26836,
+        "wall_ns": 908438
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 719,
+        "backend_restore_ns": 60859,
+        "backend_save_ns": 13008,
+        "cpu_ns": 866641,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1200,
+        "session_snapshot_ns": 26172,
+        "wall_ns": 865898
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 719,
+        "backend_restore_ns": 62734,
+        "backend_save_ns": 13789,
+        "cpu_ns": 890508,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1200,
+        "session_snapshot_ns": 27227,
+        "wall_ns": 889687
+      }
+    ],
+    "ghost": [
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 1206,
+        "backend_restore_ns": 486914,
+        "backend_save_ns": 18476,
+        "cpu_ns": 1689453,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1884,
+        "session_snapshot_ns": 83281,
+        "wall_ns": 1717461
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 1206,
+        "backend_restore_ns": 283516,
+        "backend_save_ns": 17891,
+        "cpu_ns": 1474687,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1884,
+        "session_snapshot_ns": 34375,
+        "wall_ns": 1473750
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 1206,
+        "backend_restore_ns": 288125,
+        "backend_save_ns": 18906,
+        "cpu_ns": 1543554,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1884,
+        "session_snapshot_ns": 36094,
+        "wall_ns": 1558007
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 1206,
+        "backend_restore_ns": 288281,
+        "backend_save_ns": 19140,
+        "cpu_ns": 1610313,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1884,
+        "session_snapshot_ns": 36367,
+        "wall_ns": 1609218
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 1206,
+        "backend_restore_ns": 251445,
+        "backend_save_ns": 17773,
+        "cpu_ns": 1614374,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1884,
+        "session_snapshot_ns": 33399,
+        "wall_ns": 1628555
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 1206,
+        "backend_restore_ns": 262539,
+        "backend_save_ns": 17851,
+        "cpu_ns": 1513163,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1884,
+        "session_snapshot_ns": 33750,
+        "wall_ns": 1552032
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 1206,
+        "backend_restore_ns": 255703,
+        "backend_save_ns": 17656,
+        "cpu_ns": 1510898,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1884,
+        "session_snapshot_ns": 33399,
+        "wall_ns": 1510040
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 1206,
+        "backend_restore_ns": 260195,
+        "backend_save_ns": 18008,
+        "cpu_ns": 1517227,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1884,
+        "session_snapshot_ns": 34024,
+        "wall_ns": 1516523
+      },
+      {
+        "allocation_peak_bytes": null,
+        "backend_bytes": 1206,
+        "backend_restore_ns": 254609,
+        "backend_save_ns": 17500,
+        "cpu_ns": 1503789,
+        "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+        "session_snapshot_bytes": 1884,
+        "session_snapshot_ns": 32812,
+        "wall_ns": 1502695
+      }
+    ]
+  },
+  "repeats": 9,
+  "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+  "winner": null
+}

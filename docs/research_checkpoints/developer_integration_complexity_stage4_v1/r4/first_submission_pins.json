@@ -1,0 +1,10 @@
+{
+  "accept_r4.py": "3f9d7e50aceb16faefe2df7eeb9fdfb1b56dc72bb9916673eef5f045c49139da",
+  "host_stage4_r4.py": "64905145341ca777ed461d2938bd8b2a52260c2b195034fd299ba2b1589bc4ca",
+  "measure_r4.py": "6aba86cc5bd887f951e0accd0394bf8c98a5983cc424ee5212683793e190c1c8",
+  "test_r4.py": "257d3cd43c3f1d8b6c29abfaedea468c584ab8d70b551a48ad43a24534f14cbc",
+  "verify4b1.py": "00a2b3cf0b1aa12cfa6e234b2b9ff040b015cb097de269cfdd587e4e90edf4eb",
+  "verify4b2.py": "98b6da903870af35beffa421663dee2df7bd28fa13aef19921f386399a08b0fb",
+  "verify4b3.py": "abf2de243f74cf3b132b0431647564a79962e5399bc68cdf698b64f1f525f1b2",
+  "verify4b4.py": "7df5d1a97eb34c1d262d26641d93fda6dd5ca75cc67e157f56ab6ef89997c5dc"
+}

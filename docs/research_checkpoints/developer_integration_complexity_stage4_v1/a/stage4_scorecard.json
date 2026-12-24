@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "study": "stage4_maintenance_v1",
+  "requests_in_order": ["R1", "R2", "R3", "R4", "R5"],
+  "buckets": ["shared_host", "ghost_adapter", "ghost_engine", "conventional_adapter", "conventional_ledger", "tests", "tooling"],
+  "rules": {
+    "shared_host_count_once": true,
+    "max_repair_attempts_each_side_per_request": 3,
+    "snapshot_first_submission_before_repair": true,
+    "no_speed_correctness_gate": true,
+    "human_effort_measured": false,
+    "aggregate_winner": null,
+    "same_requirements_and_acceptance": true,
+    "all_prior_non_amended_tests_required": true,
+    "no_production_promotion": true
+  },
+  "source_metrics": {
+    "file_identity": "relative path, before and after SHA256, added/modified/deleted status; report renames separately",
+    "lines": "git-compatible unified diff added and removed physical lines, with mechanical-only changes separately identified",
+    "ast_statements": "count before and after ast.stmt nodes; also report structural statement edits, never treat net change as churn",
+    "decision_proxy": "If, For, While, IfExp, ExceptHandler, BoolOp, comprehension nodes, before and after",
+    "functions": "qualified function/class names added, removed or changed by normalized AST comparison",
+    "dependencies": "direct static import edges added/removed; separately list dynamic or indirect dependencies not captured",
+    "components": "count distinct predeclared buckets and modules affected, shared counted once",
+    "full_library": "report entire engine and reusable ledger source separately from adapter delta"
+  },
+  "quality_metrics": {
+    "first_submission": "retain immutable source pins and full test outcomes before any repair",
+    "repair_attempt": "retain source delta, observed defect witness, and all test outcomes for each attempt",
+    "final": "number of passed/failed/skipped tests, failed case IDs, statement and branch coverage for changed/new implementation scope; coverage alone proves no correctness",
+    "fixture_outcomes": "exact expected projection and outcome after every step, denial and retry snapshot identity, restore checks",
+    "mutants": "Stage 4C separate killed/survived/invalid/equivalent counts with concrete witness; not performed at 4A"
+  },
+  "runtime_metrics": {
+    "paired_repeats_per_profile": 9,
+    "order": "alternate Ghost-first, conventional-first; same scenario, query schedule and runtime",
+    "wall_ns": "perf_counter_ns around entire agreed workload; separate fixture setup, oracle checking and benchmark measurement",
+    "cpu_ns": "process_time_ns around same workload",
+    "save_restore_ns": "separate per-operation durations with counts",
+    "save_bytes": "actual serialized complete session bytes",
+    "allocation_peak_bytes": "separate traced allocation pass, not RSS",
+    "summary": "raw per-run data, paired ratio median and range; record environment and semantic signatures; no pooling unlike scenarios",
+    "limits": "bounded Python gameplay host study; trusted same-version saves; no universal performance or adoption inference"
+  }
+}

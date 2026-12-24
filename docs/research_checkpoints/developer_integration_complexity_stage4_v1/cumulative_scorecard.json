@@ -1,0 +1,137 @@
+{
+  "fused_runs": 288,
+  "human_effort_measured": false,
+  "independent_review": "pending",
+  "matched_pairs": 135,
+  "mutation_tests": "pending",
+  "performance_attribution_runs": 144,
+  "persistence_scope": "trusted same version same fact configuration",
+  "rows": [
+    {
+      "conventional_specific": 0,
+      "coverage": {
+        "branches": [
+          22,
+          22
+        ],
+        "lines": [
+          61,
+          61
+        ],
+        "missing_branches": [],
+        "missing_lines": []
+      },
+      "denials": 8,
+      "ghost_specific": 0,
+      "request": "R1",
+      "runs": 18,
+      "shared_ast": 60,
+      "shared_decisions": 32,
+      "shared_lines": 79,
+      "steps": 14
+    },
+    {
+      "conventional_specific": 0,
+      "coverage": {
+        "branches": [
+          14,
+          14
+        ],
+        "lines": [
+          40,
+          40
+        ],
+        "missing_branches": [],
+        "missing_lines": []
+      },
+      "denials": 6,
+      "ghost_specific": 0,
+      "request": "R2",
+      "runs": 36,
+      "shared_ast": 41,
+      "shared_decisions": 20,
+      "shared_lines": 50,
+      "steps": 12
+    },
+    {
+      "conventional_specific": 0,
+      "coverage": {
+        "branches": [
+          4,
+          4
+        ],
+        "lines": [
+          9,
+          9
+        ],
+        "missing_branches": [],
+        "missing_lines": []
+      },
+      "denials": 4,
+      "ghost_specific": 0,
+      "request": "R3",
+      "runs": 54,
+      "shared_ast": 10,
+      "shared_decisions": 4,
+      "shared_lines": 12,
+      "steps": 9
+    },
+    {
+      "conventional_specific": 0,
+      "coverage": {
+        "branches": [
+          2,
+          2
+        ],
+        "lines": [
+          9,
+          9
+        ],
+        "missing_branches": [],
+        "missing_lines": []
+      },
+      "denials": 3,
+      "ghost_specific": 0,
+      "request": "R4",
+      "runs": 72,
+      "shared_ast": 10,
+      "shared_decisions": 1,
+      "shared_lines": 12,
+      "steps": 13
+    },
+    {
+      "conventional_specific": 0,
+      "coverage": {
+        "branches": [
+          4,
+          4
+        ],
+        "lines": [
+          18,
+          18
+        ],
+        "missing_branches": [],
+        "missing_lines": []
+      },
+      "denials": 5,
+      "ghost_specific": 0,
+      "request": "R5",
+      "runs": 90,
+      "shared_ast": 19,
+      "shared_decisions": 3,
+      "shared_lines": 22,
+      "steps": 23
+    }
+  ],
+  "totals": {
+    "conventional_specific": 0,
+    "denials": 26,
+    "ghost_specific": 0,
+    "runs": 270,
+    "shared_ast": 140,
+    "shared_decisions": 60,
+    "shared_lines": 175,
+    "steps": 71
+  },
+  "winner": null
+}

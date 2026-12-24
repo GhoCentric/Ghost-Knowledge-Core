@@ -1,0 +1,9 @@
+{
+  "PROTOCOL_STAGE4A.md": "fa81f401fa84b9217034011d6998ea42abc208021a0daeaffcdfb77ee5940a73",
+  "baseline_pins.json": "38cc61cb2e3d7e76528533e20c3d7f38719f274fec004bd7f6cd525920b13e65",
+  "contract_audit.json": "8e83f99a93bf7da4a041a382039c509822d5a55364266e36353d861a7367e658",
+  "fixture_lint.json": "3bbd6a95194eedd8de759cd7ec8a806ae38db04882fd3fa98fc59157a73c5b1f",
+  "stage4_fixtures.json": "311187a12bae2a9338ed7ec43147aa76a7f82619da0a4f1a4c33bbf8f980f70c",
+  "stage4_scorecard.json": "d1fda066c18ed592c6bf9d0ba2135da4859ee0e38144bac0c709b741ad56a9dd",
+  "verify4a.py": "9bbb0156c8a6395ac93364bd244ebb86408ff30d5c4264937ae2b74b3adbb092"
+}

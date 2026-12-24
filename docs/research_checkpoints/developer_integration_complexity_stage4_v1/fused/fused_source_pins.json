@@ -1,0 +1,7 @@
+{
+  "fused.py": "c82d53a637bc9fa42306e5c7b08c4ded08b5058ce4aa2d830f69243c67c9f5a3",
+  "measure_fused.py": "9869e481de802eeb532476396acc327972c130ef2364cecdb0ec5fec9eaeee77",
+  "reanchor.py": "804b26775c7b664eb3c04d6879975be6484869cb09889f9c2e18b06b9b631f67",
+  "test_fused.py": "76a22652a784f6f11420b95ed3beead437d7a360bdc18d0a69f3036859c9fd65",
+  "verify_fused.py": "ca1f9c32a35c2c408eef50b265b87b90b565780cc2494b57fb8de4fb49612ac9"
+}

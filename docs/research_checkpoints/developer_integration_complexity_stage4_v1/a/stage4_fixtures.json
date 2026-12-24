@@ -1,0 +1,3735 @@
+{
+  "initial": {
+    "blocks": [],
+    "bridges": [
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "facts": [
+      "route",
+      "badge"
+    ],
+    "members": {
+      "A": "red",
+      "B": "red",
+      "C": "red",
+      "D": "amber",
+      "U": "neutral"
+    },
+    "tick": 0,
+    "withdrawals": []
+  },
+  "scenarios": [
+    {
+      "catalog": {
+        "a": {
+          "deadline": 3,
+          "details": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "fact": "route",
+          "owner": "A",
+          "source_actor": null,
+          "source_label": null
+        },
+        "b": {
+          "deadline": 3,
+          "details": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "fact": "route",
+          "owner": "B",
+          "source_actor": "A",
+          "source_label": "a"
+        },
+        "c": {
+          "deadline": 3,
+          "details": {
+            "coat": "blue"
+          },
+          "fact": "route",
+          "owner": "C",
+          "source_actor": "B",
+          "source_label": "b"
+        },
+        "d": {
+          "deadline": null,
+          "details": {
+            "color": "gold"
+          },
+          "fact": "badge",
+          "owner": "A",
+          "source_actor": null,
+          "source_label": null
+        }
+      },
+      "id": "expiry_boundary",
+      "requirements": [
+        "R1"
+      ],
+      "steps": [
+        {
+          "args": {
+            "actor": "A",
+            "deadline": 3,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "label": "a"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              }
+            },
+            "history": [
+              "a"
+            ],
+            "label": "a",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "actor": "A",
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "label": "d"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "d"
+            ],
+            "label": "d",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "direction",
+              "coat"
+            ],
+            "label": "b",
+            "listener": "B",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "d",
+              "b"
+            ],
+            "label": "b",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "tick": 2
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "d",
+              "b"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 2,
+            "withdrawals": []
+          },
+          "op": "tick"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "coat"
+            ],
+            "label": "c",
+            "listener": "C",
+            "source": "b",
+            "speaker": "B"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "coat": "blue"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "d",
+              "b",
+              "c"
+            ],
+            "label": "c",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 2,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "tick": 3
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "d",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 3,
+            "withdrawals": []
+          },
+          "op": "tick"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "coat"
+            ],
+            "label": null,
+            "listener": "C",
+            "source": "b",
+            "speaker": "B"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "d",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 3,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "direction",
+              "coat"
+            ],
+            "label": null,
+            "listener": "B",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "d",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 3,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "tick": 2
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "d",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 3,
+            "withdrawals": []
+          },
+          "op": "tick"
+        },
+        {
+          "args": {
+            "actor": "Z",
+            "deadline": null,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "label": null
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "d",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 3,
+            "withdrawals": []
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "actor": "A",
+            "deadline": null,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "missing",
+            "label": null
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "d",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 3,
+            "withdrawals": []
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "actor": "A",
+            "deadline": 2,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "label": null
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "d",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 3,
+            "withdrawals": []
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "coat"
+            ],
+            "label": null,
+            "listener": "B",
+            "source": "missing",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "d",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 3,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "fact": "badge",
+            "keys": [],
+            "label": null,
+            "listener": "B",
+            "source": "d",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "d",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 3,
+            "withdrawals": []
+          },
+          "op": "report"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "a": {
+          "deadline": null,
+          "details": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "fact": "route",
+          "owner": "A",
+          "source_actor": null,
+          "source_label": null
+        },
+        "b": {
+          "deadline": null,
+          "details": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "fact": "route",
+          "owner": "B",
+          "source_actor": "A",
+          "source_label": "a"
+        },
+        "c": {
+          "deadline": null,
+          "details": {
+            "color": "gold"
+          },
+          "fact": "badge",
+          "owner": "A",
+          "source_actor": null,
+          "source_label": null
+        },
+        "d": {
+          "deadline": null,
+          "details": {
+            "coat": "blue"
+          },
+          "fact": "route",
+          "owner": "C",
+          "source_actor": "A",
+          "source_label": "a"
+        },
+        "f": {
+          "deadline": null,
+          "details": {
+            "direction": "north"
+          },
+          "fact": "route",
+          "owner": "A",
+          "source_actor": null,
+          "source_label": null
+        }
+      },
+      "id": "local_withdrawal",
+      "requirements": [
+        "R1",
+        "R2"
+      ],
+      "steps": [
+        {
+          "args": {
+            "actor": "A",
+            "deadline": null,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "label": "a"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              }
+            },
+            "history": [
+              "a"
+            ],
+            "label": "a",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "direction",
+              "coat"
+            ],
+            "label": "b",
+            "listener": "B",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              }
+            },
+            "history": [
+              "a",
+              "b"
+            ],
+            "label": "b",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "actor": "A",
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "label": "c"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c"
+            ],
+            "label": "c",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "actor": "A",
+            "fact": "route",
+            "keys": [
+              "direction"
+            ],
+            "source": "a"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "withdraw"
+        },
+        {
+          "args": {
+            "actor": "B",
+            "fact": "route",
+            "keys": [
+              "coat"
+            ],
+            "source": "a"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 0,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "withdraw"
+        },
+        {
+          "args": {
+            "actor": "A",
+            "fact": "badge",
+            "keys": [
+              "coat"
+            ],
+            "source": "a"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 0,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "withdraw"
+        },
+        {
+          "args": {
+            "actor": "A",
+            "fact": "route",
+            "keys": [
+              "coat",
+              "missing"
+            ],
+            "source": "a"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 0,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "withdraw"
+        },
+        {
+          "args": {
+            "actor": "A",
+            "fact": "route",
+            "keys": [
+              "direction"
+            ],
+            "source": "a"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 0,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "withdraw"
+        },
+        {
+          "args": {
+            "actor": "A",
+            "fact": "route",
+            "keys": [],
+            "source": "a"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 0,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "withdraw"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "direction"
+            ],
+            "label": null,
+            "listener": "C",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 0,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "coat"
+            ],
+            "label": "d",
+            "listener": "C",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "coat": "blue"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": "d",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "actor": "A",
+            "deadline": null,
+            "details": {
+              "direction": "north"
+            },
+            "fact": "route",
+            "label": "f"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "coat": "blue"
+              },
+              "f": {
+                "direction": "north"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "f"
+            ],
+            "label": "f",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "observe"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "a": {
+          "deadline": null,
+          "details": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "fact": "route",
+          "owner": "A",
+          "source_actor": null,
+          "source_label": null
+        },
+        "b": {
+          "deadline": null,
+          "details": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "fact": "route",
+          "owner": "B",
+          "source_actor": "A",
+          "source_label": "a"
+        },
+        "c": {
+          "deadline": null,
+          "details": {
+            "color": "gold"
+          },
+          "fact": "badge",
+          "owner": "B",
+          "source_actor": null,
+          "source_label": null
+        },
+        "d": {
+          "deadline": null,
+          "details": {
+            "color": "gold"
+          },
+          "fact": "badge",
+          "owner": "D",
+          "source_actor": "B",
+          "source_label": "c"
+        }
+      },
+      "id": "faction_change",
+      "requirements": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "steps": [
+        {
+          "args": {
+            "actor": "A",
+            "deadline": null,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "label": "a"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              }
+            },
+            "history": [
+              "a"
+            ],
+            "label": "a",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "direction",
+              "coat"
+            ],
+            "label": "b",
+            "listener": "B",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              }
+            },
+            "history": [
+              "a",
+              "b"
+            ],
+            "label": "b",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "actor": "B",
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "label": "c"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c"
+            ],
+            "label": "c",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "fact": "badge",
+            "keys": [
+              "color"
+            ],
+            "label": null,
+            "listener": "D",
+            "source": "c",
+            "speaker": "B"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "actor": "B",
+            "faction": "amber"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "faction"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "coat"
+            ],
+            "label": null,
+            "listener": "B",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "fact": "badge",
+            "keys": [
+              "color"
+            ],
+            "label": "d",
+            "listener": "D",
+            "source": "c",
+            "speaker": "B"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": "d",
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "actor": "B",
+            "faction": "unknown"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "faction"
+        },
+        {
+          "args": {
+            "actor": "Z",
+            "faction": "red"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "faction"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "a": {
+          "deadline": null,
+          "details": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "fact": "route",
+          "owner": "A",
+          "source_actor": null,
+          "source_label": null
+        },
+        "b": {
+          "deadline": null,
+          "details": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "fact": "route",
+          "owner": "B",
+          "source_actor": "A",
+          "source_label": "a"
+        },
+        "c": {
+          "deadline": null,
+          "details": {
+            "color": "gold"
+          },
+          "fact": "badge",
+          "owner": "A",
+          "source_actor": null,
+          "source_label": null
+        },
+        "d": {
+          "deadline": null,
+          "details": {
+            "color": "gold"
+          },
+          "fact": "badge",
+          "owner": "B",
+          "source_actor": "A",
+          "source_label": "c"
+        },
+        "f": {
+          "deadline": null,
+          "details": {
+            "direction": "north"
+          },
+          "fact": "route",
+          "owner": "B",
+          "source_actor": null,
+          "source_label": null
+        },
+        "g": {
+          "deadline": null,
+          "details": {
+            "direction": "north"
+          },
+          "fact": "route",
+          "owner": "A",
+          "source_actor": "B",
+          "source_label": "f"
+        },
+        "h": {
+          "deadline": null,
+          "details": {
+            "coat": "blue"
+          },
+          "fact": "route",
+          "owner": "B",
+          "source_actor": "A",
+          "source_label": "a"
+        }
+      },
+      "id": "fact_revocation",
+      "requirements": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "steps": [
+        {
+          "args": {
+            "actor": "A",
+            "deadline": null,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "label": "a"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              }
+            },
+            "history": [
+              "a"
+            ],
+            "label": "a",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "direction",
+              "coat"
+            ],
+            "label": "b",
+            "listener": "B",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              }
+            },
+            "history": [
+              "a",
+              "b"
+            ],
+            "label": "b",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "direction",
+              "coat"
+            ],
+            "label": null,
+            "listener": "B",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              }
+            },
+            "history": [
+              "a",
+              "b"
+            ],
+            "label": "b",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "retry",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "enabled": true,
+            "fact": "route",
+            "listener": "B",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [
+              [
+                "A",
+                "B",
+                "route"
+              ]
+            ],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              }
+            },
+            "history": [
+              "a",
+              "b"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "block"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "direction",
+              "coat"
+            ],
+            "label": null,
+            "listener": "B",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [
+              [
+                "A",
+                "B",
+                "route"
+              ]
+            ],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              }
+            },
+            "history": [
+              "a",
+              "b"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "coat"
+            ],
+            "label": null,
+            "listener": "B",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [
+              [
+                "A",
+                "B",
+                "route"
+              ]
+            ],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              }
+            },
+            "history": [
+              "a",
+              "b"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "actor": "A",
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "label": "c"
+          },
+          "expect": {
+            "blocks": [
+              [
+                "A",
+                "B",
+                "route"
+              ]
+            ],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c"
+            ],
+            "label": "c",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "fact": "badge",
+            "keys": [
+              "color"
+            ],
+            "label": "d",
+            "listener": "B",
+            "source": "c",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [
+              [
+                "A",
+                "B",
+                "route"
+              ]
+            ],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": "d",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "actor": "B",
+            "deadline": null,
+            "details": {
+              "direction": "north"
+            },
+            "fact": "route",
+            "label": "f"
+          },
+          "expect": {
+            "blocks": [
+              [
+                "A",
+                "B",
+                "route"
+              ]
+            ],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              },
+              "f": {
+                "direction": "north"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "f"
+            ],
+            "label": "f",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "direction"
+            ],
+            "label": "g",
+            "listener": "A",
+            "source": "f",
+            "speaker": "B"
+          },
+          "expect": {
+            "blocks": [
+              [
+                "A",
+                "B",
+                "route"
+              ]
+            ],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              },
+              "f": {
+                "direction": "north"
+              },
+              "g": {
+                "direction": "north"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "f",
+              "g"
+            ],
+            "label": "g",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "coat"
+            ],
+            "label": null,
+            "listener": "A",
+            "source": "b",
+            "speaker": "B"
+          },
+          "expect": {
+            "blocks": [
+              [
+                "A",
+                "B",
+                "route"
+              ]
+            ],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              },
+              "f": {
+                "direction": "north"
+              },
+              "g": {
+                "direction": "north"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "f",
+              "g"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "enabled": false,
+            "fact": "route",
+            "listener": "B",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              },
+              "f": {
+                "direction": "north"
+              },
+              "g": {
+                "direction": "north"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "f",
+              "g"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "block"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "coat"
+            ],
+            "label": "h",
+            "listener": "B",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              },
+              "f": {
+                "direction": "north"
+              },
+              "g": {
+                "direction": "north"
+              },
+              "h": {
+                "coat": "blue"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "f",
+              "g",
+              "h"
+            ],
+            "label": "h",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "a": {
+          "deadline": 5,
+          "details": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "fact": "route",
+          "owner": "A",
+          "source_actor": null,
+          "source_label": null
+        },
+        "b": {
+          "deadline": 5,
+          "details": {
+            "coat": "blue",
+            "direction": "west"
+          },
+          "fact": "route",
+          "owner": "B",
+          "source_actor": "A",
+          "source_label": "a"
+        },
+        "c": {
+          "deadline": null,
+          "details": {
+            "color": "gold"
+          },
+          "fact": "badge",
+          "owner": "C",
+          "source_actor": null,
+          "source_label": null
+        },
+        "d": {
+          "deadline": null,
+          "details": {
+            "color": "gold"
+          },
+          "fact": "badge",
+          "owner": "D",
+          "source_actor": "C",
+          "source_label": "c"
+        },
+        "f": {
+          "deadline": null,
+          "details": {
+            "color": "gold"
+          },
+          "fact": "badge",
+          "owner": "A",
+          "source_actor": null,
+          "source_label": null
+        },
+        "g": {
+          "deadline": null,
+          "details": {
+            "color": "gold"
+          },
+          "fact": "badge",
+          "owner": "B",
+          "source_actor": "A",
+          "source_label": "f"
+        }
+      },
+      "id": "combined_restore",
+      "requirements": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "steps": [
+        {
+          "args": {
+            "actor": "A",
+            "deadline": 5,
+            "details": {
+              "coat": "blue",
+              "direction": "west"
+            },
+            "fact": "route",
+            "label": "a"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              }
+            },
+            "history": [
+              "a"
+            ],
+            "label": "a",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "direction",
+              "coat"
+            ],
+            "label": "b",
+            "listener": "B",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              }
+            },
+            "history": [
+              "a",
+              "b"
+            ],
+            "label": "b",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "actor": "C",
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "label": "c"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c"
+            ],
+            "label": "c",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "fact": "badge",
+            "keys": [
+              "color"
+            ],
+            "label": "d",
+            "listener": "D",
+            "source": "c",
+            "speaker": "C"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": "d",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": []
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "actor": "A",
+            "fact": "route",
+            "keys": [
+              "direction"
+            ],
+            "source": "a"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "withdraw"
+        },
+        {
+          "args": {
+            "actor": "B",
+            "faction": "amber"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "faction"
+        },
+        {
+          "args": {
+            "enabled": true,
+            "fact": "badge",
+            "listener": "D",
+            "speaker": "C"
+          },
+          "expect": {
+            "blocks": [
+              [
+                "C",
+                "D",
+                "badge"
+              ]
+            ],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 0,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "block"
+        },
+        {
+          "args": {
+            "tick": 4
+          },
+          "expect": {
+            "blocks": [
+              [
+                "C",
+                "D",
+                "badge"
+              ]
+            ],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 4,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "tick"
+        },
+        {
+          "args": {},
+          "expect": {
+            "blocks": [
+              [
+                "C",
+                "D",
+                "badge"
+              ]
+            ],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 4,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "roundtrip"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "direction"
+            ],
+            "label": null,
+            "listener": "C",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [
+              [
+                "C",
+                "D",
+                "badge"
+              ]
+            ],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 4,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "coat"
+            ],
+            "label": null,
+            "listener": "B",
+            "source": "a",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [
+              [
+                "C",
+                "D",
+                "badge"
+              ]
+            ],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 4,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "fact": "badge",
+            "keys": [
+              "color"
+            ],
+            "label": null,
+            "listener": "D",
+            "source": "c",
+            "speaker": "C"
+          },
+          "expect": {
+            "blocks": [
+              [
+                "C",
+                "D",
+                "badge"
+              ]
+            ],
+            "effective": {
+              "a": {
+                "coat": "blue"
+              },
+              "b": {
+                "coat": "blue",
+                "direction": "west"
+              },
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 4,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "tick": 5
+          },
+          "expect": {
+            "blocks": [
+              [
+                "C",
+                "D",
+                "badge"
+              ]
+            ],
+            "effective": {
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 5,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "tick"
+        },
+        {
+          "args": {},
+          "expect": {
+            "blocks": [
+              [
+                "C",
+                "D",
+                "badge"
+              ]
+            ],
+            "effective": {
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 5,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "roundtrip"
+        },
+        {
+          "args": {
+            "fact": "route",
+            "keys": [
+              "coat"
+            ],
+            "label": null,
+            "listener": "D",
+            "source": "b",
+            "speaker": "B"
+          },
+          "expect": {
+            "blocks": [
+              [
+                "C",
+                "D",
+                "badge"
+              ]
+            ],
+            "effective": {
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 5,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "actor": "B",
+            "fact": "route",
+            "keys": [
+              "coat"
+            ],
+            "source": "b"
+          },
+          "expect": {
+            "blocks": [
+              [
+                "C",
+                "D",
+                "badge"
+              ]
+            ],
+            "effective": {
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "denied",
+            "tick": 5,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "withdraw"
+        },
+        {
+          "args": {
+            "enabled": false,
+            "fact": "badge",
+            "listener": "D",
+            "speaker": "C"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 5,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "block"
+        },
+        {
+          "args": {
+            "fact": "badge",
+            "keys": [
+              "color"
+            ],
+            "label": null,
+            "listener": "D",
+            "source": "c",
+            "speaker": "C"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": "d",
+            "members": {
+              "A": "red",
+              "B": "amber",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "retry",
+            "tick": 5,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "report"
+        },
+        {
+          "args": {
+            "actor": "B",
+            "faction": "red"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 5,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "faction"
+        },
+        {
+          "args": {
+            "actor": "A",
+            "deadline": null,
+            "details": {
+              "color": "gold"
+            },
+            "fact": "badge",
+            "label": "f"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              },
+              "f": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "f"
+            ],
+            "label": "f",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 5,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "observe"
+        },
+        {
+          "args": {
+            "fact": "badge",
+            "keys": [
+              "color"
+            ],
+            "label": "g",
+            "listener": "B",
+            "source": "f",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              },
+              "f": {
+                "color": "gold"
+              },
+              "g": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "f",
+              "g"
+            ],
+            "label": "g",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 5,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "report"
+        },
+        {
+          "args": {},
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              },
+              "f": {
+                "color": "gold"
+              },
+              "g": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "f",
+              "g"
+            ],
+            "label": null,
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "ok",
+            "tick": 5,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "roundtrip"
+        },
+        {
+          "args": {
+            "fact": "badge",
+            "keys": [
+              "color"
+            ],
+            "label": null,
+            "listener": "B",
+            "source": "f",
+            "speaker": "A"
+          },
+          "expect": {
+            "blocks": [],
+            "effective": {
+              "c": {
+                "color": "gold"
+              },
+              "d": {
+                "color": "gold"
+              },
+              "f": {
+                "color": "gold"
+              },
+              "g": {
+                "color": "gold"
+              }
+            },
+            "history": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "f",
+              "g"
+            ],
+            "label": "g",
+            "members": {
+              "A": "red",
+              "B": "red",
+              "C": "red",
+              "D": "amber",
+              "U": "neutral"
+            },
+            "outcome": "retry",
+            "tick": 5,
+            "withdrawals": [
+              {
+                "actor": "A",
+                "fact": "route",
+                "keys": [
+                  "direction"
+                ],
+                "source": "a"
+              }
+            ]
+          },
+          "op": "report"
+        }
+      ]
+    }
+  ],
+  "schema": 1
+}

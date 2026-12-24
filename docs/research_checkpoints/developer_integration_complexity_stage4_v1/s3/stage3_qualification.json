@@ -1,0 +1,64 @@
+{
+  "baseline": 402,
+  "clean_worktree": true,
+  "commands_each": 193,
+  "coverage": {
+    "conventional_stage3.py": {
+      "branches": [
+        0,
+        0
+      ],
+      "lines": [
+        4,
+        4
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "ghost_stage3.py": {
+      "branches": [
+        0,
+        0
+      ],
+      "lines": [
+        4,
+        4
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    },
+    "host_stage3.py": {
+      "branches": [
+        12,
+        12
+      ],
+      "lines": [
+        29,
+        29
+      ],
+      "missing_branches": [],
+      "missing_lines": []
+    }
+  },
+  "distribution_authorized": false,
+  "game_unchanged": true,
+  "head": "9125b284e06a8916a9e3801e9a0c4b8affe77070",
+  "native_replays": 2,
+  "paired_runs": 21,
+  "prior_manifests": [
+    21,
+    23,
+    44,
+    19
+  ],
+  "production_promotion": false,
+  "production_unchanged": true,
+  "remote_verified": true,
+  "runs": 42,
+  "stage2_checkpoint_manifest_sha256": "762e40ecbbff5d067405fb54912299ac40bfd21c0cf492b262c70a60dd16c409",
+  "stage2_checkpoint_pushed": true,
+  "stage3_profiles": 3,
+  "stage3_push": false,
+  "status": "STAGE3_BOUNDED_EVIDENCE_VERIFIED",
+  "winner": null
+}

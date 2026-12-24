@@ -1,0 +1,2146 @@
+{
+  "environment": {
+    "platform": "Android-17-aarch64-64bit",
+    "python": "3.13.13 (main, Apr 10 2026, 16:12:19) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f0"
+  },
+  "limits": [
+    "Same unchanged original projection on both backends; fused read measured in separate study and checked for parity only.",
+    "Trusted same-version same-fact-configuration session saves only. Restore includes final byte-exact verification. No hostile-save or migration claim.",
+    "Scenario wall and CPU include three in-trace full restores in R5. Separate end-state session and backend save/restore timings.",
+    "Separate traced Python allocation passes, not device RSS. No human effort or universal speed inference."
+  ],
+  "profiles": {
+    "combined_restore": {
+      "memory": {
+        "conventional": {
+          "allocation_peak_bytes": 164223,
+          "backend_bytes": 980,
+          "backend_restore_ns": 80742,
+          "backend_save_ns": 16602,
+          "cpu_ns": 16059140,
+          "roundtrips": [
+            {
+              "bytes": 1301,
+              "restore_ns": 737851,
+              "save_ns": 323906
+            },
+            {
+              "bytes": 1301,
+              "restore_ns": 720703,
+              "save_ns": 315352
+            },
+            {
+              "bytes": 1680,
+              "restore_ns": 890586,
+              "save_ns": 377148
+            }
+          ],
+          "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+          "session_bytes": 1680,
+          "session_restore_ns": 159609,
+          "session_save_ns": 56992,
+          "wall_ns": 16121133
+        },
+        "ghost": {
+          "allocation_peak_bytes": 174954,
+          "backend_bytes": 1631,
+          "backend_restore_ns": 331758,
+          "backend_save_ns": 21250,
+          "cpu_ns": 24852890,
+          "roundtrips": [
+            {
+              "bytes": 2006,
+              "restore_ns": 1694961,
+              "save_ns": 385312
+            },
+            {
+              "bytes": 2006,
+              "restore_ns": 1677852,
+              "save_ns": 373984
+            },
+            {
+              "bytes": 2611,
+              "restore_ns": 2092344,
+              "save_ns": 452773
+            }
+          ],
+          "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+          "session_bytes": 2611,
+          "session_restore_ns": 446992,
+          "session_save_ns": 68789,
+          "wall_ns": 24970547
+        }
+      },
+      "metrics": {
+        "conventional": {
+          "backend_bytes": {
+            "max": 980,
+            "median": 980,
+            "min": 980
+          },
+          "backend_restore_ns": {
+            "max": 80351,
+            "median": 77695,
+            "min": 76094
+          },
+          "backend_save_ns": {
+            "max": 16836,
+            "median": 16171,
+            "min": 15821
+          },
+          "cpu_ns": {
+            "max": 2701563,
+            "median": 2610469,
+            "min": 2536328
+          },
+          "session_bytes": {
+            "max": 1680,
+            "median": 1680,
+            "min": 1680
+          },
+          "session_restore_ns": {
+            "max": 159609,
+            "median": 147148,
+            "min": 143711
+          },
+          "session_save_ns": {
+            "max": 52890,
+            "median": 50742,
+            "min": 50157
+          },
+          "wall_ns": {
+            "max": 2700313,
+            "median": 2609336,
+            "min": 2535078
+          }
+        },
+        "ghost": {
+          "backend_bytes": {
+            "max": 1631,
+            "median": 1631,
+            "min": 1631
+          },
+          "backend_restore_ns": {
+            "max": 350703,
+            "median": 322032,
+            "min": 317578
+          },
+          "backend_save_ns": {
+            "max": 21758,
+            "median": 20977,
+            "min": 20468
+          },
+          "cpu_ns": {
+            "max": 4632304,
+            "median": 4473906,
+            "min": 4391327
+          },
+          "session_bytes": {
+            "max": 2611,
+            "median": 2611,
+            "min": 2611
+          },
+          "session_restore_ns": {
+            "max": 445703,
+            "median": 418320,
+            "min": 408945
+          },
+          "session_save_ns": {
+            "max": 63398,
+            "median": 61250,
+            "min": 60351
+          },
+          "wall_ns": {
+            "max": 4651133,
+            "median": 4492031,
+            "min": 4406836
+          }
+        }
+      },
+      "paired_wall_ratio": {
+        "max": 1.7677300995426686,
+        "median": 1.7363699840484055,
+        "min": 1.6474153271028038
+      },
+      "raw": {
+        "conventional": [
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 980,
+            "backend_restore_ns": 77695,
+            "backend_save_ns": 16133,
+            "cpu_ns": 2583594,
+            "roundtrips": [
+              {
+                "bytes": 1301,
+                "restore_ns": 124258,
+                "save_ns": 45898
+              },
+              {
+                "bytes": 1301,
+                "restore_ns": 119570,
+                "save_ns": 43125
+              },
+              {
+                "bytes": 1680,
+                "restore_ns": 146445,
+                "save_ns": 50352
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 1680,
+            "session_restore_ns": 145390,
+            "session_save_ns": 50273,
+            "wall_ns": 2582187
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 980,
+            "backend_restore_ns": 76250,
+            "backend_save_ns": 15938,
+            "cpu_ns": 2536328,
+            "roundtrips": [
+              {
+                "bytes": 1301,
+                "restore_ns": 117110,
+                "save_ns": 44141
+              },
+              {
+                "bytes": 1301,
+                "restore_ns": 116915,
+                "save_ns": 43164
+              },
+              {
+                "bytes": 1680,
+                "restore_ns": 144023,
+                "save_ns": 49453
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 1680,
+            "session_restore_ns": 143711,
+            "session_save_ns": 50313,
+            "wall_ns": 2535078
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 980,
+            "backend_restore_ns": 79414,
+            "backend_save_ns": 16836,
+            "cpu_ns": 2656601,
+            "roundtrips": [
+              {
+                "bytes": 1301,
+                "restore_ns": 151562,
+                "save_ns": 46407
+              },
+              {
+                "bytes": 1301,
+                "restore_ns": 120664,
+                "save_ns": 44297
+              },
+              {
+                "bytes": 1680,
+                "restore_ns": 151562,
+                "save_ns": 93907
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 1680,
+            "session_restore_ns": 149336,
+            "session_save_ns": 52890,
+            "wall_ns": 2675000
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 980,
+            "backend_restore_ns": 79179,
+            "backend_save_ns": 16523,
+            "cpu_ns": 2615741,
+            "roundtrips": [
+              {
+                "bytes": 1301,
+                "restore_ns": 120078,
+                "save_ns": 45351
+              },
+              {
+                "bytes": 1301,
+                "restore_ns": 120039,
+                "save_ns": 44570
+              },
+              {
+                "bytes": 1680,
+                "restore_ns": 147969,
+                "save_ns": 51602
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 1680,
+            "session_restore_ns": 148945,
+            "session_save_ns": 51835,
+            "wall_ns": 2631133
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 980,
+            "backend_restore_ns": 78867,
+            "backend_save_ns": 16523,
+            "cpu_ns": 2620000,
+            "roundtrips": [
+              {
+                "bytes": 1301,
+                "restore_ns": 125234,
+                "save_ns": 46172
+              },
+              {
+                "bytes": 1301,
+                "restore_ns": 121601,
+                "save_ns": 43437
+              },
+              {
+                "bytes": 1680,
+                "restore_ns": 147461,
+                "save_ns": 51093
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 1680,
+            "session_restore_ns": 147148,
+            "session_save_ns": 50742,
+            "wall_ns": 2634179
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 980,
+            "backend_restore_ns": 76094,
+            "backend_save_ns": 16171,
+            "cpu_ns": 2565117,
+            "roundtrips": [
+              {
+                "bytes": 1301,
+                "restore_ns": 116445,
+                "save_ns": 44102
+              },
+              {
+                "bytes": 1301,
+                "restore_ns": 116367,
+                "save_ns": 43359
+              },
+              {
+                "bytes": 1680,
+                "restore_ns": 143399,
+                "save_ns": 51016
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 1680,
+            "session_restore_ns": 143906,
+            "session_save_ns": 50703,
+            "wall_ns": 2582773
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 980,
+            "backend_restore_ns": 76875,
+            "backend_save_ns": 16015,
+            "cpu_ns": 2610469,
+            "roundtrips": [
+              {
+                "bytes": 1301,
+                "restore_ns": 125430,
+                "save_ns": 46211
+              },
+              {
+                "bytes": 1301,
+                "restore_ns": 119218,
+                "save_ns": 45273
+              },
+              {
+                "bytes": 1680,
+                "restore_ns": 145391,
+                "save_ns": 50351
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 1680,
+            "session_restore_ns": 145625,
+            "session_save_ns": 51445,
+            "wall_ns": 2609336
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 980,
+            "backend_restore_ns": 76563,
+            "backend_save_ns": 15821,
+            "cpu_ns": 2558086,
+            "roundtrips": [
+              {
+                "bytes": 1301,
+                "restore_ns": 116563,
+                "save_ns": 44297
+              },
+              {
+                "bytes": 1301,
+                "restore_ns": 115937,
+                "save_ns": 43008
+              },
+              {
+                "bytes": 1680,
+                "restore_ns": 142969,
+                "save_ns": 50156
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 1680,
+            "session_restore_ns": 159609,
+            "session_save_ns": 50157,
+            "wall_ns": 2557109
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 980,
+            "backend_restore_ns": 80351,
+            "backend_save_ns": 16367,
+            "cpu_ns": 2701563,
+            "roundtrips": [
+              {
+                "bytes": 1301,
+                "restore_ns": 129960,
+                "save_ns": 48242
+              },
+              {
+                "bytes": 1301,
+                "restore_ns": 122343,
+                "save_ns": 46602
+              },
+              {
+                "bytes": 1680,
+                "restore_ns": 151524,
+                "save_ns": 52461
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 1680,
+            "session_restore_ns": 150899,
+            "session_save_ns": 51992,
+            "wall_ns": 2700313
+          }
+        ],
+        "ghost": [
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1631,
+            "backend_restore_ns": 321875,
+            "backend_save_ns": 20742,
+            "cpu_ns": 4463632,
+            "roundtrips": [
+              {
+                "bytes": 2006,
+                "restore_ns": 339141,
+                "save_ns": 55664
+              },
+              {
+                "bytes": 2006,
+                "restore_ns": 332304,
+                "save_ns": 51640
+              },
+              {
+                "bytes": 2611,
+                "restore_ns": 417461,
+                "save_ns": 61953
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 2611,
+            "session_restore_ns": 431250,
+            "session_save_ns": 61875,
+            "wall_ns": 4483632
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1631,
+            "backend_restore_ns": 322032,
+            "backend_save_ns": 20781,
+            "cpu_ns": 4464453,
+            "roundtrips": [
+              {
+                "bytes": 2006,
+                "restore_ns": 346094,
+                "save_ns": 56797
+              },
+              {
+                "bytes": 2006,
+                "restore_ns": 332304,
+                "save_ns": 51797
+              },
+              {
+                "bytes": 2611,
+                "restore_ns": 418476,
+                "save_ns": 61797
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 2611,
+            "session_restore_ns": 420156,
+            "session_save_ns": 61133,
+            "wall_ns": 4478984
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1631,
+            "backend_restore_ns": 317578,
+            "backend_save_ns": 20468,
+            "cpu_ns": 4391327,
+            "roundtrips": [
+              {
+                "bytes": 2006,
+                "restore_ns": 323750,
+                "save_ns": 54375
+              },
+              {
+                "bytes": 2006,
+                "restore_ns": 321446,
+                "save_ns": 50898
+              },
+              {
+                "bytes": 2611,
+                "restore_ns": 408984,
+                "save_ns": 60899
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 2611,
+            "session_restore_ns": 410235,
+            "session_save_ns": 60351,
+            "wall_ns": 4406836
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1631,
+            "backend_restore_ns": 344492,
+            "backend_save_ns": 21758,
+            "cpu_ns": 4632304,
+            "roundtrips": [
+              {
+                "bytes": 2006,
+                "restore_ns": 354336,
+                "save_ns": 57305
+              },
+              {
+                "bytes": 2006,
+                "restore_ns": 344102,
+                "save_ns": 54023
+              },
+              {
+                "bytes": 2611,
+                "restore_ns": 431250,
+                "save_ns": 64258
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 2611,
+            "session_restore_ns": 445703,
+            "session_save_ns": 62618,
+            "wall_ns": 4651133
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1631,
+            "backend_restore_ns": 318594,
+            "backend_save_ns": 20782,
+            "cpu_ns": 4473906,
+            "roundtrips": [
+              {
+                "bytes": 2006,
+                "restore_ns": 326562,
+                "save_ns": 54766
+              },
+              {
+                "bytes": 2006,
+                "restore_ns": 323125,
+                "save_ns": 51484
+              },
+              {
+                "bytes": 2611,
+                "restore_ns": 409648,
+                "save_ns": 63086
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 2611,
+            "session_restore_ns": 408945,
+            "session_save_ns": 60391,
+            "wall_ns": 4492031
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1631,
+            "backend_restore_ns": 322110,
+            "backend_save_ns": 20977,
+            "cpu_ns": 4481210,
+            "roundtrips": [
+              {
+                "bytes": 2006,
+                "restore_ns": 341015,
+                "save_ns": 56093
+              },
+              {
+                "bytes": 2006,
+                "restore_ns": 329414,
+                "save_ns": 51914
+              },
+              {
+                "bytes": 2611,
+                "restore_ns": 417578,
+                "save_ns": 62032
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 2611,
+            "session_restore_ns": 413164,
+            "session_save_ns": 60625,
+            "wall_ns": 4494258
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1631,
+            "backend_restore_ns": 320273,
+            "backend_save_ns": 21211,
+            "cpu_ns": 4404726,
+            "roundtrips": [
+              {
+                "bytes": 2006,
+                "restore_ns": 324453,
+                "save_ns": 54922
+              },
+              {
+                "bytes": 2006,
+                "restore_ns": 322539,
+                "save_ns": 51328
+              },
+              {
+                "bytes": 2611,
+                "restore_ns": 408477,
+                "save_ns": 61015
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 2611,
+            "session_restore_ns": 411914,
+            "session_save_ns": 61406,
+            "wall_ns": 4420469
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1631,
+            "backend_restore_ns": 331680,
+            "backend_save_ns": 21211,
+            "cpu_ns": 4496640,
+            "roundtrips": [
+              {
+                "bytes": 2006,
+                "restore_ns": 341953,
+                "save_ns": 55625
+              },
+              {
+                "bytes": 2006,
+                "restore_ns": 329610,
+                "save_ns": 51758
+              },
+              {
+                "bytes": 2611,
+                "restore_ns": 441602,
+                "save_ns": 61602
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 2611,
+            "session_restore_ns": 418320,
+            "session_save_ns": 61250,
+            "wall_ns": 4514297
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1631,
+            "backend_restore_ns": 350703,
+            "backend_save_ns": 21757,
+            "cpu_ns": 4568984,
+            "roundtrips": [
+              {
+                "bytes": 2006,
+                "restore_ns": 370000,
+                "save_ns": 55899
+              },
+              {
+                "bytes": 2006,
+                "restore_ns": 332539,
+                "save_ns": 54453
+              },
+              {
+                "bytes": 2611,
+                "restore_ns": 421367,
+                "save_ns": 63125
+              }
+            ],
+            "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3",
+            "session_bytes": 2611,
+            "session_restore_ns": 421992,
+            "session_save_ns": 63398,
+            "wall_ns": 4580820
+          }
+        ]
+      },
+      "semantic": "14ea95d613433a68a8444db61c69a86c8f00f3bbe1bbc42f8b4d146c49c777e3"
+    },
+    "expiry_boundary": {
+      "memory": {
+        "conventional": {
+          "allocation_peak_bytes": 78633,
+          "backend_bytes": 719,
+          "backend_restore_ns": 60078,
+          "backend_save_ns": 12930,
+          "cpu_ns": 5956523,
+          "roundtrips": [],
+          "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+          "session_bytes": 1217,
+          "session_restore_ns": 131015,
+          "session_save_ns": 47500,
+          "wall_ns": 5973829
+        },
+        "ghost": {
+          "allocation_peak_bytes": 82292,
+          "backend_bytes": 1206,
+          "backend_restore_ns": 242617,
+          "backend_save_ns": 18829,
+          "cpu_ns": 9085236,
+          "roundtrips": [],
+          "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+          "session_bytes": 1901,
+          "session_restore_ns": 341445,
+          "session_save_ns": 55937,
+          "wall_ns": 9134531
+        }
+      },
+      "metrics": {
+        "conventional": {
+          "backend_bytes": {
+            "max": 719,
+            "median": 719,
+            "min": 719
+          },
+          "backend_restore_ns": {
+            "max": 61289,
+            "median": 56445,
+            "min": 54258
+          },
+          "backend_save_ns": {
+            "max": 14062,
+            "median": 12539,
+            "min": 11602
+          },
+          "cpu_ns": {
+            "max": 1052656,
+            "median": 945117,
+            "min": 886211
+          },
+          "session_bytes": {
+            "max": 1217,
+            "median": 1217,
+            "min": 1217
+          },
+          "session_restore_ns": {
+            "max": 127461,
+            "median": 118984,
+            "min": 111562
+          },
+          "session_save_ns": {
+            "max": 46290,
+            "median": 42851,
+            "min": 40508
+          },
+          "wall_ns": {
+            "max": 1051718,
+            "median": 943985,
+            "min": 885429
+          }
+        },
+        "ghost": {
+          "backend_bytes": {
+            "max": 1206,
+            "median": 1206,
+            "min": 1206
+          },
+          "backend_restore_ns": {
+            "max": 259258,
+            "median": 237696,
+            "min": 234765
+          },
+          "backend_save_ns": {
+            "max": 19961,
+            "median": 18360,
+            "min": 16992
+          },
+          "cpu_ns": {
+            "max": 1663867,
+            "median": 1569414,
+            "min": 1494492
+          },
+          "session_bytes": {
+            "max": 1901,
+            "median": 1901,
+            "min": 1901
+          },
+          "session_restore_ns": {
+            "max": 388086,
+            "median": 328047,
+            "min": 319492
+          },
+          "session_save_ns": {
+            "max": 56093,
+            "median": 51601,
+            "min": 50508
+          },
+          "wall_ns": {
+            "max": 1666641,
+            "median": 1582734,
+            "min": 1504687
+          }
+        }
+      },
+      "paired_wall_ratio": {
+        "max": 1.7655375879913346,
+        "median": 1.677040188066719,
+        "min": 1.5049034056657773
+      },
+      "raw": {
+        "conventional": [
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 719,
+            "backend_restore_ns": 55195,
+            "backend_save_ns": 11796,
+            "cpu_ns": 913828,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1217,
+            "session_restore_ns": 116015,
+            "session_save_ns": 42070,
+            "wall_ns": 912695
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 719,
+            "backend_restore_ns": 54258,
+            "backend_save_ns": 11602,
+            "cpu_ns": 886211,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1217,
+            "session_restore_ns": 111562,
+            "session_save_ns": 40508,
+            "wall_ns": 885429
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 719,
+            "backend_restore_ns": 57305,
+            "backend_save_ns": 12383,
+            "cpu_ns": 951055,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1217,
+            "session_restore_ns": 121015,
+            "session_save_ns": 43671,
+            "wall_ns": 949961
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 719,
+            "backend_restore_ns": 55898,
+            "backend_save_ns": 12266,
+            "cpu_ns": 936250,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1217,
+            "session_restore_ns": 114649,
+            "session_save_ns": 42226,
+            "wall_ns": 935468
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 719,
+            "backend_restore_ns": 61289,
+            "backend_save_ns": 13789,
+            "cpu_ns": 1052656,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1217,
+            "session_restore_ns": 127461,
+            "session_save_ns": 46290,
+            "wall_ns": 1051718
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 719,
+            "backend_restore_ns": 61094,
+            "backend_save_ns": 14062,
+            "cpu_ns": 992422,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1217,
+            "session_restore_ns": 123476,
+            "session_save_ns": 45703,
+            "wall_ns": 991563
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 719,
+            "backend_restore_ns": 56445,
+            "backend_save_ns": 13125,
+            "cpu_ns": 945117,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1217,
+            "session_restore_ns": 119961,
+            "session_save_ns": 43867,
+            "wall_ns": 943985
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 719,
+            "backend_restore_ns": 56524,
+            "backend_save_ns": 12539,
+            "cpu_ns": 925391,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1217,
+            "session_restore_ns": 117227,
+            "session_save_ns": 41992,
+            "wall_ns": 936250
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 719,
+            "backend_restore_ns": 56445,
+            "backend_save_ns": 12969,
+            "cpu_ns": 953789,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1217,
+            "session_restore_ns": 118984,
+            "session_save_ns": 42851,
+            "wall_ns": 952774
+          }
+        ],
+        "ghost": [
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1206,
+            "backend_restore_ns": 239609,
+            "backend_save_ns": 16992,
+            "cpu_ns": 1505664,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1901,
+            "session_restore_ns": 337187,
+            "session_save_ns": 50508,
+            "wall_ns": 1504687
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1206,
+            "backend_restore_ns": 237696,
+            "backend_save_ns": 17500,
+            "cpu_ns": 1494492,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1901,
+            "session_restore_ns": 326484,
+            "session_save_ns": 50625,
+            "wall_ns": 1512343
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1206,
+            "backend_restore_ns": 242618,
+            "backend_save_ns": 17656,
+            "cpu_ns": 1590586,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1901,
+            "session_restore_ns": 328047,
+            "session_save_ns": 52734,
+            "wall_ns": 1589453
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1206,
+            "backend_restore_ns": 240000,
+            "backend_save_ns": 17852,
+            "cpu_ns": 1578205,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1901,
+            "session_restore_ns": 329532,
+            "session_save_ns": 52226,
+            "wall_ns": 1581484
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1206,
+            "backend_restore_ns": 237461,
+            "backend_save_ns": 18750,
+            "cpu_ns": 1565000,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1901,
+            "session_restore_ns": 323086,
+            "session_save_ns": 51132,
+            "wall_ns": 1582734
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1206,
+            "backend_restore_ns": 259258,
+            "backend_save_ns": 19961,
+            "cpu_ns": 1663867,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1901,
+            "session_restore_ns": 348164,
+            "session_save_ns": 56093,
+            "wall_ns": 1662891
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1206,
+            "backend_restore_ns": 234765,
+            "backend_save_ns": 18516,
+            "cpu_ns": 1651327,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1901,
+            "session_restore_ns": 388086,
+            "session_save_ns": 55742,
+            "wall_ns": 1666641
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1206,
+            "backend_restore_ns": 236992,
+            "backend_save_ns": 18750,
+            "cpu_ns": 1569414,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1901,
+            "session_restore_ns": 323125,
+            "session_save_ns": 51601,
+            "wall_ns": 1568672
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1206,
+            "backend_restore_ns": 234882,
+            "backend_save_ns": 18360,
+            "cpu_ns": 1554843,
+            "roundtrips": [],
+            "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88",
+            "session_bytes": 1901,
+            "session_restore_ns": 319492,
+            "session_save_ns": 50625,
+            "wall_ns": 1635937
+          }
+        ]
+      },
+      "semantic": "a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88"
+    },
+    "fact_revocation": {
+      "memory": {
+        "conventional": {
+          "allocation_peak_bytes": 84322,
+          "backend_bytes": 1118,
+          "backend_restore_ns": 90469,
+          "backend_save_ns": 18554,
+          "cpu_ns": 6300859,
+          "roundtrips": [],
+          "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+          "session_bytes": 1833,
+          "session_restore_ns": 173633,
+          "session_save_ns": 63750,
+          "wall_ns": 6347617
+        },
+        "ghost": {
+          "allocation_peak_bytes": 86589,
+          "backend_bytes": 1838,
+          "backend_restore_ns": 393398,
+          "backend_save_ns": 28672,
+          "cpu_ns": 8854454,
+          "roundtrips": [],
+          "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+          "session_bytes": 2856,
+          "session_restore_ns": 517617,
+          "session_save_ns": 77930,
+          "wall_ns": 8938555
+        }
+      },
+      "metrics": {
+        "conventional": {
+          "backend_bytes": {
+            "max": 1118,
+            "median": 1118,
+            "min": 1118
+          },
+          "backend_restore_ns": {
+            "max": 115429,
+            "median": 90703,
+            "min": 86211
+          },
+          "backend_save_ns": {
+            "max": 19883,
+            "median": 18242,
+            "min": 17734
+          },
+          "cpu_ns": {
+            "max": 1082149,
+            "median": 1038164,
+            "min": 1007070
+          },
+          "session_bytes": {
+            "max": 1833,
+            "median": 1833,
+            "min": 1833
+          },
+          "session_restore_ns": {
+            "max": 175391,
+            "median": 166094,
+            "min": 161875
+          },
+          "session_save_ns": {
+            "max": 71562,
+            "median": 55117,
+            "min": 53828
+          },
+          "wall_ns": {
+            "max": 1080898,
+            "median": 1042539,
+            "min": 1006211
+          }
+        },
+        "ghost": {
+          "backend_bytes": {
+            "max": 1838,
+            "median": 1838,
+            "min": 1838
+          },
+          "backend_restore_ns": {
+            "max": 373906,
+            "median": 361992,
+            "min": 345976
+          },
+          "backend_save_ns": {
+            "max": 26211,
+            "median": 25664,
+            "min": 24531
+          },
+          "cpu_ns": {
+            "max": 1703868,
+            "median": 1656055,
+            "min": 1628476
+          },
+          "session_bytes": {
+            "max": 2856,
+            "median": 2856,
+            "min": 2856
+          },
+          "session_restore_ns": {
+            "max": 500898,
+            "median": 474570,
+            "min": 443593
+          },
+          "session_save_ns": {
+            "max": 91680,
+            "median": 67734,
+            "min": 65507
+          },
+          "wall_ns": {
+            "max": 1722773,
+            "median": 1656680,
+            "min": 1627227
+          }
+        }
+      },
+      "paired_wall_ratio": {
+        "max": 1.7121389052594336,
+        "median": 1.5849551284338295,
+        "min": 1.5236108003037434
+      },
+      "raw": {
+        "conventional": [
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1118,
+            "backend_restore_ns": 90703,
+            "backend_save_ns": 18086,
+            "cpu_ns": 1049257,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 1833,
+            "session_restore_ns": 170742,
+            "session_save_ns": 55117,
+            "wall_ns": 1048086
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1118,
+            "backend_restore_ns": 115429,
+            "backend_save_ns": 17734,
+            "cpu_ns": 1022461,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 1833,
+            "session_restore_ns": 162812,
+            "session_save_ns": 54296,
+            "wall_ns": 1021602
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1118,
+            "backend_restore_ns": 90781,
+            "backend_save_ns": 18242,
+            "cpu_ns": 1038164,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 1833,
+            "session_restore_ns": 168907,
+            "session_save_ns": 54765,
+            "wall_ns": 1037071
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1118,
+            "backend_restore_ns": 90195,
+            "backend_save_ns": 18906,
+            "cpu_ns": 1022188,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 1833,
+            "session_restore_ns": 161914,
+            "session_save_ns": 53828,
+            "wall_ns": 1042539
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1118,
+            "backend_restore_ns": 90546,
+            "backend_save_ns": 18360,
+            "cpu_ns": 1046913,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 1833,
+            "session_restore_ns": 169610,
+            "session_save_ns": 59336,
+            "wall_ns": 1068007
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1118,
+            "backend_restore_ns": 89258,
+            "backend_save_ns": 18125,
+            "cpu_ns": 1025352,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 1833,
+            "session_restore_ns": 163398,
+            "session_save_ns": 54335,
+            "wall_ns": 1024492
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1118,
+            "backend_restore_ns": 95157,
+            "backend_save_ns": 19883,
+            "cpu_ns": 1082149,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 1833,
+            "session_restore_ns": 175391,
+            "session_save_ns": 58320,
+            "wall_ns": 1080898
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1118,
+            "backend_restore_ns": 90703,
+            "backend_save_ns": 18516,
+            "cpu_ns": 1057657,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 1833,
+            "session_restore_ns": 166094,
+            "session_save_ns": 56211,
+            "wall_ns": 1056641
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1118,
+            "backend_restore_ns": 86211,
+            "backend_save_ns": 17890,
+            "cpu_ns": 1007070,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 1833,
+            "session_restore_ns": 161875,
+            "session_save_ns": 71562,
+            "wall_ns": 1006211
+          }
+        ],
+        "ghost": [
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1838,
+            "backend_restore_ns": 366875,
+            "backend_save_ns": 25820,
+            "cpu_ns": 1657618,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 2856,
+            "session_restore_ns": 500898,
+            "session_save_ns": 67422,
+            "wall_ns": 1656680
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1838,
+            "backend_restore_ns": 364922,
+            "backend_save_ns": 25898,
+            "cpu_ns": 1656055,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 2856,
+            "session_restore_ns": 474570,
+            "session_save_ns": 68360,
+            "wall_ns": 1654882
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1838,
+            "backend_restore_ns": 358164,
+            "backend_save_ns": 25352,
+            "cpu_ns": 1628711,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 2856,
+            "session_restore_ns": 461250,
+            "session_save_ns": 67187,
+            "wall_ns": 1643711
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1838,
+            "backend_restore_ns": 361992,
+            "backend_save_ns": 25625,
+            "cpu_ns": 1633789,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 2856,
+            "session_restore_ns": 496719,
+            "session_save_ns": 67734,
+            "wall_ns": 1632656
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1838,
+            "backend_restore_ns": 357071,
+            "backend_save_ns": 25664,
+            "cpu_ns": 1628476,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 2856,
+            "session_restore_ns": 460937,
+            "session_save_ns": 66601,
+            "wall_ns": 1627227
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1838,
+            "backend_restore_ns": 360195,
+            "backend_save_ns": 25625,
+            "cpu_ns": 1650663,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 2856,
+            "session_restore_ns": 473242,
+            "session_save_ns": 68671,
+            "wall_ns": 1668360
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1838,
+            "backend_restore_ns": 373125,
+            "backend_save_ns": 26211,
+            "cpu_ns": 1674180,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 2856,
+            "session_restore_ns": 476172,
+            "session_save_ns": 91680,
+            "wall_ns": 1673164
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1838,
+            "backend_restore_ns": 373906,
+            "backend_save_ns": 26093,
+            "cpu_ns": 1700937,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 2856,
+            "session_restore_ns": 484531,
+            "session_save_ns": 70391,
+            "wall_ns": 1699610
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1838,
+            "backend_restore_ns": 345976,
+            "backend_save_ns": 24531,
+            "cpu_ns": 1703868,
+            "roundtrips": [],
+            "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3",
+            "session_bytes": 2856,
+            "session_restore_ns": 443593,
+            "session_save_ns": 65507,
+            "wall_ns": 1722773
+          }
+        ]
+      },
+      "semantic": "d90919472f76310016b24e69b3b12f27e3e684806ef1f75d6da03c1c0c6e92c3"
+    },
+    "faction_change": {
+      "memory": {
+        "conventional": {
+          "allocation_peak_bytes": 48010,
+          "backend_bytes": 720,
+          "backend_restore_ns": 59336,
+          "backend_save_ns": 13125,
+          "cpu_ns": 3811601,
+          "roundtrips": [],
+          "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+          "session_bytes": 1228,
+          "session_restore_ns": 127266,
+          "session_save_ns": 50625,
+          "wall_ns": 3835117
+        },
+        "ghost": {
+          "allocation_peak_bytes": 51108,
+          "backend_bytes": 1207,
+          "backend_restore_ns": 248750,
+          "backend_save_ns": 18985,
+          "cpu_ns": 5561093,
+          "roundtrips": [],
+          "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+          "session_bytes": 1916,
+          "session_restore_ns": 343633,
+          "session_save_ns": 56445,
+          "wall_ns": 5588711
+        }
+      },
+      "metrics": {
+        "conventional": {
+          "backend_bytes": {
+            "max": 720,
+            "median": 720,
+            "min": 720
+          },
+          "backend_restore_ns": {
+            "max": 60937,
+            "median": 58477,
+            "min": 56914
+          },
+          "backend_save_ns": {
+            "max": 13672,
+            "median": 13086,
+            "min": 12695
+          },
+          "cpu_ns": {
+            "max": 691523,
+            "median": 632382,
+            "min": 606602
+          },
+          "session_bytes": {
+            "max": 1228,
+            "median": 1228,
+            "min": 1228
+          },
+          "session_restore_ns": {
+            "max": 126485,
+            "median": 121211,
+            "min": 116953
+          },
+          "session_save_ns": {
+            "max": 46172,
+            "median": 43829,
+            "min": 42735
+          },
+          "wall_ns": {
+            "max": 690546,
+            "median": 631562,
+            "min": 605820
+          }
+        },
+        "ghost": {
+          "backend_bytes": {
+            "max": 1207,
+            "median": 1207,
+            "min": 1207
+          },
+          "backend_restore_ns": {
+            "max": 258477,
+            "median": 246289,
+            "min": 239257
+          },
+          "backend_save_ns": {
+            "max": 19258,
+            "median": 18750,
+            "min": 18398
+          },
+          "cpu_ns": {
+            "max": 1085625,
+            "median": 1028359,
+            "min": 996797
+          },
+          "session_bytes": {
+            "max": 1916,
+            "median": 1916,
+            "min": 1916
+          },
+          "session_restore_ns": {
+            "max": 350118,
+            "median": 334843,
+            "min": 321289
+          },
+          "session_save_ns": {
+            "max": 67500,
+            "median": 53008,
+            "min": 52383
+          },
+          "wall_ns": {
+            "max": 1085664,
+            "median": 1027578,
+            "min": 1011407
+          }
+        }
+      },
+      "paired_wall_ratio": {
+        "max": 1.7173436653883545,
+        "median": 1.6354751081587684,
+        "min": 1.464648263837601
+      },
+      "raw": {
+        "conventional": [
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 720,
+            "backend_restore_ns": 60937,
+            "backend_save_ns": 13204,
+            "cpu_ns": 691523,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1228,
+            "session_restore_ns": 126485,
+            "session_save_ns": 46172,
+            "wall_ns": 690546
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 720,
+            "backend_restore_ns": 59532,
+            "backend_save_ns": 13125,
+            "cpu_ns": 634336,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1228,
+            "session_restore_ns": 121133,
+            "session_save_ns": 43829,
+            "wall_ns": 633516
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 720,
+            "backend_restore_ns": 59805,
+            "backend_save_ns": 13086,
+            "cpu_ns": 650469,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1228,
+            "session_restore_ns": 125977,
+            "session_save_ns": 45430,
+            "wall_ns": 649375
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 720,
+            "backend_restore_ns": 58750,
+            "backend_save_ns": 13671,
+            "cpu_ns": 633946,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1228,
+            "session_restore_ns": 121485,
+            "session_save_ns": 44180,
+            "wall_ns": 633203
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 720,
+            "backend_restore_ns": 58477,
+            "backend_save_ns": 13047,
+            "cpu_ns": 632382,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1228,
+            "session_restore_ns": 124258,
+            "session_save_ns": 44688,
+            "wall_ns": 631562
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 720,
+            "backend_restore_ns": 57148,
+            "backend_save_ns": 12891,
+            "cpu_ns": 610625,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1228,
+            "session_restore_ns": 117890,
+            "session_save_ns": 43750,
+            "wall_ns": 627071
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 720,
+            "backend_restore_ns": 57500,
+            "backend_save_ns": 13672,
+            "cpu_ns": 629062,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1228,
+            "session_restore_ns": 121211,
+            "session_save_ns": 43437,
+            "wall_ns": 628125
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 720,
+            "backend_restore_ns": 56914,
+            "backend_save_ns": 12695,
+            "cpu_ns": 606602,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1228,
+            "session_restore_ns": 116953,
+            "session_save_ns": 42735,
+            "wall_ns": 605820
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 720,
+            "backend_restore_ns": 57344,
+            "backend_save_ns": 12735,
+            "cpu_ns": 620820,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1228,
+            "session_restore_ns": 119883,
+            "session_save_ns": 43594,
+            "wall_ns": 619922
+          }
+        ],
+        "ghost": [
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1207,
+            "backend_restore_ns": 241992,
+            "backend_save_ns": 18398,
+            "cpu_ns": 996797,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1916,
+            "session_restore_ns": 331367,
+            "session_save_ns": 52735,
+            "wall_ns": 1011407
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1207,
+            "backend_restore_ns": 257461,
+            "backend_save_ns": 19219,
+            "cpu_ns": 1067540,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1916,
+            "session_restore_ns": 350118,
+            "session_save_ns": 54805,
+            "wall_ns": 1085664
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1207,
+            "backend_restore_ns": 251094,
+            "backend_save_ns": 18867,
+            "cpu_ns": 1048047,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1916,
+            "session_restore_ns": 337578,
+            "session_save_ns": 54023,
+            "wall_ns": 1047149
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1207,
+            "backend_restore_ns": 258477,
+            "backend_save_ns": 19258,
+            "cpu_ns": 1066484,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1916,
+            "session_restore_ns": 347617,
+            "session_save_ns": 53867,
+            "wall_ns": 1065625
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1207,
+            "backend_restore_ns": 241797,
+            "backend_save_ns": 18711,
+            "cpu_ns": 1085625,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1916,
+            "session_restore_ns": 324414,
+            "session_save_ns": 52930,
+            "wall_ns": 1084609
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1207,
+            "backend_restore_ns": 247187,
+            "backend_save_ns": 18516,
+            "cpu_ns": 1026445,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1916,
+            "session_restore_ns": 334843,
+            "session_save_ns": 52461,
+            "wall_ns": 1025546
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1207,
+            "backend_restore_ns": 243164,
+            "backend_save_ns": 18828,
+            "cpu_ns": 1012344,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1916,
+            "session_restore_ns": 345391,
+            "session_save_ns": 53008,
+            "wall_ns": 1011523
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1207,
+            "backend_restore_ns": 246289,
+            "backend_save_ns": 18672,
+            "cpu_ns": 1028359,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1916,
+            "session_restore_ns": 332969,
+            "session_save_ns": 67500,
+            "wall_ns": 1027578
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1207,
+            "backend_restore_ns": 239257,
+            "backend_save_ns": 18750,
+            "cpu_ns": 1014883,
+            "roundtrips": [],
+            "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5",
+            "session_bytes": 1916,
+            "session_restore_ns": 321289,
+            "session_save_ns": 52383,
+            "wall_ns": 1013867
+          }
+        ]
+      },
+      "semantic": "ff43a5dc043b051dde1630ed3213e4129b4505b62854684e14af3dd7282d72b5"
+    },
+    "local_withdrawal": {
+      "memory": {
+        "conventional": {
+          "allocation_peak_bytes": 70163,
+          "backend_bytes": 855,
+          "backend_restore_ns": 66368,
+          "backend_save_ns": 15391,
+          "cpu_ns": 5127852,
+          "roundtrips": [],
+          "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+          "session_bytes": 1493,
+          "session_restore_ns": 140234,
+          "session_save_ns": 54219,
+          "wall_ns": 5141797
+        },
+        "ghost": {
+          "allocation_peak_bytes": 72079,
+          "backend_bytes": 1419,
+          "backend_restore_ns": 284062,
+          "backend_save_ns": 21016,
+          "cpu_ns": 7491914,
+          "roundtrips": [],
+          "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+          "session_bytes": 2299,
+          "session_restore_ns": 403085,
+          "session_save_ns": 62539,
+          "wall_ns": 7545390
+        }
+      },
+      "metrics": {
+        "conventional": {
+          "backend_bytes": {
+            "max": 855,
+            "median": 855,
+            "min": 855
+          },
+          "backend_restore_ns": {
+            "max": 67734,
+            "median": 65117,
+            "min": 62422
+          },
+          "backend_save_ns": {
+            "max": 15390,
+            "median": 14454,
+            "min": 13945
+          },
+          "cpu_ns": {
+            "max": 872265,
+            "median": 829218,
+            "min": 780312
+          },
+          "session_bytes": {
+            "max": 1493,
+            "median": 1493,
+            "min": 1493
+          },
+          "session_restore_ns": {
+            "max": 139883,
+            "median": 132109,
+            "min": 128242
+          },
+          "session_save_ns": {
+            "max": 51602,
+            "median": 47851,
+            "min": 45703
+          },
+          "wall_ns": {
+            "max": 871406,
+            "median": 828398,
+            "min": 779414
+          }
+        },
+        "ghost": {
+          "backend_bytes": {
+            "max": 1419,
+            "median": 1419,
+            "min": 1419
+          },
+          "backend_restore_ns": {
+            "max": 301054,
+            "median": 279257,
+            "min": 277617
+          },
+          "backend_save_ns": {
+            "max": 21172,
+            "median": 20586,
+            "min": 20117
+          },
+          "cpu_ns": {
+            "max": 1402148,
+            "median": 1371679,
+            "min": 1327187
+          },
+          "session_bytes": {
+            "max": 2299,
+            "median": 2299,
+            "min": 2299
+          },
+          "session_restore_ns": {
+            "max": 401758,
+            "median": 373047,
+            "min": 364922
+          },
+          "session_save_ns": {
+            "max": 59375,
+            "median": 57656,
+            "min": 56406
+          },
+          "wall_ns": {
+            "max": 1400899,
+            "median": 1370977,
+            "min": 1326407
+          }
+        }
+      },
+      "paired_wall_ratio": {
+        "max": 1.70180032691227,
+        "median": 1.6325468578256246,
+        "min": 1.5898774701736607
+      },
+      "raw": {
+        "conventional": [
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 855,
+            "backend_restore_ns": 63906,
+            "backend_save_ns": 14257,
+            "cpu_ns": 854336,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 1493,
+            "session_restore_ns": 131914,
+            "session_save_ns": 46758,
+            "wall_ns": 868360
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 855,
+            "backend_restore_ns": 62422,
+            "backend_save_ns": 13945,
+            "cpu_ns": 780312,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 1493,
+            "session_restore_ns": 128242,
+            "session_save_ns": 45703,
+            "wall_ns": 779414
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 855,
+            "backend_restore_ns": 67734,
+            "backend_save_ns": 15000,
+            "cpu_ns": 872265,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 1493,
+            "session_restore_ns": 139883,
+            "session_save_ns": 51094,
+            "wall_ns": 871406
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 855,
+            "backend_restore_ns": 64571,
+            "backend_save_ns": 14454,
+            "cpu_ns": 847226,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 1493,
+            "session_restore_ns": 129961,
+            "session_save_ns": 46993,
+            "wall_ns": 846250
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 855,
+            "backend_restore_ns": 66680,
+            "backend_save_ns": 15390,
+            "cpu_ns": 836953,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 1493,
+            "session_restore_ns": 136640,
+            "session_save_ns": 51602,
+            "wall_ns": 836093
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 855,
+            "backend_restore_ns": 65117,
+            "backend_save_ns": 14336,
+            "cpu_ns": 827382,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 1493,
+            "session_restore_ns": 131758,
+            "session_save_ns": 48399,
+            "wall_ns": 826484
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 855,
+            "backend_restore_ns": 67578,
+            "backend_save_ns": 15118,
+            "cpu_ns": 828750,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 1493,
+            "session_restore_ns": 135040,
+            "session_save_ns": 47851,
+            "wall_ns": 827734
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 855,
+            "backend_restore_ns": 65078,
+            "backend_save_ns": 14258,
+            "cpu_ns": 813945,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 1493,
+            "session_restore_ns": 132109,
+            "session_save_ns": 46797,
+            "wall_ns": 813047
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 855,
+            "backend_restore_ns": 66289,
+            "backend_save_ns": 15312,
+            "cpu_ns": 829218,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 1493,
+            "session_restore_ns": 135078,
+            "session_save_ns": 49102,
+            "wall_ns": 828398
+          }
+        ],
+        "ghost": [
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1419,
+            "backend_restore_ns": 283593,
+            "backend_save_ns": 20117,
+            "cpu_ns": 1381680,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 2299,
+            "session_restore_ns": 383281,
+            "session_save_ns": 58320,
+            "wall_ns": 1380586
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1419,
+            "backend_restore_ns": 277617,
+            "backend_save_ns": 20468,
+            "cpu_ns": 1327187,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 2299,
+            "session_restore_ns": 390547,
+            "session_save_ns": 56406,
+            "wall_ns": 1326407
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1419,
+            "backend_restore_ns": 285782,
+            "backend_save_ns": 21055,
+            "cpu_ns": 1402148,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 2299,
+            "session_restore_ns": 381328,
+            "session_save_ns": 59375,
+            "wall_ns": 1400899
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1419,
+            "backend_restore_ns": 283321,
+            "backend_save_ns": 20625,
+            "cpu_ns": 1373164,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 2299,
+            "session_restore_ns": 401758,
+            "session_save_ns": 57032,
+            "wall_ns": 1372305
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1419,
+            "backend_restore_ns": 277930,
+            "backend_save_ns": 20508,
+            "cpu_ns": 1365976,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 2299,
+            "session_restore_ns": 364922,
+            "session_save_ns": 58477,
+            "wall_ns": 1364961
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1419,
+            "backend_restore_ns": 301054,
+            "backend_save_ns": 21172,
+            "cpu_ns": 1373789,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 2299,
+            "session_restore_ns": 373047,
+            "session_save_ns": 57578,
+            "wall_ns": 1372969
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1419,
+            "backend_restore_ns": 279257,
+            "backend_save_ns": 20859,
+            "cpu_ns": 1361875,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 2299,
+            "session_restore_ns": 368047,
+            "session_save_ns": 57656,
+            "wall_ns": 1360976
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1419,
+            "backend_restore_ns": 279063,
+            "backend_save_ns": 20508,
+            "cpu_ns": 1371679,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 2299,
+            "session_restore_ns": 371836,
+            "session_save_ns": 57032,
+            "wall_ns": 1370977
+          },
+          {
+            "allocation_peak_bytes": null,
+            "backend_bytes": 1419,
+            "backend_restore_ns": 277617,
+            "backend_save_ns": 20586,
+            "cpu_ns": 1349023,
+            "roundtrips": [],
+            "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91",
+            "session_bytes": 2299,
+            "session_restore_ns": 368399,
+            "session_save_ns": 58047,
+            "wall_ns": 1348047
+          }
+        ]
+      },
+      "semantic": "3f461efca4d7e781e547e6edfd5a56913e7a38a76004247292ccab5775edec91"
+    }
+  },
+  "repeats": 9,
+  "winner": null
+}

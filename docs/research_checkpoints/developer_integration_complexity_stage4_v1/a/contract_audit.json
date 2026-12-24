@@ -1,0 +1,304 @@
+{
+  "authoritative": "PRODUCT_CONTRACT.txt",
+  "groups": {
+    "corrections": {
+      "anchors": {
+        "CORRECTIONS_MUST_BE_EXPLICIT=YES": 16,
+        "CORRECTIONS_MUST_NOT_TELEPORT_DOWNSTREAM=YES": 17,
+        "DOWNSTREAM_CORRECTION_RULES": 100,
+        "PARTIAL_SUPERSESSION_RULES": 90
+      },
+      "coverage_claim": "candidate witness mapping, not proof of each invariant",
+      "witness_files": {
+        "test_actor_local_corrections.py": "dbb47a6372ed9aef6218dc0661a83d933720e2219e81cbd26c063861ec9702aa",
+        "test_downstream_corrections.py": "31a62ff63d8efa2c54b46221d62b8cb8d14eaa599da6b0566fec87aa92dfaf16",
+        "test_partial_supersession.py": "0d6aa1b9845e62feafb2c2068b8d3c090be5e04847bc48f3d72025ff4328617a"
+      }
+    },
+    "history": {
+      "anchors": {
+        "CONFLICTING_INDEPENDENT_ACCOUNTS_MUST_COEXIST_WITHOUT_OVERWRITE=YES": 72,
+        "HISTORY_AND_PROVENANCE_MUST_REMAIN_INSPECTABLE=YES": 15,
+        "INDEPENDENT_OBSERVATION_AND_RELAY_PROVENANCE_MUST_REMAIN_DISTINGUISHABLE=YES": 55
+      },
+      "coverage_claim": "candidate witness mapping, not proof of each invariant",
+      "witness_files": {
+        "test_branching.py": "a9ddf664fb0e6088325592b0092e3e74e497c26191181bb704b39f9d13ce28a8",
+        "test_supersession.py": "fce33fb7cb03f285c5f2d47520746b704ad1fd3b8f6fd1e8a778aec00ac66389"
+      }
+    },
+    "host": {
+      "anchors": {
+        "CORE_SCOPE_MUST_REMAIN_KNOWLEDGE_OWNERSHIP=YES": 22,
+        "HOST_GAME_RETAINS_ACTION_AND_BEHAVIOR_AUTHORITY=YES": 18,
+        "HOST_GAME_RETAINS_PERCEPTION_AUTHORITY=YES": 41,
+        "HOST_GAME_RETAINS_REPORTING_BEHAVIOR_AUTHORITY=YES": 42,
+        "NO_NEW_CMI_RESEARCH=YES": 49
+      },
+      "coverage_claim": "candidate witness mapping, not proof of each invariant",
+      "witness_files": {
+        "test_operational_gameplay.py": "778b17efda44dc5291174c50f05451facd9198ec1510188e95d25a380e500458",
+        "test_product_contract.py": "81762f636e53e1b083516943fe82cda642a399213b3ad5da58c1500ec98bb034",
+        "test_product_entrypoint_docs.py": "5479ed02119d43c8860800dca10ddc906ece1f2c8bafbcf8a16c9337772642dc"
+      }
+    },
+    "ownership": {
+      "anchors": {
+        "ACTOR_VIEW_MUST_NOT_EXPOSE_AUTHORITATIVE_FACT_PAYLOAD=YES": 47,
+        "KNOWLEDGE_MOVES_ONLY_BY_EXPLICIT_PERCEPTION_OR_COMMUNICATION=YES": 14,
+        "REPORT_MUST_NOT_CONTAIN_INFORMATION_UNAVAILABLE_TO_SPEAKER=YES": 46,
+        "WORLD_TRUTH_IS_NOT_GLOBAL_ACTOR_KNOWLEDGE=YES": 13
+      },
+      "coverage_claim": "candidate witness mapping, not proof of each invariant",
+      "witness_files": {
+        "test_core_basics.py": "94370c558b2625fadd90c04c83b9ef6e69a852ae02a12cbdbeafe1cc10241946",
+        "test_reports.py": "c2eddbde5808ffafee0b835c9eb5d7955cfa90f879c0641ce306ca53f1e5b0b7",
+        "test_witness_dispatch_officer.py": "a1fd1bb4b25981e411f1abe7f7bbf458533b77471c4f1a6d104924ad515315bf"
+      }
+    },
+    "provenance": {
+      "anchors": {
+        "EXACT_PARTIAL_REPORT_RETRIES_MUST_BE_IDEMPOTENT=YES": 74,
+        "INFORMATION_MUST_NEVER_REENRICH_DOWNSTREAM=YES": 75,
+        "PROVENANCE_CYCLE_RULES": 59,
+        "REPORT_FACT_LINEAGE_MUST_REMAIN_EXACT=YES": 69
+      },
+      "coverage_claim": "candidate witness mapping, not proof of each invariant",
+      "witness_files": {
+        "test_out_of_order_delivery.py": "ec1f492eb0cb6271076d238b3bc1185360e26db703eb200ee931fd9886a31721",
+        "test_provenance_cycles.py": "022190f0d1258ec45af1d57216307ccd953f93abf0300f79bda50f855842659e"
+      }
+    },
+    "restore": {
+      "anchors": {
+        "FAIL_CLOSED_ON_INVALID_OR_CORRUPT_STATE=YES": 20,
+        "RESTORED_RECORD_INDEX_MUST_BE_EXACT=YES": 67,
+        "SNAPSHOT_RESTORE_MUST_PRESERVE_AUTHORITATIVE_STATE=YES": 19,
+        "STRICT_JSON_SAFE_PERSISTENCE=YES": 66
+      },
+      "coverage_claim": "candidate witness mapping, not proof of each invariant",
+      "witness_files": {
+        "test_release_contract_v5.py": "9dd6d482ab8f30c13f545709b9f8295a0137699890f07422f76a5a03bd8fe7a2",
+        "test_snapshots_restore.py": "39b7956049d28bcbaa2a7ccef17eb00a0900a2f5b1555664634088760e9b7380",
+        "test_validation.py": "a5c07ce26602ed9642243f9d600ca234e7797572aa6254e96be81002cf63c64e"
+      }
+    }
+  },
+  "related_documents": {
+    "PRODUCT_CONTRACT.txt": "48a612a682fa911724a902e8183b82e200ae2b762faf23f17602d0e75285af0e",
+    "docs/COMPONENT_CONTRACTS.md": "c317ad41dd64347c48f5445e80df7dac70b8c2a4fe7512e1c8ea871c9d376d26",
+    "docs/FINAL_CONTRACT_ADJUDICATION_V1.md": "1b3f4dd29821b0beedf2ca091a3c41868fdc01db8872d558487f2013f85787c0",
+    "docs/FORMAL_CONTRACT_STAGE1.md": "3ca406f06c9b47441071c0f0a23d451fb1f2e3feb44f268f227d154f6e0c4ccb",
+    "docs/FORMAL_CONTRACT_STAGE2.md": "a02ac006dc7123a7ebe1ba8b564833ca113c0e306d8f5c2024758ac56a446ec9",
+    "docs/FORMAL_CONTRACT_STAGE3.md": "211240c599ed23007429cbda6baefbaf1745e24a809c81287cf88ff4435a1225",
+    "docs/RELEASE_CONTRACT_FINALIZATION_V1.md": "001acaeb91ea84f9e083549ff2191dc1b99826a6bc9514cd0a8441d305ac1437",
+    "docs/research_checkpoints/developer_integration_complexity_stage1_v1/sources/PROTOCOL.md": "5b902970138541f21401198d738f6f0d76b5e67ee646d797df03d25f08009c19",
+    "docs/research_checkpoints/developer_integration_complexity_stage2_v1/stage2/sources/PROTOCOL_STAGE2.md": "626c98541ebacf38ca09de3885678e731c93ab5bcc409ec784ad33e2cc42edae",
+    "docs/research_checkpoints/developer_integration_complexity_stage2_v1/stage2a/sources/PROTOCOL_2A.md": "9c8dfcbc31cb0fb245cd92c00d228b0ee1688a9021b2ee63ef016293e1fbdee5",
+    "docs/research_checkpoints/developer_integration_complexity_stage2_v1/stage2b/sources/PROTOCOL_2B.md": "8f9e1034247ac3c3c6e39e33fb55dcad8976bd2cf88a8b5f6807eae6484def64"
+  },
+  "scope": "Anchor and witness inventory only; no full semantic consistency proof; existing product contract is unchanged.",
+  "sha256": "48a612a682fa911724a902e8183b82e200ae2b762faf23f17602d0e75285af0e",
+  "yes_clause_inventory": [
+    {
+      "line": 13,
+      "text": "WORLD_TRUTH_IS_NOT_GLOBAL_ACTOR_KNOWLEDGE=YES"
+    },
+    {
+      "line": 14,
+      "text": "KNOWLEDGE_MOVES_ONLY_BY_EXPLICIT_PERCEPTION_OR_COMMUNICATION=YES"
+    },
+    {
+      "line": 15,
+      "text": "HISTORY_AND_PROVENANCE_MUST_REMAIN_INSPECTABLE=YES"
+    },
+    {
+      "line": 16,
+      "text": "CORRECTIONS_MUST_BE_EXPLICIT=YES"
+    },
+    {
+      "line": 17,
+      "text": "CORRECTIONS_MUST_NOT_TELEPORT_DOWNSTREAM=YES"
+    },
+    {
+      "line": 18,
+      "text": "HOST_GAME_RETAINS_ACTION_AND_BEHAVIOR_AUTHORITY=YES"
+    },
+    {
+      "line": 19,
+      "text": "SNAPSHOT_RESTORE_MUST_PRESERVE_AUTHORITATIVE_STATE=YES"
+    },
+    {
+      "line": 20,
+      "text": "FAIL_CLOSED_ON_INVALID_OR_CORRUPT_STATE=YES"
+    },
+    {
+      "line": 21,
+      "text": "IMPLEMENTATIONS_MUST_PRESERVE_OBSERVABLE_CONTRACT=YES"
+    },
+    {
+      "line": 22,
+      "text": "CORE_SCOPE_MUST_REMAIN_KNOWLEDGE_OWNERSHIP=YES"
+    },
+    {
+      "line": 23,
+      "text": "TRACK_INFORMATION_ONLY_WHEN_OWNERSHIP_TRANSFER_PROVENANCE_OR_ABSENCE_CAN_AFFECT_OBSERVABLE_BEHAVIOR=YES"
+    },
+    {
+      "line": 29,
+      "text": "NO_LLM_REQUIRED=YES"
+    },
+    {
+      "line": 30,
+      "text": "NO_GRAPH_DATABASE_REQUIRED=YES"
+    },
+    {
+      "line": 31,
+      "text": "NO_EXTERNAL_SERVER_REQUIRED=YES"
+    },
+    {
+      "line": 32,
+      "text": "NO_BEHAVIOR_TREE_REPLACEMENT=YES"
+    },
+    {
+      "line": 33,
+      "text": "NO_NARRATIVE_ENGINE=YES"
+    },
+    {
+      "line": 34,
+      "text": "NO_WORLD_SIMULATION=YES"
+    },
+    {
+      "line": 35,
+      "text": "NO_EMOTIONS=YES"
+    },
+    {
+      "line": 36,
+      "text": "NO_MOTIVES=YES"
+    },
+    {
+      "line": 37,
+      "text": "NO_ATTENTION=YES"
+    },
+    {
+      "line": 38,
+      "text": "NO_COMBAT=YES"
+    },
+    {
+      "line": 39,
+      "text": "NO_QUEST_SYSTEM=YES"
+    },
+    {
+      "line": 41,
+      "text": "HOST_GAME_RETAINS_PERCEPTION_AUTHORITY=YES"
+    },
+    {
+      "line": 42,
+      "text": "HOST_GAME_RETAINS_REPORTING_BEHAVIOR_AUTHORITY=YES"
+    },
+    {
+      "line": 43,
+      "text": "HOST_GAME_RETAINS_BEHAVIOR_AUTHORITY=YES"
+    },
+    {
+      "line": 44,
+      "text": "HOST_GAME_RETAINS_NARRATIVE_AUTHORITY=YES"
+    },
+    {
+      "line": 45,
+      "text": "WORLD_TRUTH_MUST_NOT_AUTOMATICALLY_BECOME_ACTOR_KNOWLEDGE=YES"
+    },
+    {
+      "line": 46,
+      "text": "REPORT_MUST_NOT_CONTAIN_INFORMATION_UNAVAILABLE_TO_SPEAKER=YES"
+    },
+    {
+      "line": 47,
+      "text": "ACTOR_VIEW_MUST_NOT_EXPOSE_AUTHORITATIVE_FACT_PAYLOAD=YES"
+    },
+    {
+      "line": 48,
+      "text": "SNAPSHOT_RESTORE_MUST_BE_EXACT=YES"
+    },
+    {
+      "line": 49,
+      "text": "NO_NEW_CMI_RESEARCH=YES"
+    },
+    {
+      "line": 51,
+      "text": "MULTIPLE_ACTORS_MAY_OBSERVE_SAME_FACT=YES"
+    },
+    {
+      "line": 52,
+      "text": "EACH_OBSERVATION_RETAINS_HOST_SUPPLIED_PERCEPTUAL_PAYLOAD=YES"
+    },
+    {
+      "line": 53,
+      "text": "CORE_MUST_NOT_CORRECT_OBSERVATION_TO_WORLD_TRUTH=YES"
+    },
+    {
+      "line": 54,
+      "text": "MULTIPLE_REPORTS_MUST_NOT_DUPLICATE_WORLD_FACT=YES"
+    },
+    {
+      "line": 55,
+      "text": "INDEPENDENT_OBSERVATION_AND_RELAY_PROVENANCE_MUST_REMAIN_DISTINGUISHABLE=YES"
+    },
+    {
+      "line": 56,
+      "text": "HOST_GAME_DECIDES_WHETHER_ACTOR_REPORTS=YES"
+    },
+    {
+      "line": 57,
+      "text": "HOST_GAME_DECIDES_REACTION_TO_KNOWLEDGE=YES"
+    },
+    {
+      "line": 66,
+      "text": "STRICT_JSON_SAFE_PERSISTENCE=YES"
+    },
+    {
+      "line": 67,
+      "text": "RESTORED_RECORD_INDEX_MUST_BE_EXACT=YES"
+    },
+    {
+      "line": 68,
+      "text": "RESTORED_COUNTERS_MUST_MATCH_RECORD_IDS=YES"
+    },
+    {
+      "line": 69,
+      "text": "REPORT_FACT_LINEAGE_MUST_REMAIN_EXACT=YES"
+    },
+    {
+      "line": 70,
+      "text": "LONG_RELAY_CHAINS_MUST_NOT_GAIN_INFORMATION=YES"
+    },
+    {
+      "line": 71,
+      "text": "UNINVOLVED_ACTOR_VIEW_MUST_REMAIN_STABLE_UNDER_INTERLEAVED_ACTIVITY=YES"
+    },
+    {
+      "line": 72,
+      "text": "CONFLICTING_INDEPENDENT_ACCOUNTS_MUST_COEXIST_WITHOUT_OVERWRITE=YES"
+    },
+    {
+      "line": 73,
+      "text": "DISTINCT_PARTIAL_REPORTS_MUST_REMAIN_DISTINCT=YES"
+    },
+    {
+      "line": 74,
+      "text": "EXACT_PARTIAL_REPORT_RETRIES_MUST_BE_IDEMPOTENT=YES"
+    },
+    {
+      "line": 75,
+      "text": "INFORMATION_MUST_NEVER_REENRICH_DOWNSTREAM=YES"
+    },
+    {
+      "line": 76,
+      "text": "MID_CHAIN_SNAPSHOT_RESTORE_MUST_PRESERVE_PROVENANCE=YES"
+    },
+    {
+      "line": 77,
+      "text": "CYCLE_PREVENTION_MUST_SURVIVE_RESTORE_BOUNDARY=YES"
+    }
+  ]
+}

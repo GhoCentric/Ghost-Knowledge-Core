@@ -1,0 +1,374 @@
+--- /dev/null
++++ host_stage4_r2.py
+@@ -0,0 +1,50 @@
++"""R2: actor-local field withdrawal. R1 and both backends are unchanged."""
++import json
++from host_stage4_r1 import ExpirySession
++from host_stage3 import Denied
++
++class WithdrawalSession(ExpirySession):
++    def __init__(self, backend, facts, members, bridges):
++        super().__init__(backend, facts, members, bridges)
++        self.withdrawals = []
++
++    def _removed(self, source):
++        return {key for event in self.withdrawals if event['source'] == source
++                for key in event['keys']}
++
++    def effective(self, actor, fact):
++        rows = super().effective(actor, fact)
++        result = []
++        for row in rows:
++            removed = self._removed(row['id'])
++            details = {k:v for k,v in row['details'].items() if k not in removed}
++            if details:
++                result.append(dict(id=row['id'], details=details))
++        return result
++
++    def withdraw(self, actor, fact, source, keys):
++        self._identity(actor, fact)
++        if type(source) is not str or source not in self.records:
++            raise Denied('unknown withdrawal source')
++        owner, lineage, _ = self.records[source]
++        if owner != actor or lineage != fact or not self._active(source):
++            raise Denied('withdrawal not locally effective')
++        if type(keys) is not list or not keys or any(type(k) is not str or not k for k in keys) or len(set(keys)) != len(keys):
++            raise Denied('invalid withdrawal fields')
++        effective = {r['id']:r['details'] for r in self.effective(actor, fact)}
++        if any(k not in effective.get(source,{}) for k in keys):
++            raise Denied('field not effective')
++        self.withdrawals.append(dict(actor=actor, fact=fact, source=source, keys=list(keys)))
++
++    def report(self, speaker, listener, fact, source, keys):
++        # R1 validates ownership, lifetime, policy and input shape. Block a
++        # withdrawn field before any backend report/retry can occur.
++        removed = self._removed(source)
++        if type(keys) is list and any(type(k) is str and k in removed for k in keys):
++            raise Denied('withdrawn field')
++        return super().report(speaker, listener, fact, source, keys)
++
++    def snapshot(self):
++        state = json.loads(super().snapshot())
++        state['withdrawals'] = self.withdrawals
++        return json.dumps(state, sort_keys=True, separators=(',',':')).encode()
+--- /dev/null
++++ accept_r2.py
+@@ -0,0 +1,42 @@
++"""Extend the frozen R1 runner without altering the 71-step fixture."""
++import hashlib
++import json
++from pathlib import Path
++import accept_r1 as r1
++from host_stage3 import Denied
++from host_stage4_r2 import WithdrawalSession
++MODELS=r1.MODELS
++
++def fixture(path):
++    init,first=r1.fixture(path)
++    data=json.loads(Path(path).read_bytes())
++    second=data['scenarios'][1]
++    assert second['id']=='local_withdrawal' and second['requirements']==['R1','R2'] and len(second['steps'])==12
++    return init,[first,second]
++
++def fresh(model,init):
++    facts={name:('subject','predicate','AUTHORITATIVE_NOT_VISIBLE_'+name) for name in init['facts']}
++    return WithdrawalSession(MODELS[model],facts,init['members'],init['bridges'])
++
++def apply(session,labels,st):
++    if st['op']!='withdraw':
++        return r1.apply(session,labels,st)
++    args=dict(st['args']);args['source']=labels.get(args['source'],args['source'])
++    try:session.withdraw(**args)
++    except Denied:return dict(outcome='denied',label=None)
++    return dict(outcome='ok',label=None)
++
++def projection(session,labels,init):
++    actual=r1.projection(session,labels,init)
++    inverse={rid:l for l,rid in labels.items()}
++    actual['withdrawals']=[dict(actor=x['actor'],fact=x['fact'],source=inverse[x['source']],keys=list(x['keys'])) for x in session.withdrawals]
++    return actual
++
++def run(model,init,s,*,verify=True):
++    session=fresh(model,init);labels={};traces=[]
++    for st in s['steps']:
++        before=session.snapshot() if verify else None
++        got=apply(session,labels,st);actual=projection(session,labels,init)
++        if verify:r1.check(init,s,st,got,actual,before,session.snapshot())
++        traces.append([got,actual])
++    return traces,session
+--- /dev/null
++++ test_r2.py
+@@ -0,0 +1,67 @@
++import copy
++import unittest
++from pathlib import Path
++import accept_r1 as r1
++from accept_r2 import MODELS,fixture,fresh,run
++from host_stage3 import Denied
++ROOT=Path(__file__).parent
++
++class R2(unittest.TestCase):
++    def test_cumulative_frozen_oracles(self):
++        init,scenarios=fixture(ROOT/'stage4_fixtures.json')
++        for s in scenarios:
++            traces=[run(model,init,s)[0] for model in MODELS]
++            self.assertEqual(traces[0],traces[1],s['id'])
++            if s['id']=='expiry_boundary':
++                for m,t in zip(MODELS,traces):self.assertEqual(t,r1.run(m,init,s)[0])
++
++    def test_withdrawal_oracle_negative_controls(self):
++        init,scenarios=fixture(ROOT/'stage4_fixtures.json');s=scenarios[1];st=s['steps'][3]
++        expected=r1.expected(init,s,st);got=dict(outcome='ok',label=None)
++        for field,mutation in [('withdrawals',[]),('effective',{'b':{'coat':'blue'}}),('records',{}),('history',[])]:
++            bad=copy.deepcopy(expected);bad[field]=mutation
++            with self.assertRaises(AssertionError):r1.check(init,s,st,got,bad)
++        st=s['steps'][4]
++        with self.assertRaises(AssertionError):
++            r1.check(init,s,st,dict(outcome='denied',label=None),r1.expected(init,s,st),b'1',b'2')
++
++    def test_lifetime_and_retry_interactions(self):
++        init,_=fixture(ROOT/'stage4_fixtures.json')
++        for m in MODELS:
++            h=fresh(m,init)
++            def denied(fn,*args):
++                before=h.snapshot()
++                with self.assertRaises(Denied):fn(*args)
++                self.assertEqual(before,h.snapshot())
++            a=h.observe('A','route',{'x':'one','y':'two'},4)
++            b=h.report('A','B','route',a,['x','y'])
++            c=h.observe('A','badge',{'x':'badge'},None)
++            for src in (None,'unknown'):
++                denied(h.withdraw,'A','route',src,['x'])
++            for keys in (None,[],['x','x'],[1],[''],['x','absent']):
++                denied(h.withdraw,'A','route',a,keys)
++            before=h.backend.dump()
++            fields=['x'];h.withdraw('A','route',a,fields);fields.append('y')
++            self.assertEqual(h.backend.dump(),before)
++            self.assertEqual(h.withdrawals[0]['keys'],['x'])
++            self.assertEqual(h.effective('A','route'),[dict(id=a,details={'y':'two'})])
++            self.assertEqual(h.effective('B','route'),[dict(id=b,details={'x':'one','y':'two'})])
++            self.assertEqual(h.effective('A','badge'),[dict(id=c,details={'x':'badge'})])
++            denied(h.report,'A','B','route',a,['x','y'])
++            denied(h.report,'A','B','route',a,None)
++            denied(h.report,'A','B','route',a,[[]])
++            y=h.report('A','C','route',a,['y'])
++            before=h.snapshot();self.assertEqual(h.report('A','C','route',a,['y']),y)
++            self.assertEqual(h.snapshot(),before)
++            h.withdraw('A','route',a,['y'])
++            self.assertEqual(h.effective('A','route'),[])
++            denied(h.withdraw,'A','route',a,['y'])
++            denied(h.report,'A','C','route',a,['y'])
++            self.assertEqual(h.history('A','route')[0]['details'],{'x':'one','y':'two'})
++            h.advance(4)
++            self.assertEqual(h.effective('B','route'),[])
++            denied(h.withdraw,'B','route',b,['x'])
++            self.assertEqual(h.effective('A','badge'),[dict(id=c,details={'x':'badge'})])
++            fresh_id=h.observe('A','route',{'x':'new'},None)
++            self.assertNotEqual(fresh_id,a)
++            self.assertEqual(h.effective('A','route'),[dict(id=fresh_id,details={'x':'new'})])
+--- /dev/null
++++ measure_r2.py
+@@ -0,0 +1,94 @@
++import ast
++import difflib
++import hashlib
++import json
++import platform
++import statistics
++import sys
++import time
++import tracemalloc
++from pathlib import Path
++from accept_r2 import fixture,run,fresh,apply,projection,MODELS
++from accept_r1 import digest
++from run_study import source_stats
++ROOT=Path(__file__).parent
++
++def dump(p,obj): p.write_text(json.dumps(obj,sort_keys=True,indent=2)+'\n')
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++
++def benchmark(model,init,s,reference,memory=False):
++    session=fresh(model,init);labels={};trace=[]
++    if memory:tracemalloc.start()
++    cpu=time.process_time_ns();wall=time.perf_counter_ns()
++    for st in s['steps']:
++        got=apply(session,labels,st)
++        actual=projection(session,labels,init)
++        trace.append([got,actual])
++    elapsed=time.perf_counter_ns()-wall;cpu=time.process_time_ns()-cpu
++    peak=tracemalloc.get_traced_memory()[1] if memory else None
++    if memory:tracemalloc.stop()
++    assert digest(trace)==reference
++    start=time.perf_counter_ns();raw=session.snapshot();session_save=time.perf_counter_ns()-start
++    start=time.perf_counter_ns();backend=session.backend.dump();backend_save=time.perf_counter_ns()-start
++    restored=fresh(model,init)
++    start=time.perf_counter_ns();restored.backend.restore(backend);backend_restore=time.perf_counter_ns()-start
++    assert restored.backend.dump()==backend
++    return dict(wall_ns=elapsed,cpu_ns=cpu,session_snapshot_ns=session_save,session_snapshot_bytes=len(raw),
++                backend_save_ns=backend_save,backend_restore_ns=backend_restore,backend_bytes=len(backend),
++                allocation_peak_bytes=peak,semantic=reference)
++
++def main(out):
++    init,scenarios=fixture(ROOT/'stage4_fixtures.json')
++    result=dict(profiles={},repeats=9,environment=dict(python=sys.version,platform=platform.platform()),limits=[
++        'Each frozen scenario is measured independently; timings include command and query projection, not oracle comparisons.',
++        'Complete session snapshot emission measured; complete session restore remains R5. Backend-only trusted restore measured separately.',
++        'Separate traced-memory passes, not device RSS. No human effort or universal speed inference.'],winner=None)
++    alltraces={}
++    for s in scenarios:
++        traces={m:run(m,init,s)[0] for m in MODELS}
++        assert traces['ghost']==traces['conventional']
++        reference=digest(traces['ghost']);alltraces[s['id']]=traces
++        raw={m:[] for m in MODELS}
++        for i in range(9):
++            for m in (tuple(MODELS) if i%2==0 else tuple(reversed(MODELS))):
++                raw[m].append(benchmark(m,init,s,reference))
++        memory={m:benchmark(m,init,s,reference,True) for m in MODELS}
++        metrics={}
++        keys=('wall_ns','cpu_ns','session_snapshot_ns','session_snapshot_bytes','backend_save_ns','backend_restore_ns','backend_bytes')
++        for m,rows in raw.items():
++            metrics[m]={k:dict(median=statistics.median(x[k] for x in rows),min=min(x[k] for x in rows),max=max(x[k] for x in rows)) for k in keys}
++        ratios=[g['wall_ns']/c['wall_ns'] for g,c in zip(raw['ghost'],raw['conventional'])]
++        result['profiles'][s['id']]=dict(raw=raw,memory=memory,metrics=metrics,paired_wall_ratio=dict(median=statistics.median(ratios),min=min(ratios),max=max(ratios)),semantic=reference)
++        print('PROFILE='+s['id']+' 18_RUNS_PLUS_2_ALLOCATION_PASSES '+reference)
++    dump(out/'r2_oracle_traces.json',alltraces)
++    dump(out/'r2_measurements.json',result)
++
++def score(out):
++    # New files only; compare absent before to exact delivered bytes. The old
++    # baseline is verified independently by the pre/post protection checks.
++    files={}
++    for n,bucket in [('host_stage4_r2.py','shared_host'),('accept_r2.py','tests'),('test_r2.py','tests'),('measure_r2.py','tooling'),('verify4b2.py','tooling')]:
++        p=ROOT/n;tree=ast.parse(p.read_text())
++        names=[]
++        def walk(node,prefix=''):
++            for sub in ast.iter_child_nodes(node):
++                if isinstance(sub,(ast.ClassDef,ast.FunctionDef,ast.AsyncFunctionDef)):
++                    name=prefix+sub.name;names.append(name);walk(sub,name+'.')
++                else:walk(sub,prefix)
++        walk(tree)
++        imports=sorted({ast.unparse(n) for n in ast.walk(tree) if isinstance(n,(ast.Import,ast.ImportFrom))})
++        stats=source_stats(p)
++        files[n]=dict(bucket=bucket,status='added',before_sha256=None,after_sha256=sha(p),inserted_lines=len(p.read_text().splitlines()),deleted_lines=0,
++                      ast_statements_added=stats['ast_statements'],ast_statements_removed=0,decision_proxy_added=stats['decision_proxy'],functions_classes_added=names,static_imports_added=imports)
++    delta=''.join(''.join(difflib.unified_diff([], (ROOT/n).read_text().splitlines(True),fromfile='/dev/null',tofile=n)) for n in files)
++    (out/'r2_additions.diff').write_text(delta)
++    lib={str(p.relative_to(ROOT)):source_stats(p) for p in sorted((ROOT/'ghost_knowledge_combined').glob('*.py'))}
++    conventional={n:source_stats(ROOT/n) for n in ('conventional_base.py','conventional_extended.py','conventional_stage2.py','conventional_stage3.py')}
++    dump(out/'r2_score.json',dict(files=files,shared_host_new_files=1,ghost_specific_changes=0,conventional_specific_changes=0,
++        full_ghost_library=lib,reusable_conventional_source=conventional,phone_repair_attempts=0,
++        local_pre_delivery_repairs=0, prior_local_shared_repair_retained=True,
++        human_effort_measured=False,winner=None))
++
++if __name__=='__main__':
++    if sys.argv[1]=='score':score(Path(sys.argv[2]))
++    else:main(Path(sys.argv[2]))
+--- /dev/null
++++ verify4b2.py
+@@ -0,0 +1,106 @@
++"""Verify the actual R1 handoff, pinned first submission and R2 evidence."""
++import json
++import shutil
++import statistics
++import sys
++from pathlib import Path
++import verify4b1 as old
++from verify4b1 import HEAD,SPEC,FIXTURE,read,sha,dump,manifest
++R1_SEMANTIC='a33c43a5800da2101bdf8c5d9e55da425514b282e93cfd8d5b61472022d73d88'
++# Generated from the exact previous local delivered script, not from phone output.
++R1_PINS={'host_stage4_r1.py': '4b2731eae42c4034c8678a19aed9295237efc3775bd29cb1bd107c0d1c62b1f7', 'accept_r1.py': '39eb42931af1d9504ad201079b3633b85d6cafdaf8a1d38d04a193fc7f7a4a0b', 'test_r1.py': '866e5f4631524ba7e8322ad3dd6817510139efd3b234f3e034a91a20ae7e82d9', 'measure_r1.py': '9f79d480471a79d12dab1276a3240881d395feb3df7a68865d65293e1c4ea713', 'verify4b1.py': '00a2b3cf0b1aa12cfa6e234b2b9ff040b015cb097de269cfdd587e4e90edf4eb', 'local_first_draft/host_stage4_r1.py': 'b0fb0be6f645a729e54903c30920c73c1175eb723672ab9e561f7cd208ae03dd', 'local_first_draft/accept_r1.py': '39eb42931af1d9504ad201079b3633b85d6cafdaf8a1d38d04a193fc7f7a4a0b', 'local_first_draft/observed_failure.txt': 'e48eab044f2af2a3a0e65f923a5887397271860d0eb4dde3d54e32bc4eb47193'}
++
++def check_r1(r,a):
++    manifest(r,22)
++    q=read(r/'qualification4b1.json')
++    want=dict(status='STAGE4B1_R1_BOUNDED_EVIDENCE_VERIFIED',head=HEAD,spec_sha256=SPEC,
++              fixture_sha256=FIXTURE,prior_manifest_sha256=sha(a/'manifest.json'),baseline=402,native_replays=2,commands_each=193,
++              frozen_steps=71,r1_steps=14,remaining_steps=57,denials=8,oracle_parity=True,runner_negative_controls=6,matched_pairs=9,runs=18,allocation_passes=2,
++              shared_host_files=1,ghost_specific_changes=0,conventional_specific_changes=0,phone_repair_attempts=0,local_shared_repair=1,
++              full_session_restore='deferred_R5',human_effort_measured=False,winner=None,production_unchanged=True,game_unchanged=True,
++              remote_verified=True,clean_worktree=True,commit=False,push=False,distribution_authorized=False,production_promotion=False)
++    for k,val in want.items():assert type(q[k]) is type(val) and q[k]==val,k
++    assert q['coverage']==old.coverage(r)==dict(lines=[61,61],branches=[22,22],missing_lines=[],missing_branches=[])
++    assert read(r/'first_submission_pins.json')==R1_PINS
++    for n,h in R1_PINS.items():assert sha(r/'first_submission'/n)==h,n
++    score=read(r/'r1_score.json');s=score['files']['host_stage4_r1.py']
++    assert [s[k] for k in ('inserted_lines','ast_statements_added','decision_proxy_added')]==[79,60,32]
++    assert score['ghost_specific_changes']==score['conventional_specific_changes']==0
++    t=read(r/'oracle_traces.json')
++    assert set(t)=={'ghost','conventional'} and t['ghost']==t['conventional'] and len(t['ghost'])==14
++    import hashlib
++    assert hashlib.sha256(json.dumps(t['ghost'],sort_keys=True,separators=(',',':')).encode()).hexdigest()==R1_SEMANTIC
++    m=read(r/'r1_measurements.json')
++    assert m['semantic']==R1_SEMANTIC and m['repeats']==9 and m['winner'] is None
++    expected={'ghost':1552032,'conventional':898399}
++    for name,rows in m['raw'].items():
++        assert len(rows)==9 and all(x['semantic']==R1_SEMANTIC for x in rows)
++        assert statistics.median(x['wall_ns'] for x in rows)==m['metrics'][name]['wall_ns']['median']==expected[name]
++    ratios=[g['wall_ns']/c['wall_ns'] for g,c in zip(m['raw']['ghost'],m['raw']['conventional'])]
++    assert statistics.median(ratios)==m['paired_wall_ratio']['median']==1.711649981492433
++    print('R1_PRIOR_MANIFEST=22 RETAINED_RUNS=18 FIRST_SUBMISSION=EXACT')
++
++def prior(a,s3,r,e,work):
++    old.prior(a,s3,e,work)
++    check_r1(r,a)
++    for n,h in R1_PINS.items():
++        target=work/n;target.parent.mkdir(parents=True,exist_ok=True)
++        if not target.exists():shutil.copyfile(r/'first_submission'/n,target)
++        assert sha(target)==h,n
++    dump(e/'r1_identity.json',dict(manifest_sha256=sha(r/'manifest.json'),telemetry_sha256=sha(r/'r1_measurements.json'),oracle_sha256=sha(r/'oracle_traces.json'),semantic=R1_SEMANTIC))
++
++def coverage(e):
++    r=read(e/'r2_coverage.json');assert r['meta']['branch_coverage']
++    rows=[v for n,v in r['files'].items() if Path(n).name=='host_stage4_r2.py'];assert len(rows)==1
++    x=rows[0];s=x['summary']
++    result=dict(lines=[s['covered_lines'],s['num_statements']],branches=[s['covered_branches'],s['num_branches']],missing_lines=x['missing_lines'],missing_branches=x['missing_branches'])
++    assert result['lines'][0]==result['lines'][1] and result['branches'][0]==result['branches'][1] and not result['missing_lines'] and not result['missing_branches'],result
++    return result
++
++def post(a,s3,r,e,work):
++    old.post(a,s3,e,work);check_r1(r,a)
++    for n,h in R1_PINS.items():assert sha(work/n)==h,n
++    ident=read(e/'r1_identity.json')
++    assert ident['manifest_sha256']==sha(r/'manifest.json') and ident['telemetry_sha256']==sha(r/'r1_measurements.json') and ident['oracle_sha256']==sha(r/'oracle_traces.json')
++    print('R1_SOURCE_AND_TIMING_UNCHANGED=PASS')
++
++def finish(e,a,r):
++    c=coverage(e);m=read(e/'r2_measurements.json');score=read(e/'r2_score.json')
++    traces=read(e/'r2_oracle_traces.json')
++    assert traces['expiry_boundary']==read(r/'oracle_traces.json')
++    assert set(traces)==set(m['profiles'])=={'expiry_boundary','local_withdrawal'}
++    for n,p in m['profiles'].items():
++        assert traces[n]['ghost']==traces[n]['conventional'] and len(traces[n]['ghost'])==({'expiry_boundary':14,'local_withdrawal':12}[n])
++        assert all(len(x)==9 for x in p['raw'].values())
++        assert all(x['semantic']==p['semantic'] for rows in p['raw'].values() for x in rows)
++    s=score['files']['host_stage4_r2.py']
++    assert score['ghost_specific_changes']==score['conventional_specific_changes']==0
++    q=dict(status='STAGE4B2_R2_BOUNDED_EVIDENCE_VERIFIED',head=HEAD,spec_sha256=SPEC,fixture_sha256=FIXTURE,
++        prior_manifest_sha256=sha(r/'manifest.json'),stage4a_manifest_sha256=sha(a/'manifest.json'),baseline=402,native_replays=2,commands_each=193,
++        frozen_steps=71,r1_steps=14,r2_steps=12,completed_steps=26,remaining_steps=45,r2_denials=6,oracle_parity=True,runner_negative_controls=5,
++        matched_pairs=18,runs=36,allocation_passes=4,coverage=c,shared_host_files=1,ghost_specific_changes=0,conventional_specific_changes=0,
++        local_repairs=0,phone_repairs=0,full_session_restore='deferred_R5',human_effort_measured=False,winner=None,
++        production_unchanged=True,game_unchanged=True,remote_verified=True,clean_worktree=True,commit=False,push=False,distribution_authorized=False,production_promotion=False)
++    assert sum(x['expect']['outcome']=='denied' for x in read(a/'stage4_fixtures.json')['scenarios'][1]['steps'])==q['r2_denials']
++    dump(e/'qualification4b2.json',q)
++    files={str(p.relative_to(e)):sha(p) for p in sorted(e.rglob('*')) if p.is_file() and p.name!='manifest.json'}
++    dump(e/'manifest.json',files);manifest(e,len(files))
++    print('=== GHO-CENTRIC COMPACT HANDOFF v1 ===')
++    print('STATUS='+q['status']+' HEAD='+HEAD)
++    print('SPEC_SHA256='+SPEC+' FIXTURE_SHA256='+FIXTURE)
++    print('PRIOR_MANIFESTS=95+30+22 R1_RETAINED_RUNS=18 BASELINE=402/402 NATIVE_REPLAYS=2x193 STAGE3_ORACLES=6')
++    print('R1_STEPS=14 R2_STEPS=12 R2_DENIALS=6 CUMULATIVE_STEPS=26 REMAINING_STEPS=45 ORACLE_PARITY=PASS R1_TRACE=EXACT NEGATIVE_CONTROLS=5/5')
++    for n,p in m['profiles'].items():
++        for model,x in p['metrics'].items():print('PROFILE='+n+' MODEL='+model+' '+' '.join(k+'='+str(x[k]['median']) for k in x)+' allocation_peak_bytes='+str(p['memory'][model]['allocation_peak_bytes']))
++        print('PROFILE='+n+' PAIRED_WALL_RATIO='+json.dumps(p['paired_wall_ratio'],separators=(',',':')))
++    print('MATCHED_PAIRS=18 RUNS=36 ALLOCATION_PASSES=4')
++    print('SOURCE=shared_host files=1 lines_added='+str(s['inserted_lines'])+' ast_added='+str(s['ast_statements_added'])+' decision_added='+str(s['decision_proxy_added'])+' GHOST_SPECIFIC=0 CONVENTIONAL_SPECIFIC=0')
++    print('LOCAL_REPAIRS=0 PHONE_REPAIRS=0 HUMAN_EFFORT=UNMEASURED FULL_SESSION_RESTORE=DEFERRED_R5')
++    print('TARGET_COVERAGE=PASS '+json.dumps(c,separators=(',',':')))
++    print('MANIFEST_VERIFIED='+str(len(files))+' PRODUCTION_UNCHANGED=PASS GAME_UNCHANGED=PASS REMOTE_VERIFIED=PASS CLEAN_WORKTREE=PASS')
++    print('WINNER=NONE COMMIT=NONE PUSH=NONE DISTRIBUTION=NOT_AUTHORIZED PRODUCTION_PROMOTION=NOT_AUTHORIZED')
++    print('NEXT=STAGE4B2_RESULT_ADJUDICATION EVIDENCE='+str(e))
++    print('=== END HANDOFF ===')
++
++if __name__=='__main__':
++    op=sys.argv[1];{'prior':prior,'post':post,'coverage':coverage,'finish':finish}[op](*(Path(x) for x in sys.argv[2:]))

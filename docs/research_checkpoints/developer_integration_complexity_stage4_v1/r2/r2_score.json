@@ -1,0 +1,197 @@
+{
+  "conventional_specific_changes": 0,
+  "files": {
+    "accept_r2.py": {
+      "after_sha256": "95a6ac14562eaee8c0ec4ce67935a3348ee97a1e76b73a0daf5009309c978fd2",
+      "ast_statements_added": 43,
+      "ast_statements_removed": 0,
+      "before_sha256": null,
+      "bucket": "tests",
+      "decision_proxy_added": 9,
+      "deleted_lines": 0,
+      "functions_classes_added": [
+        "fixture",
+        "fresh",
+        "apply",
+        "projection",
+        "run"
+      ],
+      "inserted_lines": 42,
+      "static_imports_added": [
+        "from host_stage3 import Denied",
+        "from host_stage4_r2 import WithdrawalSession",
+        "from pathlib import Path",
+        "import accept_r1 as r1",
+        "import hashlib",
+        "import json"
+      ],
+      "status": "added"
+    },
+    "host_stage4_r2.py": {
+      "after_sha256": "f5f27859d9c339365379f6c3587507e84ee1678e5658df6ff0c8b512f3cb8830",
+      "ast_statements_added": 41,
+      "ast_statements_removed": 0,
+      "before_sha256": null,
+      "bucket": "shared_host",
+      "decision_proxy_added": 20,
+      "deleted_lines": 0,
+      "functions_classes_added": [
+        "WithdrawalSession",
+        "WithdrawalSession.__init__",
+        "WithdrawalSession._removed",
+        "WithdrawalSession.effective",
+        "WithdrawalSession.withdraw",
+        "WithdrawalSession.report",
+        "WithdrawalSession.snapshot"
+      ],
+      "inserted_lines": 50,
+      "static_imports_added": [
+        "from host_stage3 import Denied",
+        "from host_stage4_r1 import ExpirySession",
+        "import json"
+      ],
+      "status": "added"
+    },
+    "measure_r2.py": {
+      "after_sha256": "8aa47a527902ee5a751f05a0afe8135735eaed54aa7c83916565efce9c727808",
+      "ast_statements_added": 97,
+      "ast_statements_removed": 0,
+      "before_sha256": null,
+      "bucket": "tooling",
+      "decision_proxy_added": 26,
+      "deleted_lines": 0,
+      "functions_classes_added": [
+        "dump",
+        "sha",
+        "benchmark",
+        "main",
+        "score",
+        "score.walk"
+      ],
+      "inserted_lines": 94,
+      "static_imports_added": [
+        "from accept_r1 import digest",
+        "from accept_r2 import fixture, run, fresh, apply, projection, MODELS",
+        "from pathlib import Path",
+        "from run_study import source_stats",
+        "import ast",
+        "import difflib",
+        "import hashlib",
+        "import json",
+        "import platform",
+        "import statistics",
+        "import sys",
+        "import time",
+        "import tracemalloc"
+      ],
+      "status": "added"
+    },
+    "test_r2.py": {
+      "after_sha256": "3a9d12f612b9f0d7423253f949f2db180e57fdefc4ced4ee274872da93bd6129",
+      "ast_statements_added": 74,
+      "ast_statements_removed": 0,
+      "before_sha256": null,
+      "bucket": "tests",
+      "decision_proxy_added": 8,
+      "deleted_lines": 0,
+      "functions_classes_added": [
+        "R2",
+        "R2.test_cumulative_frozen_oracles",
+        "R2.test_withdrawal_oracle_negative_controls",
+        "R2.test_lifetime_and_retry_interactions",
+        "R2.test_lifetime_and_retry_interactions.denied"
+      ],
+      "inserted_lines": 67,
+      "static_imports_added": [
+        "from accept_r2 import MODELS, fixture, fresh, run",
+        "from host_stage3 import Denied",
+        "from pathlib import Path",
+        "import accept_r1 as r1",
+        "import copy",
+        "import unittest"
+      ],
+      "status": "added"
+    },
+    "verify4b2.py": {
+      "after_sha256": "98b6da903870af35beffa421663dee2df7bd28fa13aef19921f386399a08b0fb",
+      "ast_statements_added": 104,
+      "ast_statements_removed": 0,
+      "before_sha256": null,
+      "bucket": "tooling",
+      "decision_proxy_added": 30,
+      "deleted_lines": 0,
+      "functions_classes_added": [
+        "check_r1",
+        "prior",
+        "coverage",
+        "post",
+        "finish"
+      ],
+      "inserted_lines": 106,
+      "static_imports_added": [
+        "from pathlib import Path",
+        "from verify4b1 import HEAD, SPEC, FIXTURE, read, sha, dump, manifest",
+        "import hashlib",
+        "import json",
+        "import shutil",
+        "import statistics",
+        "import sys",
+        "import verify4b1 as old"
+      ],
+      "status": "added"
+    }
+  },
+  "full_ghost_library": {
+    "ghost_knowledge_combined/__init__.py": {
+      "ast_statements": 4,
+      "decision_proxy": 0,
+      "nonblank_noncomment": 4,
+      "sha256": "960196860ede36f57d8d0280e372a0972468aa62bd9b5af40defd38850048294"
+    },
+    "ghost_knowledge_combined/_core.py": {
+      "ast_statements": 690,
+      "decision_proxy": 316,
+      "nonblank_noncomment": 862,
+      "sha256": "db005e64165410db6309f759c539e876c529de82e76cde21f0606a58341f3b08"
+    },
+    "ghost_knowledge_combined/api.py": {
+      "ast_statements": 213,
+      "decision_proxy": 74,
+      "nonblank_noncomment": 220,
+      "sha256": "5f4ea720250a75fd2055569ea0aa9e352c2189882acd27b7fc2ba0bb21239dea"
+    }
+  },
+  "ghost_specific_changes": 0,
+  "human_effort_measured": false,
+  "local_pre_delivery_repairs": 0,
+  "phone_repair_attempts": 0,
+  "prior_local_shared_repair_retained": true,
+  "reusable_conventional_source": {
+    "conventional_base.py": {
+      "ast_statements": 78,
+      "decision_proxy": 26,
+      "nonblank_noncomment": 86,
+      "sha256": "cff5fedc4aa7078e37acb6f3dd41eba7667a35837692b758199868b718543881"
+    },
+    "conventional_extended.py": {
+      "ast_statements": 84,
+      "decision_proxy": 32,
+      "nonblank_noncomment": 95,
+      "sha256": "cdc3f7c3ba686e1e73751d012595c31ae9e5dd0cab45756a807d63de8d900946"
+    },
+    "conventional_stage2.py": {
+      "ast_statements": 9,
+      "decision_proxy": 2,
+      "nonblank_noncomment": 9,
+      "sha256": "daecf5539764bce0e34544dbe8fde9a1a504d91f3874eebb82b974c87f699c26"
+    },
+    "conventional_stage3.py": {
+      "ast_statements": 4,
+      "decision_proxy": 1,
+      "nonblank_noncomment": 4,
+      "sha256": "969fd960dc56200b70dfa740a6e8dc9df55af676650f3ff0345aa4395982629b"
+    }
+  },
+  "shared_host_new_files": 1,
+  "winner": null
+}

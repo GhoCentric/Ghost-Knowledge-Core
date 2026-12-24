@@ -1,0 +1,205 @@
+{
+  "conventional_specific_changes": 0,
+  "files": {
+    "accept_r1.py": {
+      "after_sha256": "39eb42931af1d9504ad201079b3633b85d6cafdaf8a1d38d04a193fc7f7a4a0b",
+      "ast_statements_added": 98,
+      "ast_statements_removed": 0,
+      "before_sha256": null,
+      "bucket": "tests",
+      "decision_proxy_added": 42,
+      "deleted_lines": 0,
+      "functions_classes_added": [
+        "fixture",
+        "fresh",
+        "apply",
+        "projection",
+        "expected",
+        "check",
+        "run",
+        "digest"
+      ],
+      "inserted_lines": 104,
+      "static_imports_added": [
+        "from conventional_stage3 import Conventional",
+        "from ghost_stage3 import Ghost",
+        "from host_stage3 import Denied",
+        "from host_stage4_r1 import ExpirySession",
+        "from pathlib import Path",
+        "import hashlib",
+        "import json"
+      ],
+      "status": "added"
+    },
+    "host_stage4_r1.py": {
+      "after_sha256": "4b2731eae42c4034c8678a19aed9295237efc3775bd29cb1bd107c0d1c62b1f7",
+      "ast_statements_added": 60,
+      "ast_statements_removed": 0,
+      "before_sha256": null,
+      "bucket": "shared_host",
+      "decision_proxy_added": 32,
+      "deleted_lines": 0,
+      "functions_classes_added": [
+        "ExpirySession",
+        "ExpirySession.__init__",
+        "ExpirySession._identity",
+        "ExpirySession.advance",
+        "ExpirySession.observe",
+        "ExpirySession._active",
+        "ExpirySession.report",
+        "ExpirySession.history",
+        "ExpirySession.effective",
+        "ExpirySession.snapshot"
+      ],
+      "inserted_lines": 79,
+      "static_imports_added": [
+        "from host_stage3 import Policy, Denied, report_current",
+        "import base64",
+        "import json"
+      ],
+      "status": "added"
+    },
+    "measure_r1.py": {
+      "after_sha256": "9f79d480471a79d12dab1276a3240881d395feb3df7a68865d65293e1c4ea713",
+      "ast_statements_added": 92,
+      "ast_statements_removed": 0,
+      "before_sha256": null,
+      "bucket": "tooling",
+      "decision_proxy_added": 25,
+      "deleted_lines": 0,
+      "functions_classes_added": [
+        "dump",
+        "sha",
+        "benchmark",
+        "main",
+        "score",
+        "score.walk"
+      ],
+      "inserted_lines": 90,
+      "static_imports_added": [
+        "from accept_r1 import fixture, run, fresh, apply, projection, MODELS, digest",
+        "from pathlib import Path",
+        "from run_study import source_stats",
+        "import ast",
+        "import difflib",
+        "import hashlib",
+        "import json",
+        "import platform",
+        "import statistics",
+        "import sys",
+        "import time",
+        "import tracemalloc"
+      ],
+      "status": "added"
+    },
+    "test_r1.py": {
+      "after_sha256": "866e5f4631524ba7e8322ad3dd6817510139efd3b234f3e034a91a20ae7e82d9",
+      "ast_statements_added": 76,
+      "ast_statements_removed": 0,
+      "before_sha256": null,
+      "bucket": "tests",
+      "decision_proxy_added": 5,
+      "deleted_lines": 0,
+      "functions_classes_added": [
+        "R1",
+        "R1.test_frozen_fixture",
+        "R1.test_runner_negative_controls",
+        "R1.test_boundary_and_detachment",
+        "R1.test_boundary_and_detachment.denied"
+      ],
+      "inserted_lines": 73,
+      "static_imports_added": [
+        "from accept_r1 import MODELS, fixture, fresh, run, check, expected, digest",
+        "from host_stage3 import Denied",
+        "from pathlib import Path",
+        "from unittest.mock import patch",
+        "import copy",
+        "import unittest"
+      ],
+      "status": "added"
+    },
+    "verify4b1.py": {
+      "after_sha256": "00a2b3cf0b1aa12cfa6e234b2b9ff040b015cb097de269cfdd587e4e90edf4eb",
+      "ast_statements_added": 145,
+      "ast_statements_removed": 0,
+      "before_sha256": null,
+      "bucket": "tooling",
+      "decision_proxy_added": 37,
+      "deleted_lines": 0,
+      "functions_classes_added": [
+        "sha",
+        "read",
+        "dump",
+        "manifest",
+        "prior",
+        "git",
+        "tree",
+        "coverage",
+        "post",
+        "finish"
+      ],
+      "inserted_lines": 123,
+      "static_imports_added": [
+        "from pathlib import Path",
+        "import hashlib",
+        "import json",
+        "import shutil",
+        "import subprocess",
+        "import sys"
+      ],
+      "status": "added"
+    }
+  },
+  "full_ghost_library": {
+    "ghost_knowledge_combined/__init__.py": {
+      "ast_statements": 4,
+      "decision_proxy": 0,
+      "nonblank_noncomment": 4,
+      "sha256": "960196860ede36f57d8d0280e372a0972468aa62bd9b5af40defd38850048294"
+    },
+    "ghost_knowledge_combined/_core.py": {
+      "ast_statements": 690,
+      "decision_proxy": 316,
+      "nonblank_noncomment": 862,
+      "sha256": "db005e64165410db6309f759c539e876c529de82e76cde21f0606a58341f3b08"
+    },
+    "ghost_knowledge_combined/api.py": {
+      "ast_statements": 213,
+      "decision_proxy": 74,
+      "nonblank_noncomment": 220,
+      "sha256": "5f4ea720250a75fd2055569ea0aa9e352c2189882acd27b7fc2ba0bb21239dea"
+    }
+  },
+  "ghost_specific_changes": 0,
+  "human_effort_measured": false,
+  "local_first_draft_failure": "shared constructor bridge list normalization; original and correction retained; not comparable per-backend developer effort",
+  "phone_repair_attempts": 0,
+  "reusable_conventional_source": {
+    "conventional_base.py": {
+      "ast_statements": 78,
+      "decision_proxy": 26,
+      "nonblank_noncomment": 86,
+      "sha256": "cff5fedc4aa7078e37acb6f3dd41eba7667a35837692b758199868b718543881"
+    },
+    "conventional_extended.py": {
+      "ast_statements": 84,
+      "decision_proxy": 32,
+      "nonblank_noncomment": 95,
+      "sha256": "cdc3f7c3ba686e1e73751d012595c31ae9e5dd0cab45756a807d63de8d900946"
+    },
+    "conventional_stage2.py": {
+      "ast_statements": 9,
+      "decision_proxy": 2,
+      "nonblank_noncomment": 9,
+      "sha256": "daecf5539764bce0e34544dbe8fde9a1a504d91f3874eebb82b974c87f699c26"
+    },
+    "conventional_stage3.py": {
+      "ast_statements": 4,
+      "decision_proxy": 1,
+      "nonblank_noncomment": 4,
+      "sha256": "969fd960dc56200b70dfa740a6e8dc9df55af676650f3ff0345aa4395982629b"
+    }
+  },
+  "shared_host_new_files": 1,
+  "winner": null
+}
